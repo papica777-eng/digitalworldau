@@ -604,11 +604,12 @@
                   <span>Melbourne / Sydney Time (AEST / AEDT)</span>
                 </div>
 
-                <div class="call-days" role="listbox" aria-label="Select business day">
+                <div class="call-days" role="group" aria-label="Select business day">
                   {#each upcomingDays as day}
                     <button
                       type="button"
                       class="slot-chip"
+                      aria-pressed={selectedDayIso === day.isoDate}
                       class:selected={selectedDayIso === day.isoDate}
                       onclick={() => (selectedDayIso = day.isoDate)}
                     >
@@ -617,11 +618,12 @@
                   {/each}
                 </div>
 
-                <div class="call-times" role="listbox" aria-label="Select Melbourne time slot">
+                <div class="call-times" role="group" aria-label="Select Melbourne time slot">
                   {#each CALL_TIMES as t}
                     <button
                       type="button"
                       class="slot-chip"
+                      aria-pressed={selectedTime === t}
                       class:selected={selectedTime === t}
                       onclick={() => (selectedTime = t)}
                     >
@@ -676,10 +678,11 @@
                     {selectedTemplateObj ? selectedTemplateObj.name : 'Custom From Scratch'}
                   </span>
                 </div>
-                <div class="tpl-picker-grid" role="listbox" aria-label="Select visual starting template">
+                <div class="tpl-picker-grid" role="group" aria-label="Select visual starting template">
                   <button
                     type="button"
                     class="tpl-thumb-card tpl-thumb-card--custom"
+                    aria-pressed={selectedTemplateId === 'custom'}
                     class:selected={selectedTemplateId === 'custom'}
                     onclick={() => (selectedTemplateId = 'custom')}
                   >
@@ -691,6 +694,7 @@
                     <button
                       type="button"
                       class="tpl-thumb-card"
+                      aria-pressed={selectedTemplateId === tpl.id}
                       class:selected={selectedTemplateId === tpl.id}
                       onclick={() => {
                         selectedTemplateId = tpl.id;

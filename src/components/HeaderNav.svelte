@@ -47,7 +47,7 @@
           </button>
 
           {#if megaOpen}
-            <div class="mega-dropdown" role="menu">
+            <div class="mega-dropdown" role="region" aria-label="Services navigation">
               <div class="mega-col">
                 <p class="mega-col__title">01 • Design</p>
                 {#each MEGA_MENU.design as item}
