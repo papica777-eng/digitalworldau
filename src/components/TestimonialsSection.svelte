@@ -17,7 +17,6 @@
 
   let selectedRegionCode = $state<string>('AU');
   let openContinent = $state<ContinentKey | null>('Asia-Pacific');
-  let activeVideoReview = $state<ClientTestimonial | null>(null);
 
   function regionsFor(key: ContinentKey) {
     if (key === 'Global Enterprise') {
@@ -129,15 +128,6 @@
             </a>
           </div>
           <p class="testimonial-card__quote">“{t.quote}”</p>
-          {#if t.video}
-            <button
-              type="button"
-              class="video-proof-btn"
-              onclick={() => (activeVideoReview = t)}
-            >
-              ▶ Watch Live Video Tour ({t.liveDomain})
-            </button>
-          {/if}
           <div class="testimonial-card__author">
             {#if t.avatar}
               <img src={t.avatar} alt={t.name} loading="lazy" width="44" height="44" />
@@ -153,43 +143,6 @@
       {/each}
     </div>
   </div>
-
-  {#if activeVideoReview}
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <div
-      class="review-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${activeVideoReview.company} video walkthrough`}
-      onclick={(e) => {
-        if (e.target === e.currentTarget) activeVideoReview = null;
-      }}
-      onkeydown={(e) => {
-        if (e.key === 'Escape') activeVideoReview = null;
-      }}
-    >
-      <div class="review-modal__card">
-        <button
-          type="button"
-          class="review-modal__close"
-          onclick={() => (activeVideoReview = null)}
-          aria-label="Close video tour"
-        >
-          ×
-        </button>
-        <video src={activeVideoReview.video} controls autoplay playsinline class="review-modal__video"></video>
-        <div class="review-modal__meta">
-          <div>
-            <strong>{activeVideoReview.name} — {activeVideoReview.company}</strong>
-            <small>{activeVideoReview.role}</small>
-          </div>
-          <a href={activeVideoReview.liveUrl} target="_blank" rel="noopener" class="btn btn-primary">
-            Visit {activeVideoReview.liveDomain} ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  {/if}
 </section>
 
 <style lang="scss">

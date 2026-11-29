@@ -1,10 +1,41 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { estimateAuditScore, projectMonthlyRoiCents } from '../lib/wasm';
 
   let monthlyVisitors = $state(25000);
   let currentConvPct = $state(1.4);
   let convLiftPct = $state(1.1);
   let aovAmount = $state(400);
+
+  let speedVideoEl: HTMLVideoElement | undefined = $state();
+  let speedMuted = $state(true);
+
+  function toggleSpeedSound() {
+    if (!speedVideoEl) return;
+    speedMuted = !speedMuted;
+    speedVideoEl.muted = speedMuted;
+    if (!speedMuted) {
+      speedVideoEl.play().catch(() => {});
+    }
+  }
+
+  onMount(() => {
+    let obs: IntersectionObserver | undefined;
+    if (speedVideoEl && typeof IntersectionObserver !== 'undefined') {
+      obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            speedVideoEl?.play().catch(() => {});
+          } else {
+            speedVideoEl?.pause();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      obs.observe(speedVideoEl);
+    }
+    return () => obs?.disconnect();
+  });
 
   function computeRoiCentsSync(visitors: number, convBps: number, aovCents: number): number {
     if (visitors <= 0 || convBps <= 0 || aovCents <= 0) return 0;
@@ -163,6 +194,48 @@
               <div class="vital-track">
                 <div class="vital-fill vital-fill--modern" style={`width: ${modernScore}%`}></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Live Speed Comparison Video Demonstration -->
+          <div class="vital-video-card" data-glow-card>
+            <div class="vital-video-header">
+              <span class="vital-video-badge">
+                <span class="live-pulse" aria-hidden="true"></span>
+                Live Audit Demonstration
+              </span>
+              <span class="vital-video-caption">35/100 &rarr; 100/100 PageSpeed</span>
+            </div>
+
+            <div class="vital-video-wrapper">
+              <video
+                bind:this={speedVideoEl}
+                src="/videos/ad-speed.mp4"
+                poster="/media/ads/ad-speed.webp"
+                autoplay
+                muted={speedMuted}
+                loop
+                playsinline
+                preload="none"
+                aria-label="Before and after load speed comparison video"
+              >
+                <source src="/videos/ad-speed.webm" type="video/webm" />
+                <source src="/videos/ad-speed.mp4" type="video/mp4" />
+              </video>
+
+              <button
+                type="button"
+                class="vital-sound-btn"
+                onclick={toggleSpeedSound}
+                aria-label={speedMuted ? 'Turn on sound' : 'Mute sound'}
+                title={speedMuted ? 'Turn on sound' : 'Mute sound'}
+              >
+                {#if speedMuted}
+                  <span>🔇 Tap for sound</span>
+                {:else}
+                  <span>🔊 Sound On</span>
+                {/if}
+              </button>
             </div>
           </div>
 
@@ -381,6 +454,98 @@
 
     &--modern {
       background: linear-gradient(90deg, #016ad4, #38bdf8, #84b5e6);
+    }
+  }
+
+  .vital-video-card {
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    padding: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block: 0.25rem 0.5rem;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
+    &:hover {
+      border-color: rgba(132, 181, 230, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .vital-video-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.25rem;
+  }
+
+  .vital-video-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #ffffff;
+    font-family: $font-mono;
+  }
+
+  .live-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 6px #10b981;
+  }
+
+  .vital-video-caption {
+    font-size: 0.74rem;
+    color: $accent-blue-light;
+    font-family: $font-mono;
+    font-weight: 600;
+  }
+
+  .vital-video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000000;
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .vital-sound-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    z-index: 5;
+    padding: 0.3rem 0.55rem;
+    border-radius: $radius-pill;
+    background: rgba(11, 15, 26, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background $transition-fast, transform $transition-fast;
+
+    &:hover {
+      background: rgba(1, 106, 212, 0.8);
+      transform: scale(1.04);
     }
   }
 

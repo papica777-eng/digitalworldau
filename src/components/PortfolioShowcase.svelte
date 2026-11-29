@@ -26,15 +26,107 @@
   );
   let marqueeTrackItems = $derived([...WEBSITE_TEMPLATES, ...WEBSITE_TEMPLATES]);
 
-  const featuredStudy = CASE_STUDIES[0];
+  interface LiveTourItem {
+    id: string;
+    domain: string;
+    tag: string;
+    badge: string;
+    client: string;
+    liveUrl: string;
+    videoMp4: string;
+    videoWebm: string;
+    poster: string;
+    headline: string;
+    quote: string;
+    author: string;
+    role: string;
+    avatar: string;
+    monogram: string;
+    stats: Array<{ label: string; value: string }>;
+    hasPdfs?: boolean;
+  }
+
+  const LIVE_TOURS: LiveTourItem[] = [
+    {
+      id: 'anchialo',
+      domain: 'anchialo.com',
+      tag: 'Live Australian Online Store',
+      badge: 'LIVE SITE TOUR • 01',
+      client: 'ANCHIALO Australia (anchialo.com)',
+      liveUrl: 'https://anchialo.com',
+      videoMp4: '/videos/case-anchialo.mp4',
+      videoWebm: '/videos/case-anchialo.webm',
+      poster: '/media/showcase/poster-anchialo-store.webp',
+      headline: 'Launching Australia’s Lake Pomorie Magnesium Gel & Oil recovery store with Melbourne dispatch',
+      quote:
+        'Engineered from scratch for speed and scientific credibility—showcasing five signature botanical formulations (253.14 g/L Magnesium Chloride & 70.36 g/L Magnesium Sulfate) dispatched directly from Melbourne for athletes and clinics.',
+      author: 'ANCHIALO Australia',
+      role: 'Official Australian Store — Melbourne, VIC',
+      avatar: '/media/brands/anchialo-brand.webp',
+      monogram: 'AN',
+      stats: [
+        { label: 'MgCl₂ Formula', value: '253 g/L' },
+        { label: 'Product Line', value: '5 Blends' },
+        { label: 'Page Speed', value: '100/100' },
+      ],
+      hasPdfs: true,
+    },
+    {
+      id: 'cptmma',
+      domain: 'cptmma.com',
+      tag: 'Live Melbourne Sports Platform',
+      badge: 'LIVE SITE TOUR • 02',
+      client: 'CPT MMA Melbourne (cptmma.com)',
+      liveUrl: 'https://cptmma.com',
+      videoMp4: '/videos/case-cptmma.mp4',
+      videoWebm: '/videos/case-cptmma.webm',
+      poster: '/media/showcase/poster-cpt-combat.webp',
+      headline: 'High-impact fight protocols & private application platform for ONE Championship veteran Sotir Kichukov',
+      quote:
+        'Every frame carries the discipline of a real fight camp. The dark video architecture, clear training protocols, and streamlined application funnel keep our Melbourne small-group and 1-on-1 coaching rosters filled with committed athletes.',
+      author: 'Sotir Kichukov',
+      role: 'Head Coach & ONE Championship Veteran — Melbourne',
+      avatar: '/media/brands/cpt-mark.webp',
+      monogram: 'CP',
+      stats: [
+        { label: 'Head Coach', value: 'ONE Vet' },
+        { label: 'Mobile Load', value: '0.78 sec' },
+        { label: 'Intake Model', value: 'Application' },
+      ],
+    },
+    {
+      id: 'aeterna',
+      domain: 'aeterna.website',
+      tag: 'Live Interactive Flagship',
+      badge: 'LIVE SITE TOUR • 03',
+      client: 'AETERNA Platform (aeterna.website)',
+      liveUrl: 'https://aeterna.website',
+      videoMp4: '/videos/case-aeterna.mp4',
+      videoWebm: '/videos/case-aeterna.webm',
+      poster: '/media/showcase/site-aeterna.webp',
+      headline: 'High-impact interactive flagship built for instant worldwide speed and visual authority',
+      quote:
+        'Combining bold dark-mode design, smooth interactive motion, and instant mobile speed proves how a premium digital platform commands attention from the very first second.',
+      author: 'AETERNA Technologies',
+      role: 'Flagship Engineering — Australia & EU',
+      avatar: '',
+      monogram: 'AE',
+      stats: [
+        { label: 'Page Speed', value: '100/100' },
+        { label: 'Smooth Motion', value: '60 FPS' },
+        { label: 'Global Load', value: '< 0.8s' },
+      ],
+    },
+  ];
+
   const clientShowcaseStudies = CASE_STUDIES.slice(1);
 
   let lightboxTemplate = $state<TemplateBlueprint | null>(null);
-  let activeSlideIdx = $state(0);
+  let activeTourIdx = $state(0);
   let slidePaused = $state(false);
   let deckStageEl: HTMLDivElement | undefined = $state();
   let clientsRowsEl: HTMLDivElement | undefined = $state();
-  let currentSlide = $derived(ANCHIALO_SHOWCASE_SLIDES[activeSlideIdx]);
+  let currentTour = $derived(LIVE_TOURS[activeTourIdx]);
 
   function selectTemplateForQuote(tpl: TemplateBlueprint) {
     lightboxTemplate = null;
@@ -47,19 +139,18 @@
     }
   }
 
-  function prevSlide() {
-    activeSlideIdx =
-      (activeSlideIdx - 1 + ANCHIALO_SHOWCASE_SLIDES.length) % ANCHIALO_SHOWCASE_SLIDES.length;
+  function prevTour() {
+    activeTourIdx = (activeTourIdx - 1 + LIVE_TOURS.length) % LIVE_TOURS.length;
   }
 
-  function nextSlide() {
-    activeSlideIdx = (activeSlideIdx + 1) % ANCHIALO_SHOWCASE_SLIDES.length;
+  function nextTour() {
+    activeTourIdx = (activeTourIdx + 1) % LIVE_TOURS.length;
   }
 
   onMount(() => {
     const timer = setInterval(() => {
       if (!slidePaused) {
-        activeSlideIdx = (activeSlideIdx + 1) % ANCHIALO_SHOWCASE_SLIDES.length;
+        activeTourIdx = (activeTourIdx + 1) % LIVE_TOURS.length;
       }
     }, 7500);
 
@@ -88,7 +179,7 @@
   });
 
   $effect(() => {
-    const idx = activeSlideIdx;
+    const idx = activeTourIdx;
     if (!deckStageEl) return;
     const slides = deckStageEl.querySelectorAll('.deck-slide');
     slides.forEach((slideEl, sIdx) => {
@@ -229,34 +320,34 @@
 
   <!-- High-Contrast Editorial Case Studies -->
   <div class="container case-stack">
-    {#if featuredStudy}
-      <article class="case-white-card" data-reveal>
-        <div class="case-white-card__copy">
-          <div class="white-top-meta">
-            <span class="white-kicker">{featuredStudy.tag}</span>
-            <span class="stars" role="img" aria-label="5 out of 5 stars">
-              {#each [0, 1, 2, 3, 4] as _}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2.5l2.93 5.95 6.57.95-4.75 4.63 1.12 6.54L12 17.48l-5.87 3.09 1.12-6.54L2.5 9.4l6.57-.95L12 2.5z" />
-                </svg>
-              {/each}
-            </span>
-          </div>
-
-          <h3>{featuredStudy.client}</h3>
-          <p class="white-headline">{featuredStudy.headline}</p>
-          <blockquote class="white-quote">“{featuredStudy.quote}”</blockquote>
-
-          <div class="white-stats">
-            {#each featuredStudy.stats as stat}
-              <div>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
+    <article class="case-white-card" data-reveal>
+      <div class="case-white-card__copy">
+        <div class="white-top-meta">
+          <span class="white-kicker">{currentTour.tag}</span>
+          <span class="stars" role="img" aria-label="5 out of 5 stars">
+            {#each [0, 1, 2, 3, 4] as _}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.5l2.93 5.95 6.57.95-4.75 4.63 1.12 6.54L12 17.48l-5.87 3.09 1.12-6.54L2.5 9.4l6.57-.95L12 2.5z" />
+              </svg>
             {/each}
-          </div>
+          </span>
+        </div>
 
-          <!-- Quick-Access Official PDF Document Strip -->
+        <h3>{currentTour.client}</h3>
+        <p class="white-headline">{currentTour.headline}</p>
+        <blockquote class="white-quote">“{currentTour.quote}”</blockquote>
+
+        <div class="white-stats">
+          {#each currentTour.stats as stat}
+            <div>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          {/each}
+        </div>
+
+        <!-- Quick-Access Official PDF Document Strip (if available) -->
+        {#if currentTour.hasPdfs}
           <div class="white-pdf-strip" aria-label="Official ANCHIALO PDF Dossiers">
             <a
               href="https://anchialo.com/assets/official_drive_assets/Quality_Certificate.docx.pdf"
@@ -283,121 +374,130 @@
               Wholesale Guide PDF ↗
             </a>
           </div>
+        {/if}
 
-          <div class="white-footer">
-            <div class="white-author">
-              {#if featuredStudy.avatar}
-                <img
-                  src={featuredStudy.avatar}
-                  alt={`${featuredStudy.client} brand mark`}
-                  class="brand-badge-img"
-                  loading="lazy"
-                />
-              {:else}
-                <span class="monogram-avatar" aria-hidden="true">{featuredStudy.monogram}</span>
-              {/if}
-              <div>
-                <strong>{featuredStudy.author}</strong>
-                <span>{featuredStudy.role}</span>
-              </div>
-            </div>
-
-            {#if featuredStudy.liveUrl}
-              <a href={featuredStudy.liveUrl} target="_blank" rel="noopener" class="white-visit-cta">
-                Visit {featuredStudy.liveDomain} ↗
-              </a>
+        <div class="white-footer">
+          <div class="white-author">
+            {#if currentTour.avatar}
+              <img
+                src={currentTour.avatar}
+                alt={`${currentTour.client} brand mark`}
+                class="brand-badge-img"
+                loading="lazy"
+              />
+            {:else}
+              <span class="monogram-avatar" aria-hidden="true">{currentTour.monogram}</span>
             {/if}
+            <div>
+              <strong>{currentTour.author}</strong>
+              <span>{currentTour.role}</span>
+            </div>
           </div>
+
+          <a href={currentTour.liveUrl} target="_blank" rel="noopener" class="white-visit-cta">
+            Visit {currentTour.domain} ↗
+          </a>
         </div>
+      </div>
 
-        <!-- Rotating Aerial Red Salt Lakes + Official Lab Certificate PDF Deck -->
-        <div
-          class="case-white-card__visual"
-          onmouseenter={() => (slidePaused = true)}
-          onmouseleave={() => (slidePaused = false)}
-          role="region"
-          aria-label="ANCHIALO aerial red salt lakes photography and certified PDF documents carousel"
-        >
-          <div class="white-browser-bar">
-            <div class="browser-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <a href="https://anchialo.com" target="_blank" rel="noopener" class="browser-domain">
-              https://anchialo.com ↗
-            </a>
-            <span class="slide-counter">
-              {String(activeSlideIdx + 1).padStart(2, '0')} / {String(ANCHIALO_SHOWCASE_SLIDES.length).padStart(2, '0')}
-            </span>
-            {#if currentSlide.pdfUrl}
-              <a href={currentSlide.pdfUrl} target="_blank" rel="noopener" class="bar-pdf-btn">
-                Open Official PDF ↗
-              </a>
-            {/if}
+      <!-- Live Site Tour Frame (anchialo.com, cptmma.com, aeterna.website) -->
+      <div
+        class="case-white-card__visual"
+        onmouseenter={() => (slidePaused = true)}
+        onmouseleave={() => (slidePaused = false)}
+        role="region"
+        aria-label="Direct visual preview and video tour of live client platforms"
+      >
+        <div class="white-browser-bar">
+          <div class="browser-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
           </div>
 
-          <div class="deck-stage" class:is-doc={currentSlide.isDocument} bind:this={deckStageEl}>
-            {#each ANCHIALO_SHOWCASE_SLIDES as slide, idx (slide.id)}
-              <div
-                class="deck-slide"
-                class:active={idx === activeSlideIdx}
-                class:is-doc={slide.isDocument}
-                aria-hidden={idx !== activeSlideIdx}
+          <div class="tour-domain-tabs" role="tablist" aria-label="Select live client platform to tour">
+            {#each LIVE_TOURS as tour, idx (tour.id)}
+              <button
+                type="button"
+                role="tab"
+                class="tour-tab-btn"
+                class:active={idx === activeTourIdx}
+                aria-selected={idx === activeTourIdx}
+                onclick={() => (activeTourIdx = idx)}
               >
-                {#if slide.video}
-                  <video
-                    src={slide.video}
-                    poster={slide.image}
-                    loop
-                    muted
-                    playsinline
-                    preload="none"
-                  ></video>
-                {:else}
-                  <img src={slide.image} alt={slide.title} loading="lazy" decoding="async" />
-                {/if}
-              </div>
+                <span class="tab-dot" aria-hidden="true"></span>
+                {tour.domain}
+              </button>
             {/each}
+          </div>
 
-            <button
-              type="button"
-              class="deck-nav deck-nav--prev"
-              onclick={prevSlide}
-              aria-label="Previous visual or document"
+          <a href={currentTour.liveUrl} target="_blank" rel="noopener" class="bar-visit-btn">
+            Open ↗
+          </a>
+
+          <span class="slide-counter">
+            {String(activeTourIdx + 1).padStart(2, '0')} / {String(LIVE_TOURS.length).padStart(2, '0')}
+          </span>
+        </div>
+
+        <div class="deck-stage" bind:this={deckStageEl}>
+          {#each LIVE_TOURS as tour, idx (tour.id)}
+            <div
+              class="deck-slide"
+              class:active={idx === activeTourIdx}
+              aria-hidden={idx !== activeTourIdx}
             >
-              ‹
-            </button>
-            <button
-              type="button"
-              class="deck-nav deck-nav--next"
-              onclick={nextSlide}
-              aria-label="Next visual or document"
-            >
-              ›
-            </button>
+              <video
+                src={tour.videoMp4}
+                poster={tour.poster}
+                loop
+                muted
+                playsinline
+                preload="none"
+              >
+                <source src={tour.videoWebm} type="video/webm" />
+                <source src={tour.videoMp4} type="video/mp4" />
+              </video>
+            </div>
+          {/each}
 
-            <div class="deck-overlay">
-              <div class="deck-caption">
-                <span class="deck-badge">{currentSlide.badge}</span>
-                <strong>{currentSlide.title}</strong>
-              </div>
+          <button
+            type="button"
+            class="deck-nav deck-nav--prev"
+            onclick={prevTour}
+            aria-label="Previous live site tour"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            class="deck-nav deck-nav--next"
+            onclick={nextTour}
+            aria-label="Next live site tour"
+          >
+            ›
+          </button>
 
-              <div class="deck-dots" role="tablist" aria-label="Select ANCHIALO photo or PDF slide">
-                {#each ANCHIALO_SHOWCASE_SLIDES as slide, idx (slide.id)}
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeSlideIdx}
-                    aria-label={slide.title}
-                    class:active={idx === activeSlideIdx}
-                    onclick={() => (activeSlideIdx = idx)}
-                  ></button>
-                {/each}
-              </div>
+          <div class="deck-overlay">
+            <div class="deck-caption">
+              <span class="deck-badge">{currentTour.badge}</span>
+              <strong>{currentTour.client}</strong>
+            </div>
+
+            <div class="deck-dots" role="tablist" aria-label="Select live site tour slide">
+              {#each LIVE_TOURS as tour, idx (tour.id)}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeTourIdx}
+                  aria-label={tour.title}
+                  class:active={idx === activeTourIdx}
+                  onclick={() => (activeTourIdx = idx)}
+                ></button>
+              {/each}
             </div>
           </div>
         </div>
-      </article>
-    {/if}
+      </div>
+    </article>
 
     <div class="clients-showcase-frame" data-reveal>
       <div class="clients-showcase-head">
@@ -1172,6 +1272,74 @@
     font-weight: 600;
     color: $accent-blue-light;
     margin-right: auto;
+  }
+
+  .tour-domain-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: auto;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .tour-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.72);
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background $transition-fast, color $transition-fast, border-color $transition-fast;
+
+    .tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    &.active {
+      background: rgba(1, 106, 212, 0.25);
+      border-color: rgba(132, 181, 230, 0.55);
+      color: #ffffff;
+
+      .tab-dot {
+        background: #10b981;
+        box-shadow: 0 0 6px #10b981;
+      }
+    }
+  }
+
+  .bar-visit-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.6rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-family: $font-mono;
+    font-weight: 500;
+    transition: background $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      background: $accent-cobalt;
+      border-color: rgba(132, 181, 230, 0.6);
+    }
   }
 
   .slide-counter {
