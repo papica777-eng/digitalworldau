@@ -70,14 +70,14 @@
           <span>Melbourne Academy</span>
         </a>
 
-        <a href="https://originalglazing.com.au" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
-          <strong>originalglazing.com.au ↗</strong>
-          <span>Melbourne 24/7 Trades</span>
+        <a href="https://aeterna.website" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
+          <strong>aeterna.website ↗</strong>
+          <span>Interactive Flagship</span>
         </a>
 
-        <a href="https://bambuddha.com.au" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
-          <strong>bambuddha.com.au ↗</strong>
-          <span>Melbourne Hospitality</span>
+        <a href="/free-website-audit/" class="hero-tile hero-tile--link">
+          <strong>Free 48h Audit →</strong>
+          <span>Speed &amp; Lead Check</span>
         </a>
       </div>
     </div>

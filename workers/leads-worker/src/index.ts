@@ -152,6 +152,7 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
     let message = '';
     let auditWebsite = '';
     let bookedSlot = '';
+    let selectedTemplate = '';
     let pageUrl = '';
     let honeypot = '';
     let attachment: { filename: string; contentType: string; bytes: Uint8Array } | null = null;
@@ -168,6 +169,7 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
       message = String(form.get('message') || '').trim();
       auditWebsite = String(form.get('auditWebsite') || '').trim();
       bookedSlot = String(form.get('bookedSlot') || '').trim();
+      selectedTemplate = String(form.get('selectedTemplate') || '').trim();
       pageUrl = String(form.get('pageUrl') || '').trim();
       honeypot = String(form.get('dw_hp_trap') || '').trim();
 
@@ -198,6 +200,7 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
       message = String(data.message || '').trim();
       auditWebsite = String(data.auditWebsite || '').trim();
       bookedSlot = String(data.bookedSlot || '').trim();
+      selectedTemplate = String(data.selectedTemplate || '').trim();
       pageUrl = String(data.pageUrl || '').trim();
       honeypot = String(data.dw_hp_trap || '').trim();
     } else {
@@ -229,6 +232,7 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
       budget,
       auditWebsite: auditWebsite || undefined,
       bookedSlot: bookedSlot || undefined,
+      selectedTemplate: selectedTemplate || undefined,
       message,
       pageUrl,
       attachment: attachment ? { filename: attachment.filename, bytes: attachment.bytes.length } : null,
@@ -256,6 +260,7 @@ async function handleRequest(request: Request, env: Env, ctx: ExecutionContext):
       `Phone: ${phone || 'Not provided'}`,
       `Services: ${record.scopes}`,
       `Budget (${currency}): ${budget || 'Not specified'}`,
+      selectedTemplate ? `Selected Template Style: ${selectedTemplate}` : '',
       auditWebsite ? `Audit Website URL: ${auditWebsite}` : '',
       bookedSlot ? `Requested 15-Min Call Slot (Melbourne AEST/AEDT): ${bookedSlot}` : '',
       `Attachment: ${attachment ? `${attachment.filename} (${Math.round(attachment.bytes.length / 1024)} KB)` : 'None'}`,

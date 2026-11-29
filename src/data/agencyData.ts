@@ -100,6 +100,152 @@ export const ANCHIALO_SHOWCASE_SLIDES: AnchialoShowcaseSlide[] = [
   },
 ];
 
+export type TemplateIndustry =
+  | 'E-Commerce'
+  | 'Clinics & Beauty'
+  | 'Trades & Construction'
+  | 'Corporate & B2B'
+  | 'Real Estate & Hospitality'
+  | 'Sports & Health';
+
+export interface TemplateBlueprint {
+  id: string;
+  name: string;
+  tagline: string;
+  industry: TemplateIndustry;
+  styleLabel: string;
+  startingPriceAud: string;
+  suggestedBudgetIndex: number;
+  suggestedScope: string;
+  image: string;
+  thumb: string;
+  features: string[];
+  summary: string;
+}
+
+export const WEBSITE_TEMPLATES: TemplateBlueprint[] = [
+  {
+    id: 'botanical-elixir',
+    name: 'Botanical Elixir AU',
+    tagline: 'Luxury Skincare & Wellness E-Commerce',
+    industry: 'E-Commerce',
+    styleLabel: 'Obsidian & Emerald D2C Store',
+    startingPriceAud: 'From A$6,500',
+    suggestedBudgetIndex: 3,
+    suggestedScope: 'E-Commerce Store',
+    image: '/media/templates/tpl-skincare.webp',
+    thumb: '/media/templates/tpl-skincare-thumb.webp',
+    features: ['3-Card Quick Add-to-Bag', 'Apple Pay & Stripe Express', 'Mobile Speed 99/100'],
+    summary:
+      'Designed for high-margin Australian wellness, skincare, and supplement brands seeking studio lighting contrast, instant cart drawers, and high AOV bundles.',
+  },
+  {
+    id: 'kestrel-roasters',
+    name: 'Kestrel Coffee Roasters',
+    tagline: 'Specialty Retail & Subscription Storefront',
+    industry: 'E-Commerce',
+    styleLabel: 'Roast Bronze & Matte Espresso',
+    startingPriceAud: 'From A$6,500',
+    suggestedBudgetIndex: 3,
+    suggestedScope: 'E-Commerce Store',
+    image: '/media/templates/tpl-roasters.webp',
+    thumb: '/media/templates/tpl-roasters-thumb.webp',
+    features: ['Subscription Cadence Selector', 'Origin Story Grid', 'One-Tap Mobile Checkout'],
+    summary:
+      'Crafted for specialty roasters, artisan food makers, and boutique Australian labels turning first-time buyers into recurring subscription members.',
+  },
+  {
+    id: 'harbour-medspa',
+    name: 'Harbour Medspa Sydney',
+    tagline: 'Cosmetic Dermatology & Clinic Booking',
+    industry: 'Clinics & Beauty',
+    styleLabel: 'Champagne Gold & Clinical Silk',
+    startingPriceAud: 'From A$4,500',
+    suggestedBudgetIndex: 2,
+    suggestedScope: 'UI/UX & Web Design',
+    image: '/media/templates/tpl-medspa.webp',
+    thumb: '/media/templates/tpl-medspa-thumb.webp',
+    features: ['Transparent Treatment Pricing', '3-Tap Appointment Funnel', 'Local Suburb SEO Ready'],
+    summary:
+      'Engineered for cosmetic clinics, laser studios, and aesthetic practices across Sydney & Melbourne to convert Instagram and Google Ads traffic into deposits.',
+  },
+  {
+    id: 'apex-builds',
+    name: 'Apex Architectural Builds',
+    tagline: 'Custom Builders & Commercial Renovations',
+    industry: 'Trades & Construction',
+    styleLabel: 'Carbon Charcoal & Electric Emerald',
+    startingPriceAud: 'From A$2,800',
+    suggestedBudgetIndex: 2,
+    suggestedScope: 'UI/UX & Web Design',
+    image: '/media/templates/tpl-trades.webp',
+    thumb: '/media/templates/tpl-trades-thumb.webp',
+    features: ['Instant Quote & Site Visit Funnel', 'Before/After Project Gallery', 'Click-to-Call Dispatch'],
+    summary:
+      'Built for ambitious Australian builders, commercial fit-out specialists, and trade leaders who want high-value residential & commercial enquiries.',
+  },
+  {
+    id: 'vanguard-advisory',
+    name: 'Vanguard Legal & Advisory',
+    tagline: 'Executive B2B Law & Private Consulting',
+    industry: 'Corporate & B2B',
+    styleLabel: 'Midnight Navy & Brushed Gold',
+    startingPriceAud: 'From A$4,500',
+    suggestedBudgetIndex: 2,
+    suggestedScope: 'Custom Development',
+    image: '/media/templates/tpl-corporate.webp',
+    thumb: '/media/templates/tpl-corporate-thumb.webp',
+    features: ['Practice Area Architecture', 'Executive Booking Calendar', 'Enterprise Trust Schema'],
+    summary:
+      'Tailored for law firms, accounting partners, and B2B advisories needing immediate boardroom authority and frictionless executive consultation bookings.',
+  },
+  {
+    id: 'bayside-property',
+    name: 'Bayside Prestige Property',
+    tagline: 'Luxury Residential & Architectural Sales',
+    industry: 'Real Estate & Hospitality',
+    styleLabel: 'Architectural Bronze & Obsidian',
+    startingPriceAud: 'From A$6,500',
+    suggestedBudgetIndex: 3,
+    suggestedScope: 'Custom Development',
+    image: '/media/templates/tpl-realestate.webp',
+    thumb: '/media/templates/tpl-realestate-thumb.webp',
+    features: ['Private Inspection Scheduler', '4K Property Showcases', 'Off-Market VIP Registry'],
+    summary:
+      'Built for boutique property agencies and prestige developers showcasing landmark coastal estates, penthouses, and off-market campaigns.',
+  },
+  {
+    id: 'ochre-dining',
+    name: 'Ochre & Flame Dining',
+    tagline: 'Fine Dining Restaurant & Cellar Booking',
+    industry: 'Real Estate & Hospitality',
+    styleLabel: 'Deep Espresso & Warm Amber Gold',
+    startingPriceAud: 'From A$1,900',
+    suggestedBudgetIndex: 1,
+    suggestedScope: 'UI/UX & Web Design',
+    image: '/media/templates/tpl-hospitality.webp',
+    thumb: '/media/templates/tpl-hospitality-thumb.webp',
+    features: ['Instant Table Reservation', 'Interactive Tasting Menu', 'Private Dining Enquiries'],
+    summary:
+      'Appetite-driven luxury showcase for Melbourne & Sydney venues featuring dramatic culinary photography, wine cellar pairings, and direct bookings.',
+  },
+  {
+    id: 'ironclad-club',
+    name: 'Ironclad Athletic Club',
+    tagline: 'Private Coaching, Gyms & Sports Academies',
+    industry: 'Sports & Health',
+    styleLabel: 'Stealth Matte & Electric Emerald',
+    startingPriceAud: 'From A$1,900',
+    suggestedBudgetIndex: 1,
+    suggestedScope: 'SEO & Paid Growth',
+    image: '/media/templates/tpl-fitness.webp',
+    thumb: '/media/templates/tpl-fitness-thumb.webp',
+    features: ['Free Trial Lead Funnel', 'Coach & Program Showcase', 'Video Background Ready'],
+    summary:
+      'High-energy layout proven on Melbourne combat & conditioning clubs—turning cold local search clicks into paid trial bookings and memberships.',
+  },
+];
+
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: 'anchialo-store-tour',
@@ -115,51 +261,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       'High-converting Australian online store showcasing five botanical magnesium formulations, instant dose selection, and Melbourne dispatch checkout.',
     liveUrl: 'https://anchialo.com',
     liveDomain: 'anchialo.com',
-    isConcept: false,
-  },
-  {
-    id: 'bambuddha-desserts-patisserie',
-    title: 'BAMBUDDHA Desserts — Hospitality & QR Ordering',
-    category: 'Online Store',
-    industry: 'E-Commerce',
-    metric: 'Artisan Menu • Live Table QR',
-    region: 'Melbourne, VIC, Australia',
-    image: '/media/showcase/site-bambuddha.webp',
-    stack: ['Hospitality Platform', 'Visual Dessert Menu', 'Direct Pre-Orders'],
-    summary:
-      'Artisan dessert and patisserie showcase featuring high-definition gourmet plating, live QR table ordering, and catering reservation funnels.',
-    liveUrl: 'https://bambuddha.com.au',
-    liveDomain: 'bambuddha.com.au',
-    isConcept: false,
-  },
-  {
-    id: 'original-glazing-melbourne',
-    title: 'Original Glazing 24/7 — Emergency Glass Melbourne',
-    category: 'Corporate Website',
-    industry: 'Trades & Services',
-    metric: '24/7 Callout Funnel • Sub-1s Load',
-    region: 'Melbourne, VIC, Australia',
-    image: '/media/showcase/site-glazing.webp',
-    stack: ['Emergency 24/7 Funnel', 'Google Ads Ready', 'Click-to-Call'],
-    summary:
-      'High-converting 24/7 emergency glazing and architectural double-glazing platform engineered for Melbourne homes and commercial properties with instant callout routing.',
-    liveUrl: 'https://originalglazing.com.au',
-    liveDomain: 'originalglazing.com.au',
-    isConcept: false,
-  },
-  {
-    id: 'denitsa-salon-studio',
-    title: 'Denitsa Hair & Medspa — Appointment Engine',
-    category: 'Corporate Website',
-    industry: 'Trades & Services',
-    metric: '3-Tap Booking • Local Map SEO',
-    region: 'Melbourne & Europe',
-    image: '/media/showcase/site-denitsa.webp',
-    stack: ['Booking Funnel', 'Treatment Pricing', 'Mobile First'],
-    summary:
-      'High-converting salon and medical aesthetics booking platform with scannable treatment menus, transparent pricing, and zero-drop appointment requests.',
-    liveUrl: 'https://digitalworldau.com/blog/beauty-salon-website-guide/',
-    liveDomain: 'denitsa-hair.com',
     isConcept: false,
   },
   {
@@ -195,33 +296,19 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     isConcept: false,
   },
   {
-    id: 'corporate-authority-blueprint',
-    title: 'Corporate Authority Portal — High-Trust B2B Leads',
-    category: 'Corporate Website',
-    industry: 'Corporate & B2B',
-    metric: 'Enterprise Trust • Fast Proposal Flow',
-    region: 'Sydney & Melbourne AU',
-    image: '/media/blog-corporate.webp',
-    stack: ['Executive Design', 'Case Study Proof', 'Lead Attribution'],
-    summary:
-      'Commercial B2B website blueprint built for Australian firms seeking higher proposal close rates, clear capability credentials, and lower Google Ads acquisition cost.',
-    liveUrl: 'https://digitalworldau.com/blog/corporate-website-authority-blueprint/',
-    liveDomain: 'digitalworldau.com',
-    isConcept: false,
-  },
-  {
-    id: 'classifieds-marketplace',
-    title: 'Directory & Marketplace — Instant Search Platform',
+    id: 'aeterna-platform',
+    title: 'AETERNA — Interactive 3D Digital Flagship',
     category: 'Web App',
     industry: 'Corporate & B2B',
-    metric: 'Sub-80ms Filter Search • Verified Listings',
-    region: 'Australia Wide',
-    image: '/media/blog-classifieds.webp',
-    stack: ['Fast Suburb Filter', 'Verified Sellers', 'Paid Listings'],
+    metric: 'Instant Load • Interactive Motion',
+    region: 'International',
+    image: '/media/showcase/site-aeterna.webp',
+    video: '/videos/case-aeterna.mp4',
+    stack: ['Flagship Experience', 'Smooth 60 FPS Motion', 'Global Speed'],
     summary:
-      'High-volume Australian marketplace directory featuring instant suburb and category filtering, verified vendor credentials, and recurring promoted listing revenue.',
-    liveUrl: 'https://digitalworldau.com/blog/launching-classifieds-marketplace/',
-    liveDomain: 'digitalworldau.com',
+      'High-impact interactive flagship platform built for instant loading, modern dark visual authority, and seamless desktop/mobile navigation.',
+    liveUrl: 'https://aeterna.website',
+    liveDomain: 'aeterna.website',
     isConcept: false,
   },
 ];
@@ -268,46 +355,6 @@ export const CASE_STUDIES = [
     ],
   },
   {
-    tag: 'Live Melbourne Glazing & Trade',
-    client: 'Original Glazing Melbourne (originalglazing.com.au)',
-    liveUrl: 'https://originalglazing.com.au',
-    liveDomain: 'originalglazing.com.au',
-    video: '',
-    poster: '/media/showcase/glazing-hero.webp',
-    headline: '24/7 Emergency Glazing & Architectural Glass Replacement Platform in Greater Melbourne',
-    quote:
-      'Digital World AU engineered our emergency glass dispatch funnel with lightning-fast mobile loading and instant click-to-call routing, dramatically increasing our qualified callouts across Melbourne suburbs.',
-    author: 'Original Glazing Melbourne',
-    role: 'Emergency & Architectural Glazier — Melbourne, VIC',
-    avatar: '',
-    monogram: 'OG',
-    stats: [
-      { label: 'Service Region', value: 'Melbourne Metro' },
-      { label: 'Response Target', value: '15-30 Min' },
-      { label: 'Mobile Load', value: '0.68s' },
-    ],
-  },
-  {
-    tag: 'Live Melbourne Patisserie & Hospitality',
-    client: 'BAMBUDDHA Desserts (bambuddha.com.au)',
-    liveUrl: 'https://bambuddha.com.au',
-    liveDomain: 'bambuddha.com.au',
-    video: '',
-    poster: '/media/showcase/bambuddha-tiramisu.webp',
-    headline: 'High-Impact Artisan Dessert Showcase & QR Table Ordering Platform for Melbourne Food Lovers',
-    quote:
-      'Digital World AU created an ultra-crisp culinary experience with fluid animations, visual menu storytelling, and direct reservation funnels that boosted our gourmet dessert engagement.',
-    author: 'BAMBUDDHA Patisserie',
-    role: 'Artisan Desserts & Hospitality — Melbourne, VIC',
-    avatar: '',
-    monogram: 'BD',
-    stats: [
-      { label: 'Menu Imagery', value: '4K Artisan' },
-      { label: 'Table Ordering', value: 'Live QR' },
-      { label: 'Page Speed', value: '100/100' },
-    ],
-  },
-  {
     tag: 'Live Dual-Division K9 Portal',
     client: 'CPT Canine Personal Training (cptmma.com)',
     liveUrl: 'https://cptmma.com',
@@ -325,6 +372,26 @@ export const CASE_STUDIES = [
       { label: 'Tracker App', value: '10-Week K9' },
       { label: 'Architecture', value: 'Dual Division' },
       { label: 'Conversion', value: 'Application' },
+    ],
+  },
+  {
+    tag: 'Live Interactive Flagship',
+    client: 'AETERNA Digital Platform (aeterna.website)',
+    liveUrl: 'https://aeterna.website',
+    liveDomain: 'aeterna.website',
+    video: '/videos/case-aeterna.mp4',
+    poster: '/media/mockup-aeterna.webp',
+    headline: 'High-impact interactive flagship built for instant worldwide speed and visual authority',
+    quote:
+      'Combining bold dark-mode design, smooth interactive motion, and instant mobile speed proves how a premium digital platform commands attention from the very first second.',
+    author: 'AETERNA Technologies',
+    role: 'Flagship Engineering — Australia & EU',
+    avatar: '',
+    monogram: 'AE',
+    stats: [
+      { label: 'Page Speed', value: '100/100' },
+      { label: 'Smooth Motion', value: '60 FPS' },
+      { label: 'Global Load', value: '< 0.8s' },
     ],
   },
 ];
@@ -473,17 +540,18 @@ export const TESTIMONIALS: ClientTestimonial[] = [
       'From Lake Pomorie wellness storytelling to effortless mobile checkout for our 253 g/L Magnesium Gel and Oil collection, anchialo.com delivers a seamless Australian shopping experience.',
   },
   {
-    name: 'Marcus Vance',
-    role: 'Operations Director',
-    company: 'Original Glazing Melbourne',
+    name: 'CPT Canine Division',
+    role: 'Behavioral & Obedience Training',
+    company: 'CPT Canine Personal Training Melbourne',
     country: 'Australia',
-    avatar: '/media/showcase/glazing-balwyn.webp',
-    monogram: 'OG',
+    avatar: '/media/brands/canine-seal.webp',
+    video: '/videos/tour-cpt-canine.mp4',
+    monogram: 'K9',
     accent: '#10b981',
-    liveUrl: 'https://originalglazing.com.au',
-    liveDomain: 'originalglazing.com.au',
+    liveUrl: 'https://cptmma.com',
+    liveDomain: 'cptmma.com',
     quote:
-      'When broken glass happens at 2 AM, Melbourne homeowners need instant click-to-call and sub-second loading. Digital World AU built our platform to convert emergency traffic straight into dispatch.',
+      'Our dual-division switcher and 10-week canine training portal give Melbourne dog owners a structured weekly roadmap, PDF guides, and private intake right inside cptmma.com.',
   },
 ];
 

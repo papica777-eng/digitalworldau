@@ -28,6 +28,7 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
     const message = (formData.get('message') as string) || '';
     const auditWebsite = (formData.get('auditWebsite') as string) || '';
     const bookedSlot = (formData.get('bookedSlot') as string) || '';
+    const selectedTemplate = (formData.get('selectedTemplate') as string) || '';
     const pageUrl = (formData.get('pageUrl') as string) || 'https://digitalworldau.com/';
 
     const emailSubject = `🚀 [NEW LEAD ${refCode}] ${name} — ${scopes} (${budget || 'Flexible'})`;
@@ -40,6 +41,7 @@ New Project Inquiry Received via Digital World AU:
 • Client Phone: ${phone || 'Not provided'}
 • Services Requested: ${scopes}
 • Budget: ${budget} ${currency}
+• Selected Template Style: ${selectedTemplate || 'Custom Bespoke Design'}
 • Audit Website URL: ${auditWebsite || 'Not provided'}
 • 15-Min Call Slot (AEST/AEDT): ${bookedSlot || 'Not booked'}
 • Source Page: ${pageUrl}

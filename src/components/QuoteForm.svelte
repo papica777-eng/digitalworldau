@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BUDGET_TIERS } from '../data/agencyData';
+  import { BUDGET_TIERS, WEBSITE_TEMPLATES, type TemplateBlueprint } from '../data/agencyData';
   import { currencyStore } from '../lib/currency.svelte';
   import { generateInquiryRef, validateBriefAttachment } from '../lib/wasm';
 
@@ -82,6 +82,15 @@
   let formMode = $state<FormMode>(defaultScope === 'Free 48-Hour Website Audit' ? 'audit' : 'quote');
   let selectedScopes = $state<string[]>(
     defaultScope === 'Free 48-Hour Website Audit' ? ['UI/UX & Web Design'] : [defaultScope]
+  );
+  let selectedTemplateId = $state<string>('custom');
+  let selectedTemplateObj = $derived(
+    WEBSITE_TEMPLATES.find((t) => t.id === selectedTemplateId) || null
+  );
+  let selectedTemplateLabel = $derived(
+    selectedTemplateObj
+      ? `${selectedTemplateObj.name} (${selectedTemplateObj.industry} — ${selectedTemplateObj.startingPriceAud})`
+      : 'Custom Bespoke Design'
   );
   let name = $state('');
   let email = $state('');
@@ -191,8 +200,23 @@
       }
     };
 
+    const onTemplateSelect = (ev: Event) => {
+      const tpl = (ev as CustomEvent<TemplateBlueprint>).detail;
+      if (!tpl) return;
+      formMode = 'quote';
+      selectedTemplateId = tpl.id;
+      budgetIndex = tpl.suggestedBudgetIndex;
+      if (tpl.suggestedScope && !selectedScopes.includes(tpl.suggestedScope)) {
+        selectedScopes = [tpl.suggestedScope, ...selectedScopes];
+      }
+      submittedRef = '';
+      formError = '';
+    };
+
+    window.addEventListener('dw:select-template', onTemplateSelect);
     document.addEventListener('click', onDocumentClick);
     return () => {
+      window.removeEventListener('dw:select-template', onTemplateSelect);
       document.removeEventListener('click', onDocumentClick);
     };
   });
@@ -287,6 +311,7 @@
         formMode === 'call' ? `Requested 15-Min Slot: ${fullSlotLabel}` : '',
         `Services: ${scopesText}`,
         `Investment / Scope: ${budgetText}`,
+        formMode === 'quote' ? `Selected Template Style: ${selectedTemplateLabel}` : '',
         attachmentName ? `Attachment Verified: ${attachmentName}` : '',
         '',
         formMode === 'audit'
@@ -330,6 +355,7 @@
       );
       if (auditWebsite.trim()) fd.set('auditWebsite', auditWebsite.trim());
       if (fullSlotLabel) fd.set('bookedSlot', fullSlotLabel);
+      if (formMode === 'quote') fd.set('selectedTemplate', selectedTemplateLabel);
       fd.set('dw_hp_trap', hpTrap);
       if (typeof window !== 'undefined') {
         fd.set('pageUrl', window.location.href);
@@ -643,6 +669,52 @@
                 {submitting ? 'Reserving Slot...' : `Confirm 15-Min Call (${melbourneSlotText.split(',')[0]}) →`}
               </button>
             {:else}
+              <div class="scope-group">
+                <div class="tpl-picker-head">
+                  <span class="scope-label">Choose an Example Design Style (Optional)</span>
+                  <span class="tpl-selected-pill">
+                    {selectedTemplateObj ? selectedTemplateObj.name : 'Custom From Scratch'}
+                  </span>
+                </div>
+                <div class="tpl-picker-grid" role="listbox" aria-label="Select visual starting template">
+                  <button
+                    type="button"
+                    class="tpl-thumb-card tpl-thumb-card--custom"
+                    class:selected={selectedTemplateId === 'custom'}
+                    onclick={() => (selectedTemplateId = 'custom')}
+                  >
+                    <div class="tpl-custom-badge">✦</div>
+                    <strong>Custom Bespoke</strong>
+                    <small>Built 100% from scratch</small>
+                  </button>
+                  {#each WEBSITE_TEMPLATES as tpl (tpl.id)}
+                    <button
+                      type="button"
+                      class="tpl-thumb-card"
+                      class:selected={selectedTemplateId === tpl.id}
+                      onclick={() => {
+                        selectedTemplateId = tpl.id;
+                        budgetIndex = tpl.suggestedBudgetIndex;
+                        if (tpl.suggestedScope && !selectedScopes.includes(tpl.suggestedScope)) {
+                          selectedScopes = [tpl.suggestedScope, ...selectedScopes];
+                        }
+                      }}
+                    >
+                      <img
+                        src={tpl.thumb}
+                        alt={tpl.name}
+                        loading="lazy"
+                        decoding="async"
+                        width="160"
+                        height="90"
+                      />
+                      <strong>{tpl.name}</strong>
+                      <small>{tpl.industry}</small>
+                    </button>
+                  {/each}
+                </div>
+              </div>
+
               <div class="scope-group">
                 <span class="scope-label">What can we help you build?</span>
                 <div class="scope-pills">
@@ -1250,6 +1322,105 @@
       font-family: $font-mono;
       font-size: 0.72rem;
       color: $accent-blue-light;
+    }
+  }
+
+  .tpl-picker-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+
+    .scope-label {
+      margin-bottom: 0;
+    }
+  }
+
+  .tpl-selected-pill {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: $radius-pill;
+    background: rgba(0, 245, 160, 0.14);
+    border: 1px solid rgba(0, 245, 160, 0.42);
+    color: $accent-emerald;
+  }
+
+  .tpl-picker-grid {
+    display: flex;
+    gap: 0.55rem;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: thin;
+  }
+
+  .tpl-thumb-card {
+    flex: 0 0 132px;
+    padding: 0.4rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    transition: border-color $transition-fast, background $transition-fast, transform $transition-fast;
+
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    strong {
+      font-size: 0.72rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    small {
+      font-size: 0.64rem;
+      color: $text-muted;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &--custom {
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0.65rem;
+
+      .tpl-custom-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: rgba(1, 106, 212, 0.25);
+        color: $accent-emerald;
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+      }
+    }
+
+    &:hover {
+      border-color: rgba(132, 181, 230, 0.55);
+      transform: translateY(-2px);
+    }
+
+    &.selected {
+      border-color: $accent-emerald;
+      background: rgba(0, 245, 160, 0.1);
+      box-shadow: 0 0 18px rgba(0, 245, 160, 0.2);
     }
   }
 </style>

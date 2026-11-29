@@ -1,35 +1,50 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import {
-    PORTFOLIO_ITEMS,
+    WEBSITE_TEMPLATES,
     CASE_STUDIES,
     ANCHIALO_SHOWCASE_SLIDES,
-    type PortfolioIndustry,
-    type PortfolioItem,
+    type TemplateIndustry,
+    type TemplateBlueprint,
   } from '../data/agencyData';
 
-  const INDUSTRIES: Array<'All' | PortfolioIndustry> = [
+  const INDUSTRIES: Array<'All' | TemplateIndustry> = [
     'All',
     'E-Commerce',
-    'Trades & Services',
-    'Sports & Health',
+    'Clinics & Beauty',
+    'Trades & Construction',
     'Corporate & B2B',
+    'Real Estate & Hospitality',
+    'Sports & Health',
   ];
 
-  let selectedIndustry = $state<'All' | PortfolioIndustry>('All');
-  let filteredItems = $derived(
+  let selectedIndustry = $state<'All' | TemplateIndustry>('All');
+  let filteredTemplates = $derived(
     selectedIndustry === 'All'
-      ? PORTFOLIO_ITEMS
-      : PORTFOLIO_ITEMS.filter((item) => item.industry === selectedIndustry)
+      ? WEBSITE_TEMPLATES
+      : WEBSITE_TEMPLATES.filter((t) => t.industry === selectedIndustry)
   );
+  let marqueeTrackItems = $derived([...WEBSITE_TEMPLATES, ...WEBSITE_TEMPLATES]);
+
   const featuredStudy = CASE_STUDIES[0];
   const clientShowcaseStudies = CASE_STUDIES.slice(1);
 
-  let lightboxItem = $state<PortfolioItem | null>(null);
+  let lightboxTemplate = $state<TemplateBlueprint | null>(null);
   let activeSlideIdx = $state(0);
   let slidePaused = $state(false);
   let deckStageEl: HTMLDivElement | undefined = $state();
   let currentSlide = $derived(ANCHIALO_SHOWCASE_SLIDES[activeSlideIdx]);
+
+  function selectTemplateForQuote(tpl: TemplateBlueprint) {
+    lightboxTemplate = null;
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent<TemplateBlueprint>('dw:select-template', { detail: tpl }));
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
 
   function prevSlide() {
     activeSlideIdx =
@@ -67,8 +82,8 @@
 
 <svelte:window
   onkeydown={(e) => {
-    if (e.key === 'Escape' && lightboxItem) {
-      lightboxItem = null;
+    if (e.key === 'Escape' && lightboxTemplate) {
+      lightboxTemplate = null;
     }
   }}
 />
@@ -76,12 +91,13 @@
 <section class="section portfolio-section" id="projects" aria-labelledby="projects-heading">
   <div class="container" data-reveal>
     <div class="marquee-header-frame">
-      <h2 class="marquee-title" id="projects-heading">Commercial websites built for growth</h2>
+      <span class="eyebrow">Signature Design Templates</span>
+      <h2 class="marquee-title" id="projects-heading">Pick a Brutal Starting Template — Customised 100% to Your Brand</h2>
       <p class="marquee-subtitle">
-        Live Australian storefronts, local trade platforms, and booking systems engineered for mobile speed and inbound leads.
+        Browse our studio-crafted Australian website blueprints below. Hover to pause, inspect any design in full screen, or load it directly into your quote.
       </p>
 
-      <div class="industry-filter-row" role="tablist" aria-label="Filter projects by industry">
+      <div class="industry-filter-row" role="tablist" aria-label="Filter design templates by industry">
         {#each INDUSTRIES as ind}
           <button
             type="button"
@@ -98,73 +114,95 @@
     </div>
   </div>
 
-  <!-- Curated 8-Project Industry Grid -->
-  <div class="container curated-grid-wrap" aria-label="Selected commercial client websites by industry">
-    <div class="curated-grid">
-      {#each filteredItems as project (project.id)}
-        <button
-          type="button"
-          class="marquee-card"
-          onclick={() => (lightboxItem = project)}
-          onmouseenter={(e) => {
-            const v = e.currentTarget.querySelector('video');
-            if (v) v.play().catch(() => {});
-          }}
-          onmouseleave={(e) => {
-            const v = e.currentTarget.querySelector('video');
-            if (v) { v.pause(); v.currentTime = 0; }
-          }}
-          aria-label={`Inspect ${project.title}`}
-        >
-          <!-- Browser Bar Chrome -->
-          <div class="card-browser-bar">
-            <div class="browser-dots" aria-hidden="true">
-              <span class="b-dot b-dot--red"></span>
-              <span class="b-dot b-dot--yellow"></span>
-              <span class="b-dot b-dot--green"></span>
+  {#if selectedIndustry === 'All'}
+    <!-- Smooth GPU Moving Showcase Carousel (2x seamless loop of 8 Brutal Studio Mockups) -->
+    <div class="tpl-marquee-viewport" aria-label="Interactive moving website template showcase">
+      <div class="tpl-marquee-track">
+        {#each marqueeTrackItems as tpl, idx (`${tpl.id}-${idx}`)}
+          <article class="tpl-card tpl-card--marquee">
+            <button
+              type="button"
+              class="tpl-card__preview"
+              onclick={() => (lightboxTemplate = tpl)}
+              aria-label={`Preview ${tpl.name} template`}
+            >
+              <div class="tpl-card__topmeta">
+                <span class="tpl-ind-badge">{tpl.industry}</span>
+                <span class="tpl-price-tag">{tpl.startingPriceAud}</span>
+              </div>
+              <div class="tpl-card__media">
+                <img
+                  src={tpl.image}
+                  alt={`${tpl.name} — ${tpl.tagline}`}
+                  loading="lazy"
+                  decoding="async"
+                  width="440"
+                  height="248"
+                />
+              </div>
+            </button>
+            <div class="tpl-card__footer">
+              <div class="tpl-card__titles">
+                <strong>{tpl.name}</strong>
+                <small>{tpl.styleLabel}</small>
+              </div>
+              <button
+                type="button"
+                class="tpl-use-btn"
+                onclick={() => selectTemplateForQuote(tpl)}
+              >
+                Use Style →
+              </button>
             </div>
-            <div class="browser-url-pill">
-              <svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>https://{project.liveDomain || 'digitalworldau.com'}</span>
-            </div>
-            <span class="browser-badge">{project.industry}</span>
-          </div>
-
-          <div class="card-media-viewport">
-            <img
-              src={project.image}
-              alt={`${project.title} live website showcase`}
-              loading="lazy"
-              decoding="async"
-              width="417"
-              height="260"
-            />
-            {#if project.video}
-              <video
-                src={project.video}
-                poster={project.image}
-                loop
-                muted
-                playsinline
-                preload="none"
-                class="marquee-video"
-              ></video>
-            {/if}
-          </div>
-
-          <div class="card-caption-bar">
-            <div class="card-titles">
-              <strong>{project.title.split('—')[0].trim()}</strong>
-              <small>{project.metric}</small>
-            </div>
-            <span class="marquee-pill marquee-pill--live">
-              {project.video ? `▶ LIVE TOUR` : `● VIEW SITE`}
-            </span>
-          </div>
-        </button>
-      {/each}
+          </article>
+        {/each}
+      </div>
     </div>
-  </div>
+  {:else}
+    <!-- Filtered Industry Grid -->
+    <div class="container curated-grid-wrap" aria-label="Filtered website design templates">
+      <div class="curated-grid">
+        {#each filteredTemplates as tpl (tpl.id)}
+          <article class="tpl-card">
+            <button
+              type="button"
+              class="tpl-card__preview"
+              onclick={() => (lightboxTemplate = tpl)}
+              aria-label={`Preview ${tpl.name} template`}
+            >
+              <div class="tpl-card__topmeta">
+                <span class="tpl-ind-badge">{tpl.industry}</span>
+                <span class="tpl-price-tag">{tpl.startingPriceAud}</span>
+              </div>
+              <div class="tpl-card__media">
+                <img
+                  src={tpl.image}
+                  alt={`${tpl.name} — ${tpl.tagline}`}
+                  loading="lazy"
+                  decoding="async"
+                  width="440"
+                  height="248"
+                />
+              </div>
+            </button>
+            <div class="tpl-card__footer">
+              <div class="tpl-card__titles">
+                <strong>{tpl.name}</strong>
+                <small>{tpl.styleLabel}</small>
+              </div>
+              <button
+                type="button"
+                class="tpl-use-btn"
+                onclick={() => selectTemplateForQuote(tpl)}
+              >
+                Use Style →
+              </button>
+            </div>
+          </article>
+        {/each}
+      </div>
+    </div>
+  {/if}
 
   <!-- High-Contrast Editorial Case Studies -->
   <div class="container case-stack">
@@ -421,73 +459,53 @@
     </div>
   </div>
 
-  {#if lightboxItem}
+  {#if lightboxTemplate}
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div
       class="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={lightboxItem.title}
+      aria-label={lightboxTemplate.name}
       onclick={(e) => {
-        if (e.target === e.currentTarget) lightboxItem = null;
+        if (e.target === e.currentTarget) lightboxTemplate = null;
       }}
       onkeydown={(e) => {
-        if (e.key === 'Escape') lightboxItem = null;
+        if (e.key === 'Escape') lightboxTemplate = null;
       }}
     >
       <div class="lightbox__card">
-        <button type="button" class="lightbox__close" onclick={() => (lightboxItem = null)} aria-label="Close preview">×</button>
-        <div class="lightbox__media" class:is-doc={lightboxItem.isDocument}>
-          {#if lightboxItem.video}
-            <video
-              src={lightboxItem.video}
-              poster={lightboxItem.image}
-              autoplay
-              loop
-              muted
-              playsinline
-              controls
-            ></video>
-          {:else}
-            <img src={lightboxItem.image} alt={lightboxItem.title} />
-          {/if}
+        <button type="button" class="lightbox__close" onclick={() => (lightboxTemplate = null)} aria-label="Close preview">×</button>
+        <div class="lightbox__media">
+          <img src={lightboxTemplate.image} alt={`${lightboxTemplate.name} — ${lightboxTemplate.tagline}`} />
         </div>
         <div class="lightbox__body">
           <div class="lightbox__head">
             <div>
               <span class="tag">
-                {lightboxItem.category} • {lightboxItem.isDocument ? 'Official PDF' : 'Live Production'} • {lightboxItem.region}
+                {lightboxTemplate.industry} • Design Blueprint • {lightboxTemplate.styleLabel}
               </span>
-              <h3>{lightboxItem.title}</h3>
+              <h3>{lightboxTemplate.name} — {lightboxTemplate.tagline}</h3>
             </div>
-            <strong class="lightbox__metric">{lightboxItem.metric}</strong>
+            <strong class="lightbox__metric">{lightboxTemplate.startingPriceAud}</strong>
           </div>
-          <p>{lightboxItem.summary}</p>
+          <p>{lightboxTemplate.summary}</p>
           <div class="lightbox__footer">
             <div class="chips">
-              {#each lightboxItem.stack as tech}
-                <span>{tech}</span>
+              {#each lightboxTemplate.features as feat}
+                <span>✓ {feat}</span>
               {/each}
             </div>
             <div class="lightbox__actions">
-              {#if lightboxItem.pdfUrl}
-                <a href={lightboxItem.pdfUrl} target="_blank" rel="noopener" class="btn btn-primary">
-                  Open Official PDF ↗
-                </a>
-              {/if}
-              {#if lightboxItem.liveUrl}
-                <a
-                  href={lightboxItem.liveUrl}
-                  target="_blank"
-                  rel="noopener"
-                  class={lightboxItem.pdfUrl ? 'btn btn-ghost' : 'btn btn-primary'}
-                >
-                  Open {lightboxItem.liveDomain} ↗
-                </a>
-              {/if}
-              <a href="#contact" class="btn btn-ghost" onclick={() => (lightboxItem = null)}>
-                Request Similar Build
-              </a>
+              <button
+                type="button"
+                class="btn btn-primary"
+                onclick={() => lightboxTemplate && selectTemplateForQuote(lightboxTemplate)}
+              >
+                Build My Site in This Style →
+              </button>
+              <button type="button" class="btn btn-ghost" onclick={() => (lightboxTemplate = null)}>
+                Keep Browsing
+              </button>
             </div>
           </div>
         </div>
@@ -560,6 +578,63 @@
     color: rgba(255, 255, 255, 0.68);
   }
 
+  @keyframes templateMarquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .tpl-marquee-viewport {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    margin-top: -1.75rem;
+    margin-bottom: clamp(4rem, 7vw, 6rem);
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(24px, 5vw, 84px);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    &::before {
+      left: 0;
+      background: linear-gradient(90deg, #000000 0%, transparent 100%);
+    }
+
+    &::after {
+      right: 0;
+      background: linear-gradient(270deg, #000000 0%, transparent 100%);
+    }
+
+    &:hover .tpl-marquee-track,
+    &:focus-within .tpl-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  .tpl-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1.35rem;
+    padding-inline: 1rem;
+    will-change: transform;
+    animation: templateMarquee 44s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
   .curated-grid-wrap {
     position: relative;
     z-index: 3;
@@ -577,39 +652,158 @@
     }
 
     @include respond-up(lg) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  .marquee-card {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 12;
-    border-radius: 16px;
+  .tpl-card {
+    border-radius: 20px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: #090d14;
-    padding: 0;
-    cursor: pointer;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #080b12;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.72);
     display: flex;
     flex-direction: column;
     transition: transform $transition-smooth, border-color $transition-fast, box-shadow $transition-smooth;
 
+    &--marquee {
+      width: clamp(310px, 30vw, 440px);
+      flex-shrink: 0;
+    }
+
     &:hover {
       transform: translateY(-4px);
       border-color: rgba(0, 245, 160, 0.55);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 245, 160, 0.15);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.85), 0 0 28px rgba(0, 245, 160, 0.14);
 
-      .card-media-viewport img {
-        transform: scale(1.03);
-      }
-
-      .marquee-video {
-        opacity: 1;
+      .tpl-card__media img {
         transform: scale(1.03);
       }
     }
+
+    &__preview {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: #05070c;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    &__topmeta {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    &__media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #05070c;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform $transition-smooth;
+      }
+    }
+
+    &__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: rgba(11, 15, 24, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    &__titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 2px;
+
+      strong {
+        font-family: $font-display;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      small {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.62);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .tpl-ind-badge {
+    padding: 0.24rem 0.6rem;
+    border-radius: $radius-pill;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: $font-mono;
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  .tpl-price-tag {
+    padding: 0.24rem 0.62rem;
+    border-radius: $radius-pill;
+    background: rgba(0, 245, 160, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 245, 160, 0.42);
+    font-family: $font-mono;
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: $accent-emerald;
+  }
+
+  .tpl-use-btn {
+    padding: 0.42rem 0.78rem;
+    border-radius: $radius-pill;
+    background: rgba(1, 106, 212, 0.22);
+    border: 1px solid rgba(132, 181, 230, 0.48);
+    color: #ffffff;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $accent-cobalt;
+      border-color: #38bdf8;
+      box-shadow: 0 6px 18px rgba(1, 106, 212, 0.45);
+    }
+  }
+
+  .marquee-card {
+    display: none;
   }
 
   .card-browser-bar {
