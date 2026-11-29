@@ -4,6 +4,7 @@ import AnnouncementBar from '../components/AnnouncementBar.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
+import AdVideo from '../components/AdVideo.svelte';
 
 const schema = [
   {
@@ -65,6 +66,16 @@ const schema = [
             <strong>8 Design Templates →</strong>
             <span>Explore Curated Australian Industry Blueprints</span>
           </a>
+        </div>
+
+        <div class="mel-video-wrap">
+          <AdVideo
+            client:visible
+            src="/videos/ad-audit.mp4"
+            poster="/media/ads/ad-audit.webp"
+            hasVoice={true}
+            caption="Built while Australia sleeps — tap for sound."
+          />
         </div>
 
         <div class="deliverables-grid">
@@ -151,6 +162,10 @@ const schema = [
       font-size: 0.82rem;
       color: $text-secondary;
     }
+  }
+
+  .mel-video-wrap {
+    margin-bottom: 2.5rem;
   }
 
   .deliverables-grid {

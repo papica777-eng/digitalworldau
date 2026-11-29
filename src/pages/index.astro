@@ -7,6 +7,7 @@ import TestimonialsSection from '../components/TestimonialsSection.svelte';
 import TechArsenal from '../components/TechArsenal.astro';
 import ServicesBento from '../components/ServicesBento.astro';
 import WasmRoiCalculator from '../components/WasmRoiCalculator.svelte';
+import AdVideo from '../components/AdVideo.svelte';
 import FounderFaq from '../components/FounderFaq.svelte';
 import BlogHub from '../components/BlogHub.svelte';
 import QuoteForm from '../components/QuoteForm.svelte';
@@ -23,6 +24,17 @@ import SiteFooter from '../components/SiteFooter.astro';
     <TechArsenal />
     <ServicesBento />
     <WasmRoiCalculator client:visible />
+    <section class="section speed-ad-section" aria-label="Why speed converts">
+      <div class="container">
+        <AdVideo
+          client:visible
+          src="/videos/ad-speed.mp4"
+          poster="/media/ads/ad-speed.webp"
+          hasVoice={true}
+          caption="Watch: from 35/100 to 100/100 PageSpeed (tap for sound)."
+        />
+      </div>
+    </section>
     <FounderFaq client:visible />
     <BlogHub client:visible />
     <QuoteForm client:load />

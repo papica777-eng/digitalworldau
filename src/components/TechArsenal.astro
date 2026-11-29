@@ -1,4 +1,6 @@
 ---
+import AdVideo from './AdVideo.svelte';
+
 const benefits = [
   {
     name: 'Sub-Second Mobile Load',
@@ -61,6 +63,15 @@ const benefits = [
           </div>
         </div>
       ))}
+    </div>
+
+    <div class="craft-video-wrap" data-reveal>
+      <AdVideo
+        client:visible
+        src="/videos/ad-craft.mp4"
+        poster="/media/ads/ad-craft.webp"
+        caption="Swiss-watch precision, engineered for Melbourne & Sydney businesses."
+      />
     </div>
 
     <details class="tech-disclosure" data-reveal>
@@ -132,6 +143,10 @@ const benefits = [
         color: $text-muted;
       }
     }
+  }
+
+  .craft-video-wrap {
+    margin-top: 2.5rem;
   }
 
   .tech-disclosure {

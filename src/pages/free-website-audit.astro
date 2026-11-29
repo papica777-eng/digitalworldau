@@ -4,6 +4,7 @@ import AnnouncementBar from '../components/AnnouncementBar.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
+import AdVideo from '../components/AdVideo.svelte';
 
 const schema = [
   {
@@ -53,6 +54,16 @@ const schema = [
           >
             Preview Sample Audit Report PDF ↗
           </a>
+        </div>
+
+        <div class="audit-video-wrap">
+          <AdVideo
+            client:visible
+            src="/videos/ad-audit.mp4"
+            poster="/media/ads/ad-audit.webp"
+            hasVoice={true}
+            caption="Free 48-hour audit — tap for sound."
+          />
         </div>
 
         <div class="deliverables-grid">
@@ -105,6 +116,10 @@ const schema = [
     flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 2.75rem;
+  }
+
+  .audit-video-wrap {
+    margin-bottom: 2.5rem;
   }
 
   .deliverables-grid {
