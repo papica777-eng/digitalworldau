@@ -58,7 +58,7 @@
 </script>
 
 {#if visible}
-  <aside class="cookie-banner" role="dialog" aria-label="Cookie and Privacy Consent">
+  <div class="cookie-banner" role="dialog" aria-label="Cookie and Privacy Consent">
     <div class="cookie-banner__head">
       <span class="cookie-dot" aria-hidden="true"></span>
       <strong>Privacy &amp; Cookie Preferences</strong>
@@ -101,7 +101,7 @@
         </button>
       {/if}
     </div>
-  </aside>
+  </div>
 {/if}
 
 <style lang="scss">

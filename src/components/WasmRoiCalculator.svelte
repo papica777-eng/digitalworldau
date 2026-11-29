@@ -1,14 +1,10 @@
 <script lang="ts">
-  import { currencyStore, CURRENCY_EVENT, type CurrencyCode } from '../lib/currency.svelte';
   import { estimateAuditScore, projectMonthlyRoiCents } from '../lib/wasm';
 
-  let activeCurrency = $state<CurrencyCode>(currencyStore.code);
   let monthlyVisitors = $state(25000);
   let currentConvPct = $state(1.4);
   let convLiftPct = $state(1.1);
   let aovAmount = $state(400);
-
-  const EUR_TO_AUD_RATE = 1.65;
 
   function computeRoiCentsSync(visitors: number, convBps: number, aovCents: number): number {
     if (visitors <= 0 || convBps <= 0 || aovCents <= 0) return 0;
@@ -20,31 +16,15 @@
   let legacyScore = $state(35);
   let modernScore = $state(100);
 
-  function formatMoney(cents: number, currency: CurrencyCode): string {
+  function formatMoney(cents: number): string {
     const val = Math.round(cents / 100);
-    return currency === 'AUD' ? `A$${val.toLocaleString('en-AU')}` : `€${val.toLocaleString('en-IE')}`;
+    return `A$${val.toLocaleString('en-AU')}`;
   }
 
   let displayAovCents = $derived(Math.round(aovAmount * 100));
 
   let monthlyLiftCents = $derived(Math.max(0, projectedRevCents - baselineRevCents));
   let annualLiftCents = $derived(monthlyLiftCents * 12);
-
-  $effect(() => {
-    activeCurrency = currencyStore.code;
-    const onCurrencyChange = (ev: Event) => {
-      const next = (ev as CustomEvent<CurrencyCode>).detail;
-      if ((next === 'AUD' || next === 'EUR') && next !== activeCurrency) {
-        const converted = next === 'EUR' ? aovAmount / EUR_TO_AUD_RATE : aovAmount * EUR_TO_AUD_RATE;
-        aovAmount = Math.max(100, Math.min(3000, Math.round(converted / 25) * 25));
-        activeCurrency = next;
-      }
-    };
-    window.addEventListener(CURRENCY_EVENT, onCurrencyChange);
-    return () => {
-      window.removeEventListener(CURRENCY_EVENT, onCurrencyChange);
-    };
-  });
 
   $effect(() => {
     const vis = monthlyVisitors;
@@ -79,12 +59,12 @@
 <section class="section roi-section" id="roi-calculator" aria-labelledby="roi-heading">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="eyebrow">Rust + WebAssembly Telemetry</span>
+      <span class="eyebrow">Interactive Revenue Estimator</span>
       <h2 class="section-title" id="roi-heading">
         Calculate your <em class="serif-accent">conversion &amp; speed upside.</em>
       </h2>
       <p class="section-lead">
-        Powered live in your browser by our compiled Rust/Wasm engine—model the revenue lift of upgrading from a slow legacy build to a sub-second Astro + Svelte conversion architecture.
+        Estimate how much additional revenue your Australian business can unlock by upgrading from a slow template website to a sub-second, conversion-focused build.
       </p>
     </div>
 
@@ -125,8 +105,8 @@
 
         <div class="slider-group">
           <div class="slider-head">
-            <label for="roi-aov">Average Order / Client Value ({activeCurrency})</label>
-            <strong class="mono-val">{formatMoney(displayAovCents, activeCurrency)}</strong>
+            <label for="roi-aov">Average Order / Client Value (AUD)</label>
+            <strong class="mono-val">{formatMoney(displayAovCents)}</strong>
           </div>
           <input
             id="roi-aov"
@@ -137,9 +117,9 @@
             bind:value={aovAmount}
           />
           <div class="slider-scale">
-            <span>{formatMoney(10000, activeCurrency)}</span>
-            <span>{formatMoney(150000, activeCurrency)}</span>
-            <span>{formatMoney(300000, activeCurrency)}</span>
+            <span>{formatMoney(10000)}</span>
+            <span>{formatMoney(150000)}</span>
+            <span>{formatMoney(300000)}</span>
           </div>
         </div>
       </div>
@@ -147,19 +127,19 @@
       <div class="beam-frame">
         <div class="roi-telemetry" data-glow-card>
           <div class="telemetry-top">
-            <span class="tag">Wasm Integer Precision ({activeCurrency})</span>
-            <span class="live-chip">● Real-Time Projection</span>
+            <span class="tag">Live AUD Projection</span>
+            <span class="live-chip">● Instant Estimate</span>
           </div>
 
           <div class="kpi-pair">
             <div class="kpi-box kpi-box--accent">
               <span>Projected Monthly Revenue Lift</span>
-              <strong>+{formatMoney(monthlyLiftCents, activeCurrency)}</strong>
-              <small>Baseline: {formatMoney(baselineRevCents, activeCurrency)} &rarr; {formatMoney(projectedRevCents, activeCurrency)}</small>
+              <strong>+{formatMoney(monthlyLiftCents)}</strong>
+              <small>Baseline: {formatMoney(baselineRevCents)} &rarr; {formatMoney(projectedRevCents)}</small>
             </div>
             <div class="kpi-box">
               <span>Annual Compounding Impact</span>
-              <strong>+{formatMoney(annualLiftCents, activeCurrency)}</strong>
+              <strong>+{formatMoney(annualLiftCents)}</strong>
               <small>12-month revenue upside from UX &amp; speed</small>
             </div>
           </div>
@@ -167,7 +147,7 @@
           <div class="vitals-compare" aria-label="Before and after PageSpeed comparison">
             <div class="vital-row">
               <div class="vital-meta">
-                <span>Legacy Bloat (Before • 4.2s LCP)</span>
+                <span>Legacy Template Bloat (Before • 4.2s Load)</span>
                 <strong class="vital-legacy">{legacyScore} / 100</strong>
               </div>
               <div class="vital-track">
@@ -177,7 +157,7 @@
 
             <div class="vital-row">
               <div class="vital-meta">
-                <span>Digital World AU Astro + Wasm (After • 0.6s LCP)</span>
+                <span>Digital World AU High-Speed Site (After • 0.6s Load)</span>
                 <strong class="vital-modern">{modernScore} / 100</strong>
               </div>
               <div class="vital-track">

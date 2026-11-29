@@ -1,39 +1,133 @@
 <script lang="ts">
   import { BUDGET_TIERS } from '../data/agencyData';
-  import { currencyStore, CURRENCY_EVENT, type CurrencyCode } from '../lib/currency.svelte';
+  import { currencyStore } from '../lib/currency.svelte';
   import { generateInquiryRef, validateBriefAttachment } from '../lib/wasm';
 
+  type FormMode = 'audit' | 'quote' | 'call';
+
   const SCOPE_OPTIONS = [
-    'Free 48-Hour Website Audit',
+    'Speed & Conversion Sprint (A$750)',
     'UI/UX & Web Design',
     'E-Commerce Store',
     'Custom Development',
     'SEO & Paid Growth',
   ];
 
+  const MELBOURNE_TZ = 'Australia/Melbourne';
+  const CALL_TIMES = ['09:00', '09:30', '10:00', '16:30', '17:00', '17:30', '18:00', '18:30'];
+
+  interface CallDay {
+    isoDate: string;
+    label: string;
+    shortDay: string;
+  }
+
+  function melbourneInstantFromSlot(isoDate: string, hhmm: string): Date {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const [hh, mm] = hhmm.split(':').map(Number);
+    const approxUtc = Date.UTC(y, m - 1, d, hh, mm, 0);
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: MELBOURNE_TZ,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date(approxUtc));
+    const map: Record<string, number> = {};
+    for (const p of parts) {
+      if (p.type !== 'literal') map[p.type] = Number(p.value);
+    }
+    const melAsUtc = Date.UTC(map.year, map.month - 1, map.day, map.hour === 24 ? 0 : map.hour, map.minute, 0);
+    const offsetMs = melAsUtc - approxUtc;
+    return new Date(approxUtc - offsetMs);
+  }
+
+  function buildNextBusinessDays(): CallDay[] {
+    const days: CallDay[] = [];
+    const now = new Date();
+    let cursor = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    while (days.length < 5) {
+      const isoDate = new Intl.DateTimeFormat('en-CA', { timeZone: MELBOURNE_TZ }).format(cursor);
+      const weekday = new Intl.DateTimeFormat('en-AU', { timeZone: MELBOURNE_TZ, weekday: 'short' }).format(cursor);
+      if (weekday !== 'Sat' && weekday !== 'Sun' && !days.some((d) => d.isoDate === isoDate)) {
+        const label = new Intl.DateTimeFormat('en-AU', {
+          timeZone: MELBOURNE_TZ,
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+        }).format(cursor);
+        days.push({ isoDate, label, shortDay: weekday });
+      }
+      cursor = new Date(cursor.getTime() + 24 * 60 * 60 * 1000);
+    }
+    return days;
+  }
+
+  function formatCalendarTimestamp(date: Date): string {
+    return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  }
+
   let {
     defaultScope = 'UI/UX & Web Design',
     eyebrow = 'Start a Conversation',
-    heading = 'Book a Call or Request a Tailored Proposal.',
+    heading = 'Free 48-Hour Audit, Quote, or 15-Min Call.',
   }: {
     defaultScope?: string;
     eyebrow?: string;
     heading?: string;
   } = $props();
 
-  let selectedScopes = $state<string[]>([defaultScope]);
-  let activeCurrency = $state<CurrencyCode>(currencyStore.code);
+  let formMode = $state<FormMode>(defaultScope === 'Free 48-Hour Website Audit' ? 'audit' : 'quote');
+  let selectedScopes = $state<string[]>(
+    defaultScope === 'Free 48-Hour Website Audit' ? ['UI/UX & Web Design'] : [defaultScope]
+  );
   let name = $state('');
   let email = $state('');
   let phone = $state('');
-  let budgetIndex = $state(0);
+  let budgetIndex = $state(1);
   let message = $state('');
-  let companyWebsite = $state('');
+  let hpTrap = $state('');
   let auditWebsite = $state('');
-  let isAuditMode = $derived(selectedScopes.includes('Free 48-Hour Website Audit'));
   let acceptedPrivacy = $state(false);
   let dragging = $state(false);
   let copiedEmail = $state(false);
+
+  const upcomingDays = buildNextBusinessDays();
+  let selectedDayIso = $state<string>(upcomingDays[0]?.isoDate || '');
+  let selectedTime = $state<string>('09:30');
+  let visitorTz = $state<string>(MELBOURNE_TZ);
+
+  let selectedInstant = $derived(
+    selectedDayIso ? melbourneInstantFromSlot(selectedDayIso, selectedTime) : new Date()
+  );
+  let melbourneSlotText = $derived(
+    new Intl.DateTimeFormat('en-AU', {
+      timeZone: MELBOURNE_TZ,
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+      timeZoneName: 'short',
+    }).format(selectedInstant)
+  );
+  let visitorLocalSlotText = $derived(
+    visitorTz === MELBOURNE_TZ || visitorTz === 'Australia/Sydney'
+      ? ''
+      : new Intl.DateTimeFormat('en-AU', {
+          timeZone: visitorTz,
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+          timeZoneName: 'short',
+        }).format(selectedInstant)
+  );
 
   let attachmentFile = $state<File | null>(null);
   let attachmentName = $state('');
@@ -43,9 +137,12 @@
   let formError = $state('');
   let submittedRef = $state('');
   let deliveryChannel = $state('');
+  let submittedSummary = $state('');
   let submittedMailto = $state('');
   let submittedWhatsAppAu = $state('');
   let submittedWhatsAppEu = $state('');
+  let submittedCalendarUrl = $state('');
+  let submittedHeadline = $state('');
   let submitting = $state(false);
 
   function toggleScope(scope: string) {
@@ -67,14 +164,12 @@
   }
 
   $effect(() => {
-    activeCurrency = currencyStore.code;
-    const onCurrencyChange = (ev: Event) => {
-      const next = (ev as CustomEvent<CurrencyCode>).detail;
-      if (next === 'AUD' || next === 'EUR') {
-        activeCurrency = next;
-      }
-    };
-    window.addEventListener(CURRENCY_EVENT, onCurrencyChange);
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz) visitorTz = tz;
+    } catch {
+      visitorTz = MELBOURNE_TZ;
+    }
 
     const onDocumentClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -82,17 +177,13 @@
 
       const auditTrigger = target.closest('[data-preset-audit]');
       if (auditTrigger) {
-        if (!selectedScopes.includes('Free 48-Hour Website Audit')) {
-          selectedScopes = ['Free 48-Hour Website Audit', ...selectedScopes];
-        }
-        if (!message.trim()) {
-          message = 'Requesting the Free 48-Hour Expert Website Audit (UX, Mobile Speed & SEO).';
-        }
+        formMode = 'audit';
         return;
       }
 
       const serviceTrigger = target.closest('[data-preset-service]') as HTMLElement | null;
       if (serviceTrigger) {
+        formMode = 'quote';
         const preset = serviceTrigger.dataset.presetService;
         if (preset && !selectedScopes.includes(preset)) {
           selectedScopes = [preset, ...selectedScopes];
@@ -102,7 +193,6 @@
 
     document.addEventListener('click', onDocumentClick);
     return () => {
-      window.removeEventListener(CURRENCY_EVENT, onCurrencyChange);
       document.removeEventListener('click', onDocumentClick);
     };
   });
@@ -139,63 +229,112 @@
     e.preventDefault();
     formError = '';
 
-    if (name.trim().length < 2) {
-      formError = 'Please enter your full name.';
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      formError = 'Please enter a valid work email address.';
-      return;
-    }
-    if (isAuditMode && auditWebsite.trim().length < 3) {
-      formError = 'Please enter your current website URL so we can perform the audit.';
-      return;
-    }
-    if (!acceptedPrivacy) {
-      formError = 'Please accept our Privacy Policy before submitting.';
-      return;
+    if (formMode === 'audit') {
+      if (auditWebsite.trim().length < 3) {
+        formError = 'Please enter your current website URL so we can run your audit.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        formError = 'Please enter a valid email address to receive your audit.';
+        return;
+      }
+    } else {
+      if (name.trim().length < 2) {
+        formError = 'Please enter your full name.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        formError = 'Please enter a valid work email address.';
+        return;
+      }
+      if (!acceptedPrivacy) {
+        formError = 'Please accept our Privacy Policy before submitting.';
+        return;
+      }
     }
 
     submitting = true;
     try {
-      const refCode = await generateInquiryRef(name.trim(), email.trim(), budgetIndex + 1);
-      const scopesText = selectedScopes.join(', ') || 'Custom Scope';
-      const budgetText = currencyStore.getTierLabelFor(budgetIndex, activeCurrency);
-      const auditLine = isAuditMode ? `Target Website for Audit: ${auditWebsite.trim()}` : '';
+      const cleanedHost = auditWebsite
+        .trim()
+        .replace(/^https?:\/\//i, '')
+        .split('/')[0] || 'your website';
+      const effectiveName = formMode === 'audit' ? `Website Audit (${cleanedHost})` : name.trim();
+      const scopesText =
+        formMode === 'audit'
+          ? 'Free 48-Hour Website Audit'
+          : formMode === 'call'
+            ? '15-Min Discovery Call (AEST/AEDT)'
+            : selectedScopes.join(', ') || 'Custom Scope';
+      const budgetText =
+        formMode === 'audit'
+          ? 'Complimentary (A$0)'
+          : formMode === 'call'
+            ? 'Discovery Call (15 Min)'
+            : currencyStore.getTierLabelFor(budgetIndex, 'AUD');
+      const fullSlotLabel =
+        formMode === 'call'
+          ? `${melbourneSlotText}${visitorLocalSlotText ? ` (${visitorLocalSlotText} your local time)` : ''}`
+          : '';
+
+      const refCode = await generateInquiryRef(effectiveName, email.trim(), budgetIndex + 1);
       const summaryLines = [
         `Reference: ${refCode}`,
-        `Name: ${name.trim()}`,
-        `Work Email: ${email.trim()}`,
-        `Phone: ${phone.trim() || 'Not provided'}`,
-        auditLine,
-        `Selected Services: ${scopesText}`,
-        `Estimated Budget (${activeCurrency}): ${budgetText}`,
-        `Attachment Verified: ${attachmentName || 'None'}`,
+        `Name: ${effectiveName}`,
+        `Email: ${email.trim()}`,
+        phone.trim() ? `Phone: ${phone.trim()}` : '',
+        formMode === 'audit' ? `Audit Website URL: ${auditWebsite.trim()}` : '',
+        formMode === 'call' ? `Requested 15-Min Slot: ${fullSlotLabel}` : '',
+        `Services: ${scopesText}`,
+        `Investment / Scope: ${budgetText}`,
+        attachmentName ? `Attachment Verified: ${attachmentName}` : '',
         '',
-        'Project Overview:',
-        isAuditMode
+        formMode === 'audit'
           ? `Requested Free 48-Hour Website Audit for: ${auditWebsite.trim()}`
-          : (message.trim() || '(No additional notes)'),
+          : formMode === 'call'
+            ? `Discovery call requested for ${fullSlotLabel}. ${message.trim()}`
+            : message.trim() || '(No additional notes)',
       ].filter(Boolean);
       const summaryBody = summaryLines.join('\n');
-      submittedMailto = `mailto:hello@digitalworldau.com?subject=${encodeURIComponent(`[${refCode}] Project Inquiry — ${name.trim()}`)}&body=${encodeURIComponent(summaryBody)}`;
+      submittedMailto = `mailto:hello@digitalworldau.com?subject=${encodeURIComponent(`[${refCode}] ${scopesText} — ${effectiveName}`)}&body=${encodeURIComponent(summaryBody)}`;
       submittedWhatsAppAu = `https://wa.me/61423269586?text=${encodeURIComponent(summaryBody)}`;
       submittedWhatsAppEu = `https://wa.me/359896849882?text=${encodeURIComponent(summaryBody)}`;
 
+      if (formMode === 'call') {
+        const endInstant = new Date(selectedInstant.getTime() + 15 * 60 * 1000);
+        const datesParam = `${formatCalendarTimestamp(selectedInstant)}/${formatCalendarTimestamp(endInstant)}`;
+        submittedCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Digital World AU — 15-Min Strategy Call (${effectiveName})`)}&dates=${datesParam}&details=${encodeURIComponent(`Discovery call regarding ${scopesText}.\nAU Desk: +61 423 269 586\nRef: ${refCode}`)}&location=${encodeURIComponent('Google Meet / Phone (+61 423 269 586)')}`;
+        submittedHeadline = `Call slot reserved: ${melbourneSlotText}`;
+      } else if (formMode === 'audit') {
+        submittedHeadline = `Audit requested for ${cleanedHost}.`;
+      } else {
+        submittedHeadline = `Thank you, ${effectiveName}.`;
+      }
+      submittedSummary = scopesText;
+
       const fd = new FormData();
       fd.set('refCode', refCode);
-      fd.set('name', name.trim());
+      fd.set('name', effectiveName);
       fd.set('email', email.trim());
       fd.set('phone', phone.trim());
       fd.set('scopes', scopesText);
-      fd.set('currency', activeCurrency);
+      fd.set('currency', 'AUD');
       fd.set('budget', budgetText);
-      fd.set('message', message.trim());
-      fd.set('companyWebsite', companyWebsite);
+      fd.set(
+        'message',
+        formMode === 'audit'
+          ? `Free 48-Hour Website Audit requested for: ${auditWebsite.trim()}`
+          : formMode === 'call'
+            ? `15-Min Discovery Call booked for ${fullSlotLabel}.\n${message.trim()}`.trim()
+            : message.trim()
+      );
+      if (auditWebsite.trim()) fd.set('auditWebsite', auditWebsite.trim());
+      if (fullSlotLabel) fd.set('bookedSlot', fullSlotLabel);
+      fd.set('dw_hp_trap', hpTrap);
       if (typeof window !== 'undefined') {
         fd.set('pageUrl', window.location.href);
       }
-      if (attachmentFile) {
+      if (attachmentFile && formMode === 'quote') {
         fd.set('attachment', attachmentFile, attachmentFile.name);
       }
 
@@ -233,7 +372,7 @@
         event: 'lead_form_submit',
         lead_type: scopesText,
         estimated_budget: budgetText,
-        currency: activeCurrency,
+        currency: 'AUD',
         user_data: {
           email: email.trim().toLowerCase(),
           phone_number: phone.trim() || undefined,
@@ -241,7 +380,6 @@
       });
 
       if (typeof w.gtag === 'function') {
-        // Google Ads Enhanced Conversions: send user data for SHA-256 matching
         if (email.trim() || phone.trim()) {
           w.gtag('set', 'user_data', {
             email: email.trim().toLowerCase(),
@@ -249,7 +387,7 @@
           });
         }
         w.gtag('event', 'generate_lead', {
-          currency: activeCurrency,
+          currency: 'AUD',
           event_label: scopesText,
         });
         const gadsId = w.__dwTracking?.gadsId || 'AW-18599905732';
@@ -258,7 +396,7 @@
           w.gtag('event', 'conversion', {
             send_to: `${gadsId}/${leadLabel}`,
             value: 1.0,
-            currency: activeCurrency || 'EUR',
+            currency: 'AUD',
           });
         }
       }
@@ -277,7 +415,7 @@
       <span class="eyebrow">{eyebrow}</span>
       <h2 class="section-title" id="contact-heading">{heading}</h2>
       <p class="section-lead">
-        Share your goals, timeline, and optional brief. Our Melbourne, Sydney, and Bulgaria (EU) engineering leads respond within 1 business day with a structured scope—or your complimentary 48-hour expert website audit.
+        Choose the fastest path for your business: run a 2-field Free 48-Hour Website Audit, book a 15-minute discovery call in Australian Eastern Time (AEST/AEDT), or request a fixed-scope AUD proposal.
       </p>
 
       <div class="contact-cards">
@@ -292,8 +430,8 @@
         </div>
         <div class="info-pill info-pill--phone">
           <div>
-            <span>Australia Hub (Melbourne &amp; Sydney)</span>
-            <small>56 Mantung Cres, Rowville, Melbourne VIC 3178 &amp; Sydney NSW</small>
+            <span>Australian Client Desk (Melbourne &amp; Sydney)</span>
+            <small>Local AU Partner Liaison • Serving VIC, NSW &amp; Nationwide</small>
           </div>
           <a href="tel:+61423269586" class="phone-handset-btn" aria-label="Call Australia Desk (+61 423 269 586)" title="Call Australia Desk">
             <svg class="handset-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -304,8 +442,8 @@
         </div>
         <div class="info-pill info-pill--phone">
           <div>
-            <span>Europe &amp; Bulgaria HQ (EU)</span>
-            <small>6 Trapezitsa St, 8200 Pomorie (Burgas) &amp; Sofia, Bulgaria</small>
+            <span>Senior Engineering HQ (European Union)</span>
+            <small>6 Trapezitsa St, 8200 Pomorie &amp; Sofia, Bulgaria (EU)</small>
           </div>
           <a href="tel:+359896849882" class="phone-handset-btn phone-handset-btn--eu" aria-label="Call EU Desk (+359 896 849 882)" title="Call EU Desk">
             <svg class="handset-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -315,8 +453,8 @@
           </a>
         </div>
         <div class="info-pill">
-          <span>Guaranteed Turnaround</span>
-          <strong>Under 24 Hours (AEST / EET / CET)</strong>
+          <span>Overnight Build Advantage</span>
+          <strong>Progress Ready Every Melbourne Morning (AEST / EET)</strong>
         </div>
       </div>
     </div>
@@ -326,12 +464,17 @@
         {#if submittedRef}
           <div class="success-box" role="status">
             <span class="pill-badge">✓ Delivered • {deliveryChannel}</span>
-            <h3>Thank you, {name}.</h3>
+            <h3>{submittedHeadline}</h3>
             <p>
-              Your inquiry ({selectedScopes.join(', ') || 'Custom Scope'}) has been delivered directly to <strong>hello@digitalworldau.com</strong> under reference <code class="ref-code">{submittedRef}</code>. Our senior strategist will reply to <strong>{email}</strong> within one business day—or connect instantly via WhatsApp below.
+              Your request ({submittedSummary}) has been delivered directly to our team under reference <code class="ref-code">{submittedRef}</code>. We will reply to <strong>{email}</strong> promptly—or connect immediately below.
             </p>
             <div class="success-actions">
-              <a href={submittedWhatsAppAu} target="_blank" rel="noopener" class="btn btn-primary">
+              {#if submittedCalendarUrl}
+                <a href={submittedCalendarUrl} target="_blank" rel="noopener" class="btn btn-primary">
+                  Add to Google Calendar ↗
+                </a>
+              {/if}
+              <a href={submittedWhatsAppAu} target="_blank" rel="noopener" class={submittedCalendarUrl ? 'btn btn-ghost' : 'btn btn-primary'}>
                 WhatsApp Australia (+61) ↗
               </a>
               <a href={submittedWhatsAppEu} target="_blank" rel="noopener" class="btn btn-ghost">
@@ -349,41 +492,126 @@
               onclick={() => {
                 submittedRef = '';
                 deliveryChannel = '';
+                submittedCalendarUrl = '';
                 message = '';
                 attachmentFile = null;
                 attachmentName = '';
               }}
             >
-              Submit Another Brief
+              Submit Another Request
             </button>
           </div>
         {:else}
+          <div class="mode-tabs" role="tablist" aria-label="Choose inquiry type">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={formMode === 'audit'}
+              class:active={formMode === 'audit'}
+              onclick={() => { formMode = 'audit'; formError = ''; }}
+            >
+              Free 48h Audit
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={formMode === 'quote'}
+              class:active={formMode === 'quote'}
+              onclick={() => { formMode = 'quote'; formError = ''; }}
+            >
+              Request Quote
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={formMode === 'call'}
+              class:active={formMode === 'call'}
+              onclick={() => { formMode = 'call'; formError = ''; }}
+            >
+              Book 15-Min Call
+            </button>
+          </div>
+
           <form onsubmit={onSubmit} novalidate>
             <input
               type="text"
-              name="companyWebsite"
+              id="dw-hp-trap"
+              name="dw_hp_trap"
               tabindex="-1"
-              autocomplete="off"
+              autocomplete="new-password"
               aria-hidden="true"
               class="honeypot-field"
-              bind:value={companyWebsite}
+              bind:value={hpTrap}
             />
-            <div class="scope-group">
-              <span class="scope-label">What can we help you build?</span>
-              <div class="scope-pills">
-                {#each SCOPE_OPTIONS as scope}
-                  <button
-                    type="button"
-                    class:selected={selectedScopes.includes(scope)}
-                    onclick={() => toggleScope(scope)}
-                  >
-                    {scope}
-                  </button>
-                {/each}
-              </div>
-            </div>
 
-            {#if isAuditMode}
+            {#if formMode === 'audit'}
+              <div class="audit-intro">
+                <strong>2-Field Express Audit — 15 Seconds to Submit</strong>
+                <span>Paste your website URL and email. Our team audits mobile speed, Google Ads leaks &amp; SEO within 48 hours.</span>
+              </div>
+
+              <label class="field">
+                <span>Current Website URL *</span>
+                <input type="url" required placeholder="https://yourbusiness.com.au" bind:value={auditWebsite} />
+              </label>
+
+              <label class="field">
+                <span>Email to Receive Your Audit *</span>
+                <input type="email" required placeholder="you@company.com.au" bind:value={email} />
+              </label>
+
+              {#if formError}
+                <p class="error-msg" role="alert">{formError}</p>
+              {/if}
+
+              <button type="submit" class="btn btn-primary submit-btn" disabled={submitting}>
+                {submitting ? 'Submitting URL...' : 'Send My Free 48-Hour Audit →'}
+              </button>
+
+              <p class="audit-legal-note">
+                Zero obligation or sales spam. Covered by our <a href="/privacy">Privacy Policy</a>.
+              </p>
+            {:else if formMode === 'call'}
+              <div class="call-scheduler">
+                <div class="call-tz-header">
+                  <strong>Select a 15-Min Discovery Call Slot</strong>
+                  <span>Melbourne / Sydney Time (AEST / AEDT)</span>
+                </div>
+
+                <div class="call-days" role="listbox" aria-label="Select business day">
+                  {#each upcomingDays as day}
+                    <button
+                      type="button"
+                      class="slot-chip"
+                      class:selected={selectedDayIso === day.isoDate}
+                      onclick={() => (selectedDayIso = day.isoDate)}
+                    >
+                      {day.label}
+                    </button>
+                  {/each}
+                </div>
+
+                <div class="call-times" role="listbox" aria-label="Select Melbourne time slot">
+                  {#each CALL_TIMES as t}
+                    <button
+                      type="button"
+                      class="slot-chip"
+                      class:selected={selectedTime === t}
+                      onclick={() => (selectedTime = t)}
+                    >
+                      {t}
+                    </button>
+                  {/each}
+                </div>
+
+                <div class="call-preview">
+                  <span>Selected Time: <strong>{melbourneSlotText}</strong></span>
+                  {#if visitorLocalSlotText}
+                    <small>Your local timezone: {visitorLocalSlotText}</small>
+                  {/if}
+                </div>
+              </div>
+
               <div class="form-row-2">
                 <label class="field">
                   <span>Full Name *</span>
@@ -395,17 +623,41 @@
                 </label>
               </div>
 
-              <div class="form-row-2">
-                <label class="field">
-                  <span>Phone Number (Call / WhatsApp)</span>
-                  <input type="tel" placeholder="+61 400 000 000" bind:value={phone} />
-                </label>
-                <label class="field">
-                  <span>Current Website to Audit *</span>
-                  <input type="text" required placeholder="https://yourbusiness.com.au" bind:value={auditWebsite} />
-                </label>
-              </div>
+              <label class="field">
+                <span>Phone Number (Optional — for call / WhatsApp backup)</span>
+                <input type="tel" placeholder="+61 400 000 000" bind:value={phone} />
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" bind:checked={acceptedPrivacy} />
+                <span>
+                  I agree to the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Engagement</a>.
+                </span>
+              </label>
+
+              {#if formError}
+                <p class="error-msg" role="alert">{formError}</p>
+              {/if}
+
+              <button type="submit" class="btn btn-primary submit-btn" disabled={submitting}>
+                {submitting ? 'Reserving Slot...' : `Confirm 15-Min Call (${melbourneSlotText.split(',')[0]}) →`}
+              </button>
             {:else}
+              <div class="scope-group">
+                <span class="scope-label">What can we help you build?</span>
+                <div class="scope-pills">
+                  {#each SCOPE_OPTIONS as scope}
+                    <button
+                      type="button"
+                      class:selected={selectedScopes.includes(scope)}
+                      onclick={() => toggleScope(scope)}
+                    >
+                      {scope}
+                    </button>
+                  {/each}
+                </div>
+              </div>
+
               <div class="form-row-2">
                 <label class="field">
                   <span>Full Name *</span>
@@ -423,10 +675,10 @@
                   <input type="tel" placeholder="+61 400 000 000" bind:value={phone} />
                 </label>
                 <label class="field">
-                  <span>Estimated Budget ({activeCurrency})</span>
+                  <span>Fixed-Scope Investment (AUD)</span>
                   <select id="budget-select" bind:value={budgetIndex}>
                     {#each BUDGET_TIERS as _, idx}
-                      <option value={idx}>{currencyStore.getTierLabelFor(idx, activeCurrency)}</option>
+                      <option value={idx}>{currencyStore.getTierLabelFor(idx, 'AUD')}</option>
                     {/each}
                   </select>
                 </label>
@@ -435,7 +687,7 @@
               <label class="field">
                 <span>Project Overview &amp; Objectives</span>
                 <textarea
-                  rows="4"
+                  rows="3"
                   placeholder="Tell us about your current site, target KPIs, desired launch window..."
                   bind:value={message}
                 ></textarea>
@@ -471,28 +723,22 @@
               {#if attachmentError}
                 <p class="error-msg" role="alert">{attachmentError}</p>
               {/if}
-            {/if}
 
-            <label class="checkbox-field">
-              <input type="checkbox" bind:checked={acceptedPrivacy} />
-              <span>
-                I agree to the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Engagement</a>.
-              </span>
-            </label>
+              <label class="checkbox-field">
+                <input type="checkbox" bind:checked={acceptedPrivacy} />
+                <span>
+                  I agree to the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Engagement</a>.
+                </span>
+              </label>
 
-            {#if formError}
-              <p class="error-msg" role="alert">{formError}</p>
-            {/if}
-
-            <button type="submit" class="btn btn-primary submit-btn" disabled={submitting}>
-              {#if submitting}
-                Verifying Brief...
-              {:else if isAuditMode}
-                Get My Free 48-Hour Website Audit →
-              {:else}
-                Book a Call / Get a Quote
+              {#if formError}
+                <p class="error-msg" role="alert">{formError}</p>
               {/if}
-            </button>
+
+              <button type="submit" class="btn btn-primary submit-btn" disabled={submitting}>
+                {submitting ? 'Sending Proposal Request...' : 'Request Fixed-Scope Proposal →'}
+              </button>
+            {/if}
           </form>
         {/if}
       </div>
@@ -857,5 +1103,153 @@
     background: rgba(0, 245, 160, 0.12);
     padding: 0.15rem 0.45rem;
     border-radius: 6px;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0.35rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1.25rem;
+
+    button {
+      padding: 0.58rem 0.5rem;
+      border-radius: $radius-pill;
+      border: none;
+      background: transparent;
+      color: $text-secondary;
+      font-family: $font-display;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &.active {
+        background: $accent-cobalt;
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(1, 106, 212, 0.42);
+      }
+
+      &:hover:not(.active) {
+        color: #ffffff;
+      }
+    }
+  }
+
+  .audit-intro {
+    padding: 0.9rem 1.05rem;
+    border-radius: 16px;
+    background: rgba(0, 245, 160, 0.06);
+    border: 1px solid rgba(0, 245, 160, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    strong {
+      font-size: 0.9rem;
+      color: $accent-emerald;
+    }
+
+    span {
+      font-size: 0.8rem;
+      color: $text-secondary;
+    }
+  }
+
+  .audit-legal-note {
+    margin: 0;
+    text-align: center;
+    font-size: 0.76rem;
+    color: $text-muted;
+
+    a {
+      color: $accent-blue-light;
+      text-decoration: underline;
+    }
+  }
+
+  .call-scheduler {
+    padding: 1rem 1.05rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .call-tz-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+
+    strong {
+      font-size: 0.86rem;
+      color: #ffffff;
+    }
+
+    span {
+      font-family: $font-mono;
+      font-size: 0.7rem;
+      color: $accent-emerald;
+    }
+  }
+
+  .call-days,
+  .call-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+
+  .slot-chip {
+    padding: 0.38rem 0.72rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: $text-secondary;
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+      border-color: rgba(132, 181, 230, 0.55);
+      color: #ffffff;
+    }
+
+    &.selected {
+      background: $accent-cobalt;
+      border-color: rgba(132, 181, 230, 0.7);
+      color: #ffffff;
+    }
+  }
+
+  .call-preview {
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    span {
+      font-size: 0.8rem;
+      color: $text-secondary;
+
+      strong {
+        color: #ffffff;
+      }
+    }
+
+    small {
+      font-family: $font-mono;
+      font-size: 0.72rem;
+      color: $accent-blue-light;
+    }
   }
 </style>

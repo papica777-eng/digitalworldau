@@ -4,12 +4,24 @@
     PORTFOLIO_ITEMS,
     CASE_STUDIES,
     ANCHIALO_SHOWCASE_SLIDES,
+    type PortfolioIndustry,
     type PortfolioItem,
   } from '../data/agencyData';
 
-  const half = Math.ceil(PORTFOLIO_ITEMS.length / 2);
-  const rowOne = PORTFOLIO_ITEMS.slice(0, half);
-  const rowTwo = PORTFOLIO_ITEMS.slice(half);
+  const INDUSTRIES: Array<'All' | PortfolioIndustry> = [
+    'All',
+    'E-Commerce',
+    'Trades & Services',
+    'Sports & Health',
+    'Corporate & B2B',
+  ];
+
+  let selectedIndustry = $state<'All' | PortfolioIndustry>('All');
+  let filteredItems = $derived(
+    selectedIndustry === 'All'
+      ? PORTFOLIO_ITEMS
+      : PORTFOLIO_ITEMS.filter((item) => item.industry === selectedIndustry)
+  );
   const featuredStudy = CASE_STUDIES[0];
   const clientShowcaseStudies = CASE_STUDIES.slice(1);
 
@@ -64,147 +76,93 @@
 <section class="section portfolio-section" id="projects" aria-labelledby="projects-heading">
   <div class="container" data-reveal>
     <div class="marquee-header-frame">
-      <h2 class="marquee-title" id="projects-heading">Creating digital masterpieces every day</h2>
+      <h2 class="marquee-title" id="projects-heading">Commercial websites built for growth</h2>
       <p class="marquee-subtitle">
-        Live interactive website tours, 4K interplanetary renders, and high-converting flagships engineered for speed.
+        Live Australian storefronts, local trade platforms, and booking systems engineered for mobile speed and inbound leads.
       </p>
+
+      <div class="industry-filter-row" role="tablist" aria-label="Filter projects by industry">
+        {#each INDUSTRIES as ind}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedIndustry === ind}
+            class="industry-pill"
+            class:active={selectedIndustry === ind}
+            onclick={() => (selectedIndustry = ind)}
+          >
+            {ind}
+          </button>
+        {/each}
+      </div>
     </div>
   </div>
 
-  <!-- Full-bleed Edge-to-Edge Dual-Row Synchronized Showcase Wall (1x unique render per item) -->
-  <div class="marquee-viewport" aria-label="Selected live client website tours and showcases">
-    <div class="marquee-row">
-      <div class="marquee-track marquee-track--left">
-        {#each rowOne as project (project.id)}
-          <button
-            type="button"
-            class="marquee-card"
-            onclick={() => (lightboxItem = project)}
-            onmouseenter={(e) => {
-              const v = e.currentTarget.querySelector('video');
-              if (v) v.play().catch(() => {});
-            }}
-            onmouseleave={(e) => {
-              const v = e.currentTarget.querySelector('video');
-              if (v) { v.pause(); v.currentTime = 0; }
-            }}
-            aria-label={`Inspect ${project.title}`}
-          >
-            <!-- Browser Bar Chrome -->
-            <div class="card-browser-bar">
-              <div class="browser-dots" aria-hidden="true">
-                <span class="b-dot b-dot--red"></span>
-                <span class="b-dot b-dot--yellow"></span>
-                <span class="b-dot b-dot--green"></span>
-              </div>
-              <div class="browser-url-pill">
-                <svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span>https://{project.liveDomain || 'digitalworldau.com'}</span>
-              </div>
-              <span class="browser-badge">{project.category}</span>
+  <!-- Curated 8-Project Industry Grid -->
+  <div class="container curated-grid-wrap" aria-label="Selected commercial client websites by industry">
+    <div class="curated-grid">
+      {#each filteredItems as project (project.id)}
+        <button
+          type="button"
+          class="marquee-card"
+          onclick={() => (lightboxItem = project)}
+          onmouseenter={(e) => {
+            const v = e.currentTarget.querySelector('video');
+            if (v) v.play().catch(() => {});
+          }}
+          onmouseleave={(e) => {
+            const v = e.currentTarget.querySelector('video');
+            if (v) { v.pause(); v.currentTime = 0; }
+          }}
+          aria-label={`Inspect ${project.title}`}
+        >
+          <!-- Browser Bar Chrome -->
+          <div class="card-browser-bar">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="b-dot b-dot--red"></span>
+              <span class="b-dot b-dot--yellow"></span>
+              <span class="b-dot b-dot--green"></span>
             </div>
+            <div class="browser-url-pill">
+              <svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>https://{project.liveDomain || 'digitalworldau.com'}</span>
+            </div>
+            <span class="browser-badge">{project.industry}</span>
+          </div>
 
-            <div class="card-media-viewport">
-              <img
-                src={project.image}
-                alt={`${project.title} live website showcase`}
-                loading="lazy"
-                decoding="async"
-                width="417"
-                height="260"
-              />
-              {#if project.video}
-                <video
-                  src={project.video}
-                  poster={project.image}
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                  class="marquee-video"
-                ></video>
-              {/if}
-            </div>
+          <div class="card-media-viewport">
+            <img
+              src={project.image}
+              alt={`${project.title} live website showcase`}
+              loading="lazy"
+              decoding="async"
+              width="417"
+              height="260"
+            />
+            {#if project.video}
+              <video
+                src={project.video}
+                poster={project.image}
+                loop
+                muted
+                playsinline
+                preload="none"
+                class="marquee-video"
+              ></video>
+            {/if}
+          </div>
 
-            <div class="card-caption-bar">
-              <div class="card-titles">
-                <strong>{project.title.split('—')[0].trim()}</strong>
-                <small>{project.metric}</small>
-              </div>
-              <span class="marquee-pill marquee-pill--live">
-                {project.video ? `▶ LIVE TOUR` : `● VIEW SITE`}
-              </span>
+          <div class="card-caption-bar">
+            <div class="card-titles">
+              <strong>{project.title.split('—')[0].trim()}</strong>
+              <small>{project.metric}</small>
             </div>
-          </button>
-        {/each}
-      </div>
-    </div>
-
-    <div class="marquee-row">
-      <div class="marquee-track marquee-track--right">
-        {#each rowTwo as project (project.id)}
-          <button
-            type="button"
-            class="marquee-card"
-            onclick={() => (lightboxItem = project)}
-            onmouseenter={(e) => {
-              const v = e.currentTarget.querySelector('video');
-              if (v) v.play().catch(() => {});
-            }}
-            onmouseleave={(e) => {
-              const v = e.currentTarget.querySelector('video');
-              if (v) { v.pause(); v.currentTime = 0; }
-            }}
-            aria-label={`Inspect ${project.title}`}
-          >
-            <!-- Browser Bar Chrome -->
-            <div class="card-browser-bar">
-              <div class="browser-dots" aria-hidden="true">
-                <span class="b-dot b-dot--red"></span>
-                <span class="b-dot b-dot--yellow"></span>
-                <span class="b-dot b-dot--green"></span>
-              </div>
-              <div class="browser-url-pill">
-                <svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span>https://{project.liveDomain || 'digitalworldau.com'}</span>
-              </div>
-              <span class="browser-badge">{project.category}</span>
-            </div>
-
-            <div class="card-media-viewport">
-              <img
-                src={project.image}
-                alt={`${project.title} live website showcase`}
-                loading="lazy"
-                decoding="async"
-                width="417"
-                height="260"
-              />
-              {#if project.video}
-                <video
-                  src={project.video}
-                  poster={project.image}
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                  class="marquee-video"
-                ></video>
-              {/if}
-            </div>
-
-            <div class="card-caption-bar">
-              <div class="card-titles">
-                <strong>{project.title.split('—')[0].trim()}</strong>
-                <small>{project.metric}</small>
-              </div>
-              <span class="marquee-pill marquee-pill--live">
-                {project.video ? `▶ LIVE TOUR` : `● VIEW SITE`}
-              </span>
-            </div>
-          </button>
-        {/each}
-      </div>
+            <span class="marquee-pill marquee-pill--live">
+              {project.video ? `▶ LIVE TOUR` : `● VIEW SITE`}
+            </span>
+          </div>
+        </button>
+      {/each}
     </div>
   </div>
 
@@ -542,28 +500,43 @@
   @use '../styles/tokens' as *;
   @use '../styles/mixins' as *;
 
-  @keyframes marqueeLeft {
-    0% {
-      transform: translate3d(0, 0, 0);
-    }
-    100% {
-      transform: translate3d(calc(-100% + 100vw), 0, 0);
-    }
+  .industry-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
   }
 
-  @keyframes marqueeRight {
-    0% {
-      transform: translate3d(calc(-100% + 100vw), 0, 0);
+  .industry-pill {
+    padding: 0.45rem 1rem;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: $text-secondary;
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+      border-color: rgba(132, 181, 230, 0.55);
+      color: #ffffff;
     }
-    100% {
-      transform: translate3d(0, 0, 0);
+
+    &.active {
+      background: $accent-cobalt;
+      border-color: rgba(132, 181, 230, 0.75);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(1, 106, 212, 0.4);
     }
   }
 
   .marquee-header-frame {
     @include agma-border(40px, 1);
     border-radius: 40px;
-    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.5rem) clamp(4.5rem, 7vw, 6rem);
+    padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.07);
     text-align: center;
@@ -587,99 +560,44 @@
     color: rgba(255, 255, 255, 0.68);
   }
 
-  .marquee-viewport {
+  .curated-grid-wrap {
     position: relative;
     z-index: 3;
-    width: 100%;
-    margin-top: -3rem;
+    margin-top: -1.75rem;
     margin-bottom: clamp(4rem, 7vw, 6rem);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: clamp(32px, 6vw, 96px);
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    &::before {
-      left: 0;
-      background: linear-gradient(90deg, #000000 0%, transparent 100%);
-    }
-
-    &::after {
-      right: 0;
-      background: linear-gradient(270deg, #000000 0%, transparent 100%);
-    }
-
-    &:hover .marquee-track {
-      animation-play-state: paused;
-    }
   }
 
-  .marquee-row {
-    width: 100%;
-    overflow: hidden;
-  }
+  .curated-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
 
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    min-width: 100vw;
-    padding-inline: 1.25rem;
-    gap: 1.25rem;
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
-    perspective: 1000px;
-    contain: layout style paint;
-
-    &--left {
-      animation: marqueeLeft 52s ease-in-out infinite alternate;
+    @include respond-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    &--right {
-      animation: marqueeRight 52s ease-in-out infinite alternate;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-row {
-      overflow-x: auto;
+    @include respond-up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   .marquee-card {
     position: relative;
-    width: clamp(320px, 31vw, 450px);
-    aspect-ratio: 16 / 11;
+    width: 100%;
+    aspect-ratio: 16 / 12;
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: #090d14;
     padding: 0;
     cursor: pointer;
-    flex-shrink: 0;
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
     transition: transform $transition-smooth, border-color $transition-fast, box-shadow $transition-smooth;
 
     &:hover {
+      transform: translateY(-4px);
       border-color: rgba(0, 245, 160, 0.55);
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 245, 160, 0.15);
 

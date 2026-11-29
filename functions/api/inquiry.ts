@@ -10,6 +10,14 @@ interface PagesContext {
 export const onRequestPost = async (context: PagesContext): Promise<Response> => {
   try {
     const formData = await context.request.formData();
+    const hpTrap = ((formData.get('dw_hp_trap') as string) || '').trim();
+    if (hpTrap.length > 0) {
+      return new Response(JSON.stringify({ ok: true, refCode: 'DW-BOT-FILTERED', delivered: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+      });
+    }
+
     const refCode = (formData.get('refCode') as string) || `DW-${Date.now().toString(36).toUpperCase()}`;
     const name = (formData.get('name') as string) || 'Anonymous';
     const email = (formData.get('email') as string) || '';
@@ -18,7 +26,8 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
     const currency = (formData.get('currency') as string) || 'AUD';
     const budget = (formData.get('budget') as string) || '';
     const message = (formData.get('message') as string) || '';
-    const companyWebsite = (formData.get('companyWebsite') as string) || '';
+    const auditWebsite = (formData.get('auditWebsite') as string) || '';
+    const bookedSlot = (formData.get('bookedSlot') as string) || '';
     const pageUrl = (formData.get('pageUrl') as string) || 'https://digitalworldau.com/';
 
     const emailSubject = `🚀 [NEW LEAD ${refCode}] ${name} — ${scopes} (${budget || 'Flexible'})`;
@@ -31,7 +40,8 @@ New Project Inquiry Received via Digital World AU:
 • Client Phone: ${phone || 'Not provided'}
 • Services Requested: ${scopes}
 • Budget: ${budget} ${currency}
-• Target Website: ${companyWebsite || 'Not provided'}
+• Audit Website URL: ${auditWebsite || 'Not provided'}
+• 15-Min Call Slot (AEST/AEDT): ${bookedSlot || 'Not booked'}
 • Source Page: ${pageUrl}
 
 --- Message / Project Scope ---

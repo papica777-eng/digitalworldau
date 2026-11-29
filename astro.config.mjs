@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [svelte()],
   build: {
     assets: '_astro',
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
   vite: {
     resolve: {

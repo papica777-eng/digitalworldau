@@ -30,7 +30,7 @@ for (const relPath of targetFiles) {
 
   try {
     execSync(
-      `ffmpeg -v error -i "${fullPath}" -vf "scale='min(800,iw)':-1" -quality 78 -y "${tempPath}"`,
+      `ffmpeg -v error -i "${fullPath}" -vf "scale='min(680,iw)':-1" -quality 72 -y "${tempPath}"`,
       { stdio: 'inherit' }
     );
     if (fs.existsSync(tempPath)) {

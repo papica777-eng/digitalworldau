@@ -63,39 +63,25 @@ const graph: Record<string, unknown>[] = [
     description,
     email: 'hello@digitalworldau.com',
     telephone: '+61 423 269 586',
-    priceRange: 'A$500 – A$82,500',
+    priceRange: 'A$750 – A$35,000',
     founder: {
       '@type': 'Person',
       name: 'Dimitar Prodromov',
       jobTitle: 'Founder & Lead Architect',
       sameAs: [
-        'https://aeterna.website',
-        'https://nasvetlo.website',
         'https://github.com/papica777-eng',
         'https://orcid.org/0009-0004-8070-1348',
       ],
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '56 Mantung Crescent',
-      addressLocality: 'Rowville, Melbourne',
-      addressRegion: 'VIC',
-      postalCode: '3178',
-      addressCountry: 'AU',
+      streetAddress: '6 Trapezitsa Street',
+      addressLocality: 'Pomorie & Sofia',
+      addressRegion: 'Burgas',
+      postalCode: '8200',
+      addressCountry: 'BG',
     },
     location: [
-      {
-        '@type': 'Place',
-        name: 'Digital World AU — Melbourne & Sydney Hub',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: '56 Mantung Crescent',
-          addressLocality: 'Rowville, Melbourne',
-          addressRegion: 'VIC',
-          postalCode: '3178',
-          addressCountry: 'AU',
-        },
-      },
       {
         '@type': 'Place',
         name: 'Digital World AU — European Engineering HQ',
@@ -125,7 +111,7 @@ const graph: Record<string, unknown>[] = [
         availableLanguage: ['English', 'Bulgarian'],
       },
     ],
-    areaServed: ['Australia', 'Europe', 'United States', 'Canada'],
+    areaServed: ['Melbourne', 'Sydney', 'Australia', 'Europe'],
     sameAs: [
       'https://www.facebook.com/1477620792106621',
       'https://github.com/papica777-eng/digitalworldau',
@@ -133,9 +119,6 @@ const graph: Record<string, unknown>[] = [
       'https://cptmma.com',
       'https://originalglazing.com.au',
       'https://bambuddha.com.au',
-      'https://papica777-eng.github.io/aeterna-cosmic-observatory/',
-      'https://aeterna.website',
-      'https://nasvetlo.website',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -215,9 +198,9 @@ const structuredData = {
       }
 
       if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(injectGTM, { timeout: 2500 });
+        window.requestIdleCallback(injectGTM, { timeout: 5500 });
       } else {
-        setTimeout(injectGTM, 2000);
+        setTimeout(injectGTM, 5500);
       }
       ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
         window.addEventListener(evt, injectGTM, { once: true, passive: true });
@@ -257,12 +240,6 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script is:inline define:vars={{ ga4Id, gadsId, gadsLeadLabel, primaryGtagId }}>

@@ -19,7 +19,7 @@
             {/each}
           </span>
         </div>
-        <span class="trust-caption">100 / 100 PageSpeed • Melbourne, Sydney &amp; EU Studio</span>
+        <span class="trust-caption">Australian Client Desk • Senior EU Engineering • Overnight Delivery</span>
       </div>
 
       <h1 class="hero-title" id="hero-heading">
@@ -70,14 +70,14 @@
           <span>Melbourne Academy</span>
         </a>
 
-        <a href="https://aeterna.website" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
-          <strong>aeterna.website ↗</strong>
-          <span>Flagship Platform</span>
+        <a href="https://originalglazing.com.au" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
+          <strong>originalglazing.com.au ↗</strong>
+          <span>Melbourne 24/7 Trades</span>
         </a>
 
-        <a href="https://nasvetlo.website" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
-          <strong>nasvetlo.website ↗</strong>
-          <span>2.23M-Record Audit</span>
+        <a href="https://bambuddha.com.au" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
+          <strong>bambuddha.com.au ↗</strong>
+          <span>Melbourne Hospitality</span>
         </a>
       </div>
     </div>
