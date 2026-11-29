@@ -33,6 +33,7 @@
   let activeSlideIdx = $state(0);
   let slidePaused = $state(false);
   let deckStageEl: HTMLDivElement | undefined = $state();
+  let clientsRowsEl: HTMLDivElement | undefined = $state();
   let currentSlide = $derived(ANCHIALO_SHOWCASE_SLIDES[activeSlideIdx]);
 
   function selectTemplateForQuote(tpl: TemplateBlueprint) {
@@ -61,7 +62,29 @@
         activeSlideIdx = (activeSlideIdx + 1) % ANCHIALO_SHOWCASE_SLIDES.length;
       }
     }, 7500);
-    return () => clearInterval(timer);
+
+    let videoObserver: IntersectionObserver | undefined;
+    if (clientsRowsEl && typeof IntersectionObserver !== 'undefined') {
+      videoObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const vid = entry.target as HTMLVideoElement;
+            if (entry.isIntersecting) {
+              vid.play().catch(() => {});
+            } else {
+              vid.pause();
+            }
+          }
+        },
+        { threshold: 0.2 }
+      );
+      clientsRowsEl.querySelectorAll('video').forEach((v) => videoObserver?.observe(v));
+    }
+
+    return () => {
+      clearInterval(timer);
+      videoObserver?.disconnect();
+    };
   });
 
   $effect(() => {
@@ -387,7 +410,7 @@
         </p>
       </div>
 
-      <div class="clients-rows">
+      <div class="clients-rows" bind:this={clientsRowsEl}>
         {#each clientShowcaseStudies as study, idx}
           <article class="client-row" class:reversed={idx % 2 === 1}>
             <div class="client-row__copy">
