@@ -1,0 +1,325 @@
+---
+import { TESTIMONIALS } from '../data/agencyData';
+
+const TIMELINE_STEPS = [
+  {
+    time: '17:30 AEST • Melbourne & Sydney',
+    badge: 'LOCAL AU DESK',
+    title: 'Brief & Feedback in Australian Hours',
+    desc: 'Speak directly with our Australian client desk (+61 423 269 586), approve milestones, and drop feedback before finishing your workday.',
+  },
+  {
+    time: '09:30 EET • Sofia & Burgas (EU)',
+    badge: 'SENIOR EU BUILD',
+    title: 'Engineered While Australia Sleeps',
+    desc: 'Our senior European architects design, code, test mobile Core Web Vitals, and deploy updates to your live staging link overnight.',
+  },
+  {
+    time: '09:00 AEST • Next Morning',
+    badge: 'READY TO REVIEW',
+    title: 'Live Staging Link Waiting With Your Coffee',
+    desc: 'Wake up to completed pages, speed reports, and Loom walkthroughs—cutting standard 8-week Australian agency timelines down to 14 days.',
+  },
+];
+---
+
+<section class="section global-section" aria-labelledby="global-heading">
+  <div class="container">
+    <div class="overnight-frame" data-reveal>
+      <div class="overnight-head">
+        <div>
+          <span class="eyebrow">The Overnight AU ↔ EU Advantage</span>
+          <h2 class="global-title" id="global-heading">Why Australian clients launch 2x faster with us.</h2>
+        </div>
+        <p class="section-lead">
+          You get Melbourne &amp; Sydney daytime communication paired with senior European engineering working overnight — zero junior handoffs, zero time wasted waiting weeks for simple updates.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        {TIMELINE_STEPS.map((step, idx) => (
+          <article class="timeline-card" data-glow-card>
+            <div class="timeline-top">
+              <span class="timeline-num">0{idx + 1}</span>
+              <span class="timeline-badge">{step.badge}</span>
+            </div>
+            <p class="timeline-clock">{step.time}</p>
+            <h3>{step.title}</h3>
+            <p class="timeline-desc">{step.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="au-trust-strip" aria-label="Verified Australian business credentials and milestone safeguards">
+        <div class="trust-pill">
+          <span class="trust-dot" aria-hidden="true"></span>
+          <span><strong>Australian Client Desk</strong> — Melbourne &amp; Sydney (+61 423 269 586)</span>
+        </div>
+        <div class="trust-pill">
+          <span><strong>Fixed-Milestone AUD Billing</strong> — Pay per approved stage • 100% IP Ownership</span>
+        </div>
+        <a
+          href="https://www.facebook.com/1477620792106621"
+          target="_blank"
+          rel="noopener"
+          class="trust-pill trust-pill--link"
+        >
+          <span>Verified Studio Profile on Facebook ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="testimonials-head" data-reveal>
+      <span class="eyebrow">Verified Client Feedback</span>
+      <h3 class="testimonials-title">Backed by live Australian sites you can click and test right now.</h3>
+    </div>
+
+    <div class="testimonials-grid" data-reveal>
+      {TESTIMONIALS.map((t) => (
+        <article class="testimonial-card" data-glow-card>
+          <div class="testimonial-card__top">
+            <span class="tag">{t.country}</span>
+            <a href={t.liveUrl} target="_blank" rel="noopener" class="live-link">
+              {t.liveDomain} ↗
+            </a>
+          </div>
+          <p class="testimonial-card__quote">“{t.quote}”</p>
+          <div class="testimonial-card__author">
+            {t.avatar && (
+              <img src={t.avatar} alt={t.name} loading="lazy" decoding="async" width="44" height="44" />
+            )}
+            <div>
+              <strong>{t.name}</strong>
+              <a href={t.liveUrl} target="_blank" rel="noopener" class="company-link">
+                {t.role}, {t.company} ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  @use '../styles/mixins' as *;
+
+  .overnight-frame {
+    @include agma-border(36px, 2);
+    border-radius: 36px;
+    background: rgba(12, 16, 28, 0.62);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .overnight-head {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+    margin-bottom: 2rem;
+
+    @include respond-up(lg) {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .global-title {
+    font-family: $font-display;
+    font-weight: 500;
+    font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.75rem;
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .timeline-card {
+    @include interactive-card;
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    h3 {
+      margin: 0;
+      font-family: $font-display;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+  }
+
+  .timeline-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-num {
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $accent-cobalt;
+  }
+
+  .timeline-badge {
+    font-family: $font-mono;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.22rem 0.6rem;
+    border-radius: $radius-pill;
+    background: rgba(1, 106, 212, 0.16);
+    border: 1px solid rgba(132, 181, 230, 0.35);
+    color: $accent-blue-light;
+  }
+
+  .timeline-clock {
+    margin: 0;
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    color: $accent-emerald;
+  }
+
+  .timeline-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: $text-secondary;
+  }
+
+  .au-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.58rem 1rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+    color: $text-secondary;
+
+    strong {
+      color: #ffffff;
+    }
+
+    &--link {
+      color: $accent-emerald;
+      border-color: rgba(0, 245, 160, 0.36);
+
+      &:hover {
+        background: rgba(0, 245, 160, 0.1);
+      }
+    }
+  }
+
+  .trust-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $accent-emerald;
+    box-shadow: 0 0 10px $accent-emerald;
+  }
+
+  .testimonials-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonials-title {
+    margin: 0.35rem 0 0;
+    font-family: $font-display;
+    font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    gap: 1.35rem;
+    grid-template-columns: 1fr;
+
+    @include respond-up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .testimonial-card {
+    @include interactive-card;
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+
+    &__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__quote {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    &__author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+
+      img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      strong {
+        display: block;
+        font-size: 0.92rem;
+      }
+
+      .company-link {
+        font-size: 0.78rem;
+        color: $accent-blue-light;
+      }
+    }
+  }
+
+  .live-link {
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    color: $accent-blue-light;
+    font-weight: 600;
+  }
+</style>

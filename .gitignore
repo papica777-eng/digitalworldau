@@ -7,6 +7,7 @@ dist/
 rust-agency-wasm/target/
 sales-kit/ads-videos/
 sales-kit/creative-assets/
+sales-kit/unused-media-archive/
 public/media/gemini_generated_*
 public/media/Gemini_Generated_*
 public/media/*.mp4

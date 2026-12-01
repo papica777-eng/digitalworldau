@@ -1,0 +1,289 @@
+---
+interface PackageTier {
+  badge: string;
+  name: string;
+  price: string;
+  turnaround: string;
+  idealFor: string;
+  featured?: boolean;
+  ctaLabel: string;
+  presetService: string;
+  presetBudgetIndex: number;
+  deliverables: string[];
+}
+
+const PACKAGES: PackageTier[] = [
+  {
+    badge: 'Fastest ROI',
+    name: 'Speed & Conversion Sprint',
+    price: 'A$750',
+    turnaround: '48–72 Hour Delivery',
+    idealFor: 'Existing AU websites leaking mobile clicks and overpaying on Google Ads.',
+    ctaLabel: 'Book A$750 Speed Sprint →',
+    presetService: 'Speed & Conversion Sprint (A$750)',
+    presetBudgetIndex: 0,
+    deliverables: [
+      'Core Web Vitals overhaul targeting 95–100 PageSpeed',
+      'Above-the-fold headline, CTA & form friction fixes',
+      'Image/video compression & render-blocking script cleanup',
+      'GTM / Google Ads conversion tracking verification',
+      'Before/After PageSpeed proof report',
+    ],
+  },
+  {
+    badge: 'Most Popular • AU SMEs',
+    name: 'Growth Business Website',
+    price: 'A$2,800 – A$4,500',
+    turnaround: 'Live in 14 Days',
+    idealFor: 'Clinics, builders, law/advisory, coaches & service businesses across Melbourne & Sydney.',
+    featured: true,
+    ctaLabel: 'Start My Growth Website →',
+    presetService: 'UI/UX & Web Design',
+    presetBudgetIndex: 2,
+    deliverables: [
+      'Bespoke mobile-first UI/UX tailored 100% to your brand',
+      '5–10 high-converting service & suburb landing pages',
+      'Local Melbourne / Sydney SEO & JSON-LD rich schema',
+      'Sub-second Cloudflare Edge hosting (< 0.8s mobile)',
+      'Instant lead capture + WhatsApp & booking integration',
+      '100% source code & IP ownership upon completion',
+    ],
+  },
+  {
+    badge: 'High-Volume D2C',
+    name: 'Flagship E-Commerce Store',
+    price: 'From A$6,500',
+    turnaround: 'Live in 3–4 Weeks',
+    idealFor: 'Australian retail, wellness, hospitality & wholesale brands scaling online revenue.',
+    ctaLabel: 'Scope My Online Store →',
+    presetService: 'E-Commerce Store',
+    presetBudgetIndex: 3,
+    deliverables: [
+      'Custom product pages & instant mobile slide-out cart',
+      'Stripe, Apple Pay, Google Pay & Afterpay AUD setup',
+      'Product Schema & Google Shopping SEO architecture',
+      'Shipping rules, wholesale portals & email flows',
+      'Zero-downtime migration & full device QA',
+      '100% source code & IP ownership — zero lock-in',
+    ],
+  },
+];
+---
+
+<section class="section pricing-section" id="pricing" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="section-header section-header--centered" data-reveal>
+      <span class="eyebrow">Transparent Fixed-Scope AUD Pricing</span>
+      <h2 class="section-title" id="pricing-heading">Clear investment upfront. Zero hourly surprises.</h2>
+      <p class="section-lead">
+        Every project is quoted in fixed Australian Dollars and billed strictly per approved milestone. Start with a free 48-hour audit or lock in your build package below.
+      </p>
+    </div>
+
+    <div class="pricing-grid" data-reveal>
+      {PACKAGES.map((pkg) => (
+        <article class={`price-card ${pkg.featured ? 'price-card--featured' : ''}`} data-glow-card>
+          <div class="price-card__head">
+            <span class={`price-badge ${pkg.featured ? 'price-badge--featured' : ''}`}>{pkg.badge}</span>
+            <span class="price-time">{pkg.turnaround}</span>
+          </div>
+
+          <h3>{pkg.name}</h3>
+          <div class="price-figure">{pkg.price}</div>
+          <p class="price-ideal">{pkg.idealFor}</p>
+
+          <ul class="price-list">
+            {pkg.deliverables.map((item) => (
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#contact"
+            data-preset-service={pkg.presetService}
+            data-preset-budget={String(pkg.presetBudgetIndex)}
+            class={`btn ${pkg.featured ? 'btn-primary' : 'btn-ghost'} price-cta`}
+          >
+            {pkg.ctaLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="guarantee-strip" data-reveal>
+      <div class="guarantee-item">
+        <strong>✓ 95+ Speed Guarantee</strong>
+        <span>We optimise until your mobile Core Web Vitals hit green</span>
+      </div>
+      <div class="guarantee-item">
+        <strong>✓ Pay Per Milestone</strong>
+        <span>Approve staging designs before moving to the next stage</span>
+      </div>
+      <div class="guarantee-item">
+        <strong>✓ 100% IP Ownership</strong>
+        <span>Full Git code, assets &amp; domain control — zero agency lock-in</span>
+      </div>
+      <div class="guarantee-item">
+        <strong>✓ Starter &amp; Enterprise</strong>
+        <span>1-page launchpads from A$1,900 • Custom portals A$15k–A$35k+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  @use '../styles/mixins' as *;
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .price-card {
+    @include interactive-card;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    &--featured {
+      border-color: rgba(1, 106, 212, 0.7);
+      background: linear-gradient(165deg, rgba(1, 106, 212, 0.16), rgba(14, 17, 28, 0.84) 55%);
+      box-shadow: 0 26px 64px rgba(1, 106, 212, 0.24);
+    }
+
+    &__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      margin: 0 0 0.45rem;
+      font-family: $font-display;
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+  }
+
+  .price-badge {
+    padding: 0.28rem 0.7rem;
+    border-radius: $radius-pill;
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: $accent-blue-light;
+
+    &--featured {
+      background: rgba(0, 245, 160, 0.14);
+      border-color: rgba(0, 245, 160, 0.45);
+      color: $accent-emerald;
+    }
+  }
+
+  .price-time {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $text-muted;
+  }
+
+  .price-figure {
+    font-family: $font-display;
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin-bottom: 0.55rem;
+  }
+
+  .price-ideal {
+    margin: 0 0 1.35rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: $text-secondary;
+  }
+
+  .price-list {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.68rem;
+    flex: 1;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+
+      svg {
+        color: $accent-emerald;
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .price-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  .guarantee-strip {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: $radius-lg;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    @include respond-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .guarantee-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+
+    strong {
+      font-size: 0.86rem;
+      color: $accent-emerald;
+    }
+
+    span {
+      font-size: 0.78rem;
+      color: $text-secondary;
+      line-height: 1.45;
+    }
+  }
+</style>

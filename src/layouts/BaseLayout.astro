@@ -13,17 +13,17 @@ interface Props {
 }
 
 const {
-  title = 'Digital World AU — Web Design, E-Commerce & Google Ads Agency',
-  description = 'Digital World AU crafts high-converting websites, bespoke e-commerce stores, and performance marketing systems for ambitious brands in Australia and worldwide.',
+  title = 'Digital World AU — High-Converting Web Design, E-Commerce & Audits (Melbourne & Sydney)',
+  description = 'Sub-second websites, custom online stores, and free 48-hour speed & SEO audits for Australian businesses. Fixed AUD pricing, overnight AU/EU delivery & 100% IP ownership.',
   canonical = 'https://digitalworldau.com/',
   pageType = 'home',
   extraSchema = [],
 } = Astro.props;
 
 const ga4Id = (import.meta.env.PUBLIC_GA4_ID || '').trim();
+const gtmId = (import.meta.env.PUBLIC_GTM_ID || 'GTM-KHPCXK3R').trim();
 const gadsId = (import.meta.env.PUBLIC_GADS_ID || 'AW-18599905732').trim();
 const gadsLeadLabel = (import.meta.env.PUBLIC_GADS_LEAD_LABEL || 'TGW8CObs6sAdEMSTkKVF').trim();
-const primaryGtagId = ga4Id || gadsId;
 
 const ogImage = 'https://digitalworldau.com/media/og-card-v2.jpg';
 
@@ -47,7 +47,7 @@ const breadcrumbItems =
         {
           '@type': 'ListItem',
           position: 2,
-          name: title.replace(' — Digital World AU', ''),
+          name: title.replace(' | Digital World AU', '').replace(' — Digital World AU', ''),
           item: canonical,
         },
       ];
@@ -75,16 +75,26 @@ const graph: Record<string, unknown>[] = [
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '6 Trapezitsa Street',
-      addressLocality: 'Pomorie & Sofia',
-      addressRegion: 'Burgas',
-      postalCode: '8200',
-      addressCountry: 'BG',
+      addressLocality: 'Melbourne',
+      addressRegion: 'VIC',
+      addressCountry: 'AU',
     },
     location: [
       {
         '@type': 'Place',
-        name: 'Digital World AU — European Engineering HQ',
+        name: 'Digital World AU — Australian Client Desk (Melbourne & Sydney)',
+        telephone: '+61 423 269 586',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Melbourne',
+          addressRegion: 'VIC',
+          addressCountry: 'AU',
+        },
+      },
+      {
+        '@type': 'Place',
+        name: 'Digital World AU — Senior European Engineering HQ',
+        telephone: '+359 896 849 882',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '6 Trapezitsa Street',
@@ -111,7 +121,12 @@ const graph: Record<string, unknown>[] = [
         availableLanguage: ['English', 'Bulgarian'],
       },
     ],
-    areaServed: ['Melbourne', 'Sydney', 'Australia', 'Europe'],
+    areaServed: [
+      { '@type': 'City', name: 'Melbourne' },
+      { '@type': 'City', name: 'Sydney' },
+      { '@type': 'Country', name: 'Australia' },
+      { '@type': 'Place', name: 'Europe' },
+    ],
     sameAs: [
       'https://www.facebook.com/1477620792106621',
       'https://github.com/papica777-eng/digitalworldau',
@@ -138,7 +153,7 @@ const graph: Record<string, unknown>[] = [
     url: 'https://digitalworldau.com/',
     name: 'Digital World AU',
     inLanguage: 'en-AU',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-01',
     publisher: {
       '@id': 'https://digitalworldau.com/#organization',
     },
@@ -176,36 +191,6 @@ const structuredData = {
 <!doctype html>
 <html lang="en-AU">
   <head>
-    <!-- Google Tag Manager (GTM-KHPCXK3R) -->
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag =
-        window.gtag ||
-        function () {
-          window.dataLayer.push(arguments);
-        };
-      window.gtag('js', new Date());
-
-      var gtmInjected = false;
-      function injectGTM() {
-        if (gtmInjected) return;
-        gtmInjected = true;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KHPCXK3R';
-        document.head.appendChild(s);
-      }
-
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(injectGTM, { timeout: 5500 });
-      } else {
-        setTimeout(injectGTM, 5500);
-      }
-      ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
-        window.addEventListener(evt, injectGTM, { once: true, passive: true });
-      });
-    </script>
-    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="bdmpPW3WH7zQk9GxVp6OhjqEzUDOkWGpxyBNtGHSmEs" />
@@ -220,8 +205,10 @@ const structuredData = {
       title="Digital World AU — Web Design, E-Commerce & Growth Feed"
       href="https://digitalworldau.com/feed.xml"
     />
+    <link rel="preload" href="/fonts/font-36.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/font-15.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#000000" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
     <meta property="og:site_name" content="Digital World AU" />
     <meta property="og:locale" content="en_AU" />
     <meta property="og:title" content={title} />
@@ -241,186 +228,322 @@ const structuredData = {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <script is:inline define:vars={{ ga4Id, gadsId, gadsLeadLabel, primaryGtagId }}>
+
+    <!-- Single Unified Consent Mode v2 + Deferred GTM Loader (Zero duplicate script races) -->
+    <script is:inline define:vars={{ ga4Id, gtmId, gadsId, gadsLeadLabel }}>
       window.dataLayer = window.dataLayer || [];
       window.gtag =
         window.gtag ||
         function () {
           window.dataLayer.push(arguments);
         };
-      window.__dwTracking = { ga4Id: ga4Id, gadsId: gadsId, leadLabel: gadsLeadLabel, gtmId: 'GTM-KHPCXK3R' };
+      window.__dwTracking = {
+        ga4Id: ga4Id,
+        gadsId: gadsId,
+        leadLabel: gadsLeadLabel,
+        gtmId: gtmId,
+      };
 
+      // Default Consent Mode v2: strict denied for EEA/UK; AU privacy-friendly analytics default unless opted out
+      var tz = '';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      } catch (_) {}
+      var isEuRegion = /^Europe\//.test(tz);
       var consentState = {
-        analytics_storage: 'denied',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
+        analytics_storage: isEuRegion ? 'denied' : 'granted',
+        ad_storage: isEuRegion ? 'denied' : 'granted',
+        ad_user_data: isEuRegion ? 'denied' : 'granted',
+        ad_personalization: isEuRegion ? 'denied' : 'granted',
       };
       try {
         var rawConsent = localStorage.getItem('dw_au_cookie_consent_v1');
         if (rawConsent) {
           var parsedConsent = JSON.parse(rawConsent);
-          if (parsedConsent && parsedConsent.analytics) consentState.analytics_storage = 'granted';
-          if (parsedConsent && parsedConsent.ads) {
-            consentState.ad_storage = 'granted';
-            consentState.ad_user_data = 'granted';
-            consentState.ad_personalization = 'granted';
-          }
+          consentState.analytics_storage = parsedConsent && parsedConsent.analytics ? 'granted' : 'denied';
+          var adsVal = parsedConsent && parsedConsent.ads ? 'granted' : 'denied';
+          consentState.ad_storage = adsVal;
+          consentState.ad_user_data = adsVal;
+          consentState.ad_personalization = adsVal;
         }
       } catch (_) {}
 
       window.gtag('consent', 'default', consentState);
-      if (primaryGtagId) {
-        if (ga4Id) window.gtag('config', ga4Id, { send_page_view: true });
-        if (gadsId) window.gtag('config', gadsId);
+      window.gtag('js', new Date());
+      if (ga4Id) window.gtag('config', ga4Id, { send_page_view: true });
+      if (gadsId) window.gtag('config', gadsId);
+
+      var trackingLoaded = false;
+      function loadTracking() {
+        if (trackingLoaded) return;
+        trackingLoaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+        document.head.appendChild(s);
       }
+
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(loadTracking, { timeout: 4500 });
+      } else {
+        setTimeout(loadTracking, 4500);
+      }
+      ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
+        window.addEventListener(evt, loadTracking, { once: true, passive: true });
+      });
     </script>
-    {
-      primaryGtagId && (
-        <script is:inline define:vars={{ primaryGtagId }}>
-          var gtmLoaded = false;
-          function loadGTM() {
-            if (gtmLoaded) return;
-            gtmLoaded = true;
-            var s = document.createElement('script');
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryGtagId);
-            s.async = true;
-            document.head.appendChild(s);
-          }
-          ['scroll', 'mousemove', 'touchstart', 'click'].forEach(function (evt) {
-            window.addEventListener(evt, loadGTM, { once: true, passive: true });
-          });
-          setTimeout(loadGTM, 3000);
-        </script>
-      )
-    }
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-KHPCXK3R"
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
         height="0"
         width="0"
-        style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+
     <FluidBackground client:idle />
     <div class="page-shell">
       <slot />
     </div>
     <CookieBanner client:idle />
 
-    <!-- Persistent Glowing Green Handset Call Button (Mobile & Desktop) -->
-    <a
-      href="tel:+61423269586"
-      class="floating-call-btn"
-      aria-label="Direct Call Melbourne Desk: +61 423 269 586"
-      title="Direct Call Melbourne Desk (+61 423 269 586)"
-    >
-      <span class="call-pulse" aria-hidden="true"></span>
-      <svg class="call-handset-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-      </svg>
-      <span class="call-tooltip">Call Melbourne Desk</span>
-    </a>
+    <!-- Desktop Quick-Connect Desk Pill (No broken desktop OS tel: popup) -->
+    <div class="desktop-connect-dock" aria-label="Direct Melbourne Desk Contact Options">
+      <div class="dock-menu" role="region" aria-label="Instant contact actions">
+        <a
+          href="https://wa.me/61423269586?text=Hi%20Digital%20World%20AU%2C%20I%27d%20like%20to%20discuss%20a%20website%20or%20free%2048h%20audit."
+          target="_blank"
+          rel="noopener"
+          class="dock-item dock-item--wa"
+        >
+          <strong>WhatsApp AU Desk ↗</strong>
+          <span>Fastest reply (+61 423 269 586)</span>
+        </a>
+        <a href="/#contact" data-preset-call class="dock-item">
+          <strong>Book 15-Min Call →</strong>
+          <span>Melbourne / Sydney AEST slots</span>
+        </a>
+        <a href="/#contact" data-preset-audit class="dock-item">
+          <strong>Free 48-Hour Audit →</strong>
+          <span>2 fields • zero obligation</span>
+        </a>
+        <button type="button" class="dock-item dock-item--copy" data-copy-phone="+61 423 269 586">
+          <strong>Copy AU Number</strong>
+          <span>+61 423 269 586</span>
+        </button>
+      </div>
+      <button type="button" class="dock-trigger" aria-label="Open Melbourne Desk Contact Options">
+        <span class="dock-pulse" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>AU Desk</span>
+      </button>
+    </div>
+
+    <!-- Mobile Sticky Dual-Conversion Bar (Call + WhatsApp + Free Audit) -->
+    <nav class="mobile-sticky-cta" aria-label="Quick mobile contact actions">
+      <a href="tel:+61423269586" class="mcta-btn mcta-btn--call">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Call AU</span>
+      </a>
+      <a
+        href="https://wa.me/61423269586?text=Hi%20Digital%20World%20AU%2C%20I%27d%20like%20a%20quote%20or%20free%2048h%20website%20audit."
+        target="_blank"
+        rel="noopener"
+        class="mcta-btn mcta-btn--wa"
+      >
+        <span>WhatsApp</span>
+      </a>
+      <a href="/#contact" data-preset-audit class="mcta-btn mcta-btn--audit">
+        <span>Free 48h Audit →</span>
+      </a>
+    </nav>
 
     <style is:global lang="scss">
-      .floating-call-btn {
-        position: fixed;
-        bottom: 24px;
-        left: 24px;
-        z-index: 999;
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        box-shadow: 0 0 22px rgba(16, 185, 129, 0.55), 0 4px 14px rgba(0, 0, 0, 0.4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-        text-decoration: none;
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      .desktop-connect-dock {
+        display: none;
 
-        &:hover {
-          transform: scale(1.08);
-          box-shadow: 0 0 32px rgba(16, 185, 129, 0.75), 0 6px 18px rgba(0, 0, 0, 0.5);
+        @media (min-width: 768px) {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          position: fixed;
+          bottom: 24px;
+          left: 24px;
+          z-index: 999;
 
-          .call-tooltip {
+          &:hover .dock-menu,
+          &:focus-within .dock-menu {
             opacity: 1;
             visibility: visible;
-            transform: translateX(0);
+            transform: translateY(0);
+            pointer-events: auto;
           }
         }
+      }
 
-        .call-handset-svg {
-          width: 22px;
-          height: 22px;
-          stroke: #ffffff;
-          filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+      .dock-menu {
+        margin-bottom: 10px;
+        width: 256px;
+        padding: 8px;
+        border-radius: 18px;
+        background: rgba(9, 13, 24, 0.96);
+        border: 1px solid rgba(132, 181, 230, 0.34);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: all 0.2s ease;
+      }
+
+      .dock-item {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        border-radius: 12px;
+        padding: 9px 11px;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        transition: background 0.16s ease;
+
+        strong {
+          font-size: 0.82rem;
+          color: #ffffff;
         }
 
-        .call-pulse {
-          position: absolute;
-          inset: -4px;
-          border-radius: 50%;
-          border: 2px solid rgba(16, 185, 129, 0.6);
-          animation: callPulseAnimation 2.2s infinite ease-out;
-          pointer-events: none;
+        span {
+          font-size: 0.71rem;
+          color: #94a3b8;
         }
 
-        .call-tooltip {
-          position: absolute;
-          left: 64px;
-          white-space: nowrap;
-          background: rgba(10, 15, 29, 0.92);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(16, 185, 129, 0.4);
+        &:hover {
+          background: rgba(1, 106, 212, 0.22);
+        }
+
+        &--wa strong {
           color: #10b981;
-          font-weight: 600;
-          font-size: 0.78rem;
-          padding: 6px 12px;
-          border-radius: 999px;
-          opacity: 0;
-          visibility: hidden;
-          transform: translateX(-8px);
-          transition: all 0.2s ease;
-          pointer-events: none;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      .dock-trigger {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 9999px;
+        border: 1px solid rgba(16, 185, 129, 0.55);
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        box-shadow: 0 0 22px rgba(16, 185, 129, 0.45), 0 6px 18px rgba(0, 0, 0, 0.45);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 0 30px rgba(16, 185, 129, 0.65), 0 8px 22px rgba(0, 0, 0, 0.55);
+        }
+      }
+
+      .dock-pulse {
+        position: absolute;
+        inset: -4px;
+        border-radius: 9999px;
+        border: 2px solid rgba(16, 185, 129, 0.5);
+        animation: callPulseAnimation 2.4s infinite ease-out;
+        pointer-events: none;
+      }
+
+      .mobile-sticky-cta {
+        display: grid;
+        grid-template-columns: 0.95fr 1fr 1.35fr;
+        gap: 6px;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        z-index: 999;
+        padding: 6px;
+        border-radius: 18px;
+        background: rgba(8, 12, 22, 0.94);
+        border: 1px solid rgba(132, 181, 230, 0.28);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.72);
+
+        @media (min-width: 768px) {
+          display: none;
+        }
+      }
+
+      @media (max-width: 767px) {
+        body {
+          padding-bottom: 76px;
+        }
+      }
+
+      .mcta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 11px 8px;
+        border-radius: 12px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &--call {
+          background: rgba(255, 255, 255, 0.08);
+          color: #ffffff;
+        }
+
+        &--wa {
+          background: rgba(16, 185, 129, 0.18);
+          border: 1px solid rgba(16, 185, 129, 0.45);
+          color: #34d399;
+        }
+
+        &--audit {
+          background: linear-gradient(135deg, #016ad4 0%, #0ea5e9 100%);
+          color: #ffffff;
         }
       }
 
       @keyframes callPulseAnimation {
         0% {
-          transform: scale(0.95);
-          opacity: 0.8;
+          transform: scale(0.98);
+          opacity: 0.75;
         }
-        50% {
-          transform: scale(1.22);
+        60% {
+          transform: scale(1.12);
           opacity: 0;
         }
         100% {
-          transform: scale(1.22);
+          transform: scale(1.12);
           opacity: 0;
         }
       }
-
-      @media (max-width: 640px) {
-        .floating-call-btn {
-          bottom: 20px;
-          left: 18px;
-          width: 48px;
-          height: 48px;
-
-          .call-handset-svg {
-            width: 20px;
-            height: 20px;
-          }
-        }
-      }
     </style>
+
     <script>
-      // Lightweight IntersectionObserver for smooth scroll reveals + pointer glow tracking
       const revealEls = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(
@@ -432,7 +555,7 @@ const structuredData = {
               }
             }
           },
-          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
         );
         revealEls.forEach((el) => io.observe(el));
       } else {
@@ -445,6 +568,23 @@ const structuredData = {
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+
+      document.addEventListener('click', (e) => {
+        const copyBtn = (e.target as HTMLElement | null)?.closest?.('[data-copy-phone]') as HTMLElement | null;
+        if (!copyBtn) return;
+        const phone = copyBtn.dataset.copyPhone || '+61 423 269 586';
+        if (navigator.clipboard) {
+          void navigator.clipboard.writeText(phone);
+          const strongEl = copyBtn.querySelector('strong');
+          if (strongEl) {
+            const orig = strongEl.textContent;
+            strongEl.textContent = '✓ Copied to Clipboard';
+            setTimeout(() => {
+              strongEl.textContent = orig;
+            }, 2200);
+          }
+        }
       });
     </script>
   </body>

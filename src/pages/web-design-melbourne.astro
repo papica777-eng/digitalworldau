@@ -2,9 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
+import PricingPackages from '../components/PricingPackages.astro';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
 import AdVideo from '../components/AdVideo.svelte';
+
+const FAQS = [
+  {
+    q: 'How much does a custom business website cost in Melbourne?',
+    a: 'Our fixed-scope AUD pricing starts at A$750 for a 48–72 hour Speed & Conversion Sprint on your existing site, A$1,900–A$2,800 for a high-converting campaign landing page or starter site, A$2,800–A$4,500+ for multi-page Melbourne business websites, and from A$6,500 for custom Australian e-commerce stores.',
+  },
+  {
+    q: 'How long does it take to launch a Melbourne website?',
+    a: 'Because we combine a local Melbourne client desk (+61 423 269 586) with senior European engineers working overnight while Australia sleeps, most Melbourne business websites launch in 14 days—roughly half the timeline of traditional local agencies.',
+  },
+  {
+    q: 'Do you work with Melbourne tradies, clinics, gyms, and online stores?',
+    a: 'Yes. Our live Melbourne portfolio includes D2C e-commerce (anchialo.com dispatched from Melbourne), elite coaching & canine portals (cptmma.com — 0.78s mobile load), and bespoke blueprints for Melbourne builders, cosmetic clinics, and B2B advisories.',
+  },
+  {
+    q: 'Will my Melbourne website rank on Google and lower Google Ads CPC?',
+    a: 'Every build ships with sub-second Cloudflare Melbourne PoP edge delivery, clean Victorian suburb SEO architecture, JSON-LD LocalBusiness schema, and GTM / Google Ads Enhanced Conversions tracking—raising Quality Score and cutting wasted click spend.',
+  },
+];
 
 const schema = [
   {
@@ -12,7 +32,10 @@ const schema = [
     name: 'Web Design & Development Melbourne',
     serviceType: 'Web Design Agency',
     provider: { '@id': 'https://digitalworldau.com/#organization' },
-    areaServed: { '@type': 'City', name: 'Melbourne' },
+    areaServed: [
+      { '@type': 'City', name: 'Melbourne' },
+      { '@type': 'State', name: 'Victoria' },
+    ],
     description:
       'High-converting custom websites, fast online stores, and Google Ads landing pages delivered for Melbourne VIC businesses with overnight AU/EU build turnaround and 100% client ownership.',
     offers: {
@@ -22,12 +45,20 @@ const schema = [
       availability: 'https://schema.org/InStock',
     },
   },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
 ];
 ---
 
 <BaseLayout
   title="Web Design Melbourne & Victoria — Fast High-Converting Websites | Digital World AU"
-  description="Web design & conversion engineering for Melbourne businesses. Custom websites, online stores, and Google Ads landing pages with local AU partner desk and overnight EU delivery."
+  description="Web design & conversion engineering for Melbourne businesses. Sub-second websites, online stores, and Google Ads landing pages with local AU desk, fixed AUD pricing & 14-day delivery."
   canonical="https://digitalworldau.com/web-design-melbourne/"
   pageType="landing"
   extraSchema={schema}
@@ -41,7 +72,7 @@ const schema = [
         <span class="eyebrow">Melbourne Client Desk • Overnight Build Advantage</span>
         <h1 class="section-title">Web Design in Melbourne built for speed, trust &amp; Google Ads ROI.</h1>
         <p class="section-lead">
-          Pairing our local Melbourne partner liaison with our senior European engineering headquarters, Digital World AU builds bespoke websites, online stores, and local SEO hubs for Melbourne academies, trades, and retailers—shipping progress overnight while Australia sleeps.
+          Pairing our local Melbourne partner desk (+61 423 269 586) with senior European engineers working overnight, Digital World AU builds bespoke websites, online stores, and local SEO hubs for Melbourne clinics, trades, academies, and retailers—shipping progress while Australia sleeps.
         </p>
 
         <div class="landing-actions">
@@ -52,20 +83,35 @@ const schema = [
         <div class="proof-strip">
           <a href="https://anchialo.com" target="_blank" rel="noopener" class="proof-card" data-glow-card>
             <strong>anchialo.com ↗</strong>
-            <span>Melbourne Dispatched D2C Magnesium Store</span>
+            <span>Melbourne Dispatched D2C Magnesium Store (100/100 Speed)</span>
           </a>
           <a href="https://cptmma.com" target="_blank" rel="noopener" class="proof-card" data-glow-card>
             <strong>cptmma.com ↗</strong>
-            <span>ONE Vet Coaching &amp; K9 Tracker (0.78s Mobile)</span>
+            <span>ONE Vet Coaching &amp; K9 Tracker (0.78s Mobile Load)</span>
           </a>
           <a href="https://aeterna.website" target="_blank" rel="noopener" class="proof-card" data-glow-card>
             <strong>aeterna.website ↗</strong>
-            <span>Interactive 3D Digital Flagship (100/100 Speed)</span>
+            <span>Interactive Flagship Architecture (100/100 Speed)</span>
           </a>
-          <a href="/#projects" class="proof-card" data-glow-card>
-            <strong>8 Design Templates →</strong>
-            <span>Explore Curated Australian Industry Blueprints</span>
+          <a href="/web-design-tradies-melbourne/" class="proof-card" data-glow-card>
+            <strong>Tradies &amp; Builders →</strong>
+            <span>Dedicated Melbourne Trade Lead-Gen Blueprints</span>
           </a>
+        </div>
+
+        <div class="deliverables-grid">
+          <article class="deliv-card" data-glow-card>
+            <h3>01 • Sub-Second Melbourne Edge Speed</h3>
+            <p>Served directly from Cloudflare’s Melbourne PoP so mobile 4G/5G buyers across CBD, Inner East, Bayside, and South-East corridors load your site in under 0.8 seconds.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>02 • Local Victorian SEO Architecture</h3>
+            <p>Clean semantic HTML, suburb-targeted landing structures, and valid Schema.org JSON-LD engineered to climb Google Search and Maps organically.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>03 • Fixed AUD Milestones &amp; 100% Ownership</h3>
+            <p>Zero retainers or agency lock-in. Pay strictly per approved staging milestone and receive 100% of your Git source code, design system, and domain rights.</p>
+          </article>
         </div>
 
         <div class="mel-video-wrap">
@@ -77,27 +123,38 @@ const schema = [
             caption="Built while Australia sleeps — tap for sound."
           />
         </div>
+      </div>
+    </section>
 
-        <div class="deliverables-grid">
-          <article class="deliv-card" data-glow-card>
-            <h3>01 • Built for Mobile Buyers</h3>
-            <p>Instant sub-second mobile page loads with clear calls-to-action, zero-drop forms, and click-to-call Australian phone routing (+61 423 269 586).</p>
-          </article>
-          <article class="deliv-card" data-glow-card>
-            <h3>02 • Local Melbourne SEO</h3>
-            <p>Clean technical structure, Victorian suburb schema, and dedicated landing pages built to rank in Melbourne, Eastern Suburbs, and South-East commercial corridors.</p>
-          </article>
-          <article class="deliv-card" data-glow-card>
-            <h3>03 • Transparent Fixed Milestones</h3>
-            <p>Fixed-scope AUD pricing starting from A$1,900 for starter sites and A$4,500+ for full corporate builds (plus A$750 Speed Optimisation Sprints) with 100% source code ownership.</p>
-          </article>
+    <PricingPackages />
+
+    <section class="section faq-landing">
+      <div class="container faq-narrow">
+        <span class="eyebrow">Melbourne Web Design FAQ</span>
+        <h2 class="section-title">Common questions from Melbourne business owners</h2>
+        <div class="faq-stack">
+          {FAQS.map((f) => (
+            <details class="faq-box">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="cross-links">
+          <span>Also explore:</span>
+          <a href="/web-design-sydney/">Web Design Sydney</a>
+          <a href="/ecommerce-australia/">E-Commerce Australia</a>
+          <a href="/web-design-tradies-melbourne/">Web Design for Melbourne Tradies</a>
+          <a href="/website-speed-optimisation-australia/">A$750 Speed Sprint</a>
         </div>
       </div>
     </section>
 
     <QuoteForm
-      client:load
+      client:visible
       defaultScope="UI/UX & Web Design"
+      defaultMode="quote"
       eyebrow="Melbourne Studio Desk"
       heading="Discuss your Melbourne website or e-commerce build."
     />
@@ -165,7 +222,7 @@ const schema = [
   }
 
   .mel-video-wrap {
-    margin-bottom: 2.5rem;
+    margin-top: 2.5rem;
   }
 
   .deliverables-grid {
@@ -192,6 +249,56 @@ const schema = [
       margin: 0;
       font-size: 0.92rem;
       color: $text-secondary;
+      line-height: 1.6;
+    }
+  }
+
+  .faq-narrow {
+    max-width: 860px;
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-box {
+    @include glass-surface;
+    border-radius: $radius-md;
+    padding: 1.1rem 1.35rem;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: $text-secondary;
+    }
+  }
+
+  .cross-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+    align-items: center;
+    font-size: 0.84rem;
+    color: $text-muted;
+
+    a {
+      color: $accent-blue-light;
+      text-decoration: underline;
+
+      &:hover {
+        color: $accent-emerald;
+      }
     }
   }
 </style>

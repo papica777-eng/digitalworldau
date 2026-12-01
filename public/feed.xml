@@ -4,64 +4,78 @@
     <title>Digital World AU — Web Design, E-Commerce &amp; Growth Feed</title>
     <link>https://digitalworldau.com/</link>
     <atom:link href="https://digitalworldau.com/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Australian digital agency building fast websites, high-converting online stores, and Google Ads funnels for Melbourne, Sydney &amp; global brands.</description>
+    <description>Australian web design and conversion engineering studio building sub-second websites, online stores, and Google Ads funnels for Melbourne, Sydney &amp; global brands.</description>
     <language>en-AU</language>
-    <lastBuildDate>Fri, 27 Nov 2026 07:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 16:00:00 +0000</lastBuildDate>
     <item>
-      <title>Free 48-Hour Expert Website Audit — UX, Mobile Speed &amp; Google SEO</title>
+      <title>Free 48-Hour Expert Website Audit — Live Edge Scanner + Manual Roadmap</title>
       <link>https://digitalworldau.com/free-website-audit/</link>
       <guid isPermaLink="false">digitalworldau-audit-48h</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-      <description>Complimentary conversion, mobile speed, and SEO diagnostic delivered as an actionable PDF roadmap within 48 hours.</description>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Instant live edge speed check plus a complimentary 48-hour manual UX, Core Web Vitals, and SEO diagnostic PDF.</description>
     </item>
     <item>
-      <title>Web Design Melbourne &amp; Ringwood — Fast High-Converting Websites</title>
+      <title>Website Speed Optimisation Australia — A$750 Core Web Vitals Sprint</title>
+      <link>https://digitalworldau.com/website-speed-optimisation-australia/</link>
+      <guid isPermaLink="false">digitalworldau-speed-sprint</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Fixed-price A$750 Speed &amp; Conversion Sprint delivered in 48–72 hours targeting 95–100 Google PageSpeed and lower Google Ads CPC.</description>
+    </item>
+    <item>
+      <title>Web Design Melbourne &amp; Victoria — Fast High-Converting Websites</title>
       <link>https://digitalworldau.com/web-design-melbourne/</link>
       <guid isPermaLink="false">digitalworldau-melbourne</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-      <description>Bespoke websites and local SEO engineering from our Ringwood, Melbourne desk for Victorian businesses.</description>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Bespoke websites, local Victorian SEO, and overnight AU/EU delivery from our Melbourne client desk.</description>
+    </item>
+    <item>
+      <title>Web Design for Tradies &amp; Builders Melbourne — Direct Phone &amp; Quote Leads</title>
+      <link>https://digitalworldau.com/web-design-tradies-melbourne/</link>
+      <guid isPermaLink="false">digitalworldau-tradies-melbourne</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Fast mobile-first websites for Melbourne tradies and builders built for direct calls and local suburb Google rankings.</description>
     </item>
     <item>
       <title>Web Design Sydney &amp; NSW — Corporate &amp; Google Ads Conversion Sites</title>
       <link>https://digitalworldau.com/web-design-sydney/</link>
       <guid isPermaLink="false">digitalworldau-sydney</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
       <description>High-contrast corporate web flagships and paid search conversion architecture for Sydney &amp; NSW brands.</description>
     </item>
     <item>
       <title>E-Commerce Development Australia — Fast D2C Online Stores</title>
       <link>https://digitalworldau.com/ecommerce-australia/</link>
       <guid isPermaLink="false">digitalworldau-ecommerce-au</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-      <description>Sub-second Australian online stores engineered for mobile shopping and multi-currency AUD/EUR growth.</description>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Sub-second Australian online stores engineered for mobile shopping, Stripe/Apple Pay/Afterpay, and Google Shopping SEO.</description>
     </item>
     <item>
       <title>How to Build a High-Converting Website for Beauty Salons &amp; Medspas</title>
       <link>https://digitalworldau.com/blog/beauty-salon-website-guide/</link>
       <guid isPermaLink="false">digitalworldau-blog-beauty-salon</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-      <description>Frictionless 3-tap mobile booking flows, treatment menu psychology, and local Australian Google Business SEO.</description>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Frictionless 3-tap mobile booking flows, transparent AUD treatment pricing, and local Australian Google Business SEO.</description>
     </item>
     <item>
       <title>Scaling High-Traffic News Portals for Instant Global Delivery</title>
       <link>https://digitalworldau.com/blog/scalable-news-portal-architecture/</link>
       <guid isPermaLink="false">digitalworldau-blog-news</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
       <description>Edge-cached editorial architecture built to absorb breaking-news traffic spikes without server slowdowns.</description>
     </item>
     <item>
       <title>Launching a Profitable Classifieds Platform: Search, Trust &amp; Monetisation</title>
       <link>https://digitalworldau.com/blog/launching-classifieds-marketplace/</link>
       <guid isPermaLink="false">digitalworldau-blog-classifieds</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
       <description>Fast category filtering, safe upload verification, and seller upgrade tiers that grow marketplace revenue.</description>
     </item>
     <item>
       <title>The Modern Corporate Website Blueprint for Enterprise Trust &amp; Pipeline</title>
       <link>https://digitalworldau.com/blog/corporate-website-authority-blueprint/</link>
       <guid isPermaLink="false">digitalworldau-blog-corporate</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-      <description>Turning generic corporate brochures into high-trust lead engines backed by live proof and zero-drop inquiry capture.</description>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Turning generic corporate brochures into high-trust lead engines backed by live proof, transparent AUD pricing, and instant audit diagnostics.</description>
     </item>
   </channel>
 </rss>

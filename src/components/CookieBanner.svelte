@@ -110,14 +110,19 @@
 
   .cookie-banner {
     position: fixed;
-    bottom: 1.25rem;
-    right: 1.25rem;
+    bottom: 5.1rem;
+    right: 0.75rem;
     z-index: 150;
-    width: min(420px, calc(100vw - 2rem));
-    padding: 1.35rem 1.45rem;
+    width: min(390px, calc(100vw - 1.5rem));
+    padding: 1.15rem 1.25rem;
     border-radius: $radius-lg;
     @include glass-surface(true);
     border-color: rgba(132, 181, 230, 0.28);
+
+    @include respond-up(md) {
+      bottom: 1.25rem;
+      right: 1.25rem;
+    }
 
     &__head {
       display: flex;

@@ -67,20 +67,30 @@
                 {/each}
               </div>
               <div class="mega-col">
-                <p class="mega-col__title">03 • Marketing</p>
-                {#each MEGA_MENU.marketing as item}
-                  <a href={item.href} data-preset-service={item.preset} class="mega-item" onclick={closeAll}>
-                    <strong>{item.label}</strong>
-                    <span>{item.desc}</span>
-                  </a>
-                {/each}
+                <p class="mega-col__title">03 • Australian Hubs</p>
+                <a href="/web-design-melbourne/" class="mega-item" onclick={closeAll}>
+                  <strong>Web Design Melbourne</strong>
+                  <span>Fast VIC business websites &amp; local SEO</span>
+                </a>
+                <a href="/web-design-sydney/" class="mega-item" onclick={closeAll}>
+                  <strong>Web Design Sydney</strong>
+                  <span>Corporate flagships &amp; Google Ads CRO</span>
+                </a>
+                <a href="/ecommerce-australia/" class="mega-item" onclick={closeAll}>
+                  <strong>E-Commerce Australia</strong>
+                  <span>Sub-second AUD stores &amp; Stripe/Afterpay</span>
+                </a>
+                <a href="/website-speed-optimisation-australia/" class="mega-item" onclick={closeAll}>
+                  <strong>A$750 Speed Sprint</strong>
+                  <span>48–72h Core Web Vitals &amp; CRO upgrade</span>
+                </a>
               </div>
               <div class="mega-promo">
                 <img src="/media/hero-sculpture.webp" alt="" loading="lazy" />
                 <div>
                   <span class="tag">Free 48-Hour Diagnostic</span>
                   <strong>Expert UX, Vitals &amp; SEO Audit</strong>
-                  <a href="#contact" data-preset-audit class="mega-promo__cta" onclick={closeAll}>Claim Audit →</a>
+                  <a href="/free-website-audit/" class="mega-promo__cta" onclick={closeAll}>Claim Audit →</a>
                 </div>
               </div>
             </div>
@@ -88,13 +98,14 @@
         </div>
 
         <a href="/#projects" class="nav-link">Projects</a>
-        <a href="/#about" class="nav-link">About Us</a>
+        <a href="/#pricing" class="nav-link">Pricing</a>
+        <a href="/free-website-audit/" class="nav-link">Free Audit</a>
         <a href="/#blog" class="nav-link">Blog</a>
         <a href="/#contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="/#contact" class="cobalt-quote-cta">
+        <a href="/#contact" data-preset-quote class="cobalt-quote-cta">
           <span>Get a Quote</span>
           <span class="arrow-circle" aria-hidden="true">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
@@ -129,19 +140,21 @@
     <div class="mobile-drawer">
       <div class="container mobile-drawer__inner">
         <div class="mobile-services">
-          <span class="mobile-label">Services</span>
+          <span class="mobile-label">Popular Australian Hubs</span>
           <div class="mobile-chips">
-            <a href="/#services" data-preset-service="UI/UX & Web Design" onclick={closeAll}>Design</a>
-            <a href="/#services" data-preset-service="Custom Development" onclick={closeAll}>Development</a>
-            <a href="/#services" data-preset-service="SEO & Paid Growth" onclick={closeAll}>Marketing</a>
-            <a href="/#contact" data-preset-audit onclick={closeAll}>Free Audit</a>
+            <a href="/free-website-audit/" onclick={closeAll}>Free 48h Audit</a>
+            <a href="/web-design-melbourne/" onclick={closeAll}>Melbourne</a>
+            <a href="/web-design-sydney/" onclick={closeAll}>Sydney</a>
+            <a href="/ecommerce-australia/" onclick={closeAll}>E-Commerce AU</a>
+            <a href="/website-speed-optimisation-australia/" onclick={closeAll}>A$750 Speed Sprint</a>
           </div>
         </div>
         <a href="/#projects" class="mobile-link" onclick={closeAll}>Projects</a>
-        <a href="/#about" class="mobile-link" onclick={closeAll}>About Us</a>
+        <a href="/#pricing" class="mobile-link" onclick={closeAll}>AUD Pricing</a>
+        <a href="/#about" class="mobile-link" onclick={closeAll}>About &amp; FAQ</a>
         <a href="/#blog" class="mobile-link" onclick={closeAll}>Blog</a>
         <a href="/#contact" class="mobile-link" onclick={closeAll}>Contact</a>
-        <a href="/#contact" class="cobalt-quote-cta mobile-cta" onclick={closeAll}>
+        <a href="/#contact" data-preset-quote class="cobalt-quote-cta mobile-cta" onclick={closeAll}>
           <span>Get a Quote</span>
           <span class="arrow-circle" aria-hidden="true">→</span>
         </a>

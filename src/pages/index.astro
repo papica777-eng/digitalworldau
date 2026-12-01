@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
-import HeroShowreel from '../components/HeroShowreel.svelte';
+import HeroSection from '../components/HeroSection.astro';
 import PortfolioShowcase from '../components/PortfolioShowcase.svelte';
-import TestimonialsSection from '../components/TestimonialsSection.svelte';
-import TechArsenal from '../components/TechArsenal.astro';
+import PricingPackages from '../components/PricingPackages.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
 import ServicesBento from '../components/ServicesBento.astro';
 import WasmRoiCalculator from '../components/WasmRoiCalculator.svelte';
+import TechArsenal from '../components/TechArsenal.astro';
 import FounderFaq from '../components/FounderFaq.svelte';
-import BlogHub from '../components/BlogHub.svelte';
+import BlogHub from '../components/BlogHub.astro';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
@@ -17,15 +18,16 @@ import SiteFooter from '../components/SiteFooter.astro';
   <HeaderNav client:load />
 
   <main>
-    <HeroShowreel client:load />
+    <HeroSection />
     <PortfolioShowcase client:visible />
-    <TestimonialsSection client:visible />
-    <TechArsenal />
+    <PricingPackages />
+    <TestimonialsSection />
     <ServicesBento />
     <WasmRoiCalculator client:visible />
+    <TechArsenal />
     <FounderFaq client:visible />
-    <BlogHub client:visible />
-    <QuoteForm client:load />
+    <BlogHub />
+    <QuoteForm client:visible defaultMode="audit" />
   </main>
 
   <SiteFooter />

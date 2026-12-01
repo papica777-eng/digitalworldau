@@ -71,19 +71,27 @@
 
   let {
     defaultScope = 'UI/UX & Web Design',
+    defaultMode,
     eyebrow = 'Start a Conversation',
     heading = 'Free 48-Hour Audit, Quote, or 15-Min Call.',
   }: {
     defaultScope?: string;
+    defaultMode?: FormMode;
     eyebrow?: string;
     heading?: string;
   } = $props();
 
-  let formMode = $state<FormMode>(defaultScope === 'Free 48-Hour Website Audit' ? 'audit' : 'quote');
+  let formMode = $state<FormMode>(
+    defaultMode ?? (defaultScope === 'Free 48-Hour Website Audit' ? 'audit' : 'quote')
+  );
   let selectedScopes = $state<string[]>(
     defaultScope === 'Free 48-Hour Website Audit' ? ['UI/UX & Web Design'] : [defaultScope]
   );
   let selectedTemplateId = $state<string>('custom');
+  let showTemplatePicker = $state(false);
+  let showBriefUpload = $state(false);
+  let auditUrlInputEl: HTMLInputElement | undefined = $state();
+  let auditEmailInputEl: HTMLInputElement | undefined = $state();
   let selectedTemplateObj = $derived(
     WEBSITE_TEMPLATES.find((t) => t.id === selectedTemplateId) || null
   );
@@ -187,15 +195,45 @@
       const auditTrigger = target.closest('[data-preset-audit]');
       if (auditTrigger) {
         formMode = 'audit';
+        formError = '';
+        setTimeout(() => auditUrlInputEl?.focus(), 260);
+        return;
+      }
+
+      const callTrigger = target.closest('[data-preset-call]');
+      if (callTrigger) {
+        formMode = 'call';
+        formError = '';
+        return;
+      }
+
+      const quoteTrigger = target.closest('[data-preset-quote]');
+      if (quoteTrigger) {
+        formMode = 'quote';
+        formError = '';
         return;
       }
 
       const serviceTrigger = target.closest('[data-preset-service]') as HTMLElement | null;
       if (serviceTrigger) {
-        formMode = 'quote';
         const preset = serviceTrigger.dataset.presetService;
+        const budgetRaw = serviceTrigger.dataset.presetBudget;
+        if (preset === 'Free 48-Hour Website Audit') {
+          formMode = 'audit';
+          formError = '';
+          setTimeout(() => auditUrlInputEl?.focus(), 260);
+          return;
+        }
+        formMode = 'quote';
+        formError = '';
         if (preset && !selectedScopes.includes(preset)) {
           selectedScopes = [preset, ...selectedScopes];
+        }
+        if (budgetRaw !== undefined) {
+          const parsed = Number.parseInt(budgetRaw, 10);
+          if (!Number.isNaN(parsed) && parsed >= 0 && parsed < BUDGET_TIERS.length) {
+            budgetIndex = parsed;
+          }
         }
       }
     };
@@ -205,6 +243,7 @@
       if (!tpl) return;
       formMode = 'quote';
       selectedTemplateId = tpl.id;
+      showTemplatePicker = true;
       budgetIndex = tpl.suggestedBudgetIndex;
       if (tpl.suggestedScope && !selectedScopes.includes(tpl.suggestedScope)) {
         selectedScopes = [tpl.suggestedScope, ...selectedScopes];
@@ -213,10 +252,26 @@
       formError = '';
     };
 
+    const onPresetAuditUrl = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ url?: string }>).detail;
+      if (!detail?.url) return;
+      formMode = 'audit';
+      auditWebsite = detail.url;
+      submittedRef = '';
+      formError = '';
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(() => auditEmailInputEl?.focus(), 320);
+    };
+
     window.addEventListener('dw:select-template', onTemplateSelect);
+    window.addEventListener('dw:preset-audit-url', onPresetAuditUrl);
     document.addEventListener('click', onDocumentClick);
     return () => {
       window.removeEventListener('dw:select-template', onTemplateSelect);
+      window.removeEventListener('dw:preset-audit-url', onPresetAuditUrl);
       document.removeEventListener('click', onDocumentClick);
     };
   });
@@ -366,16 +421,28 @@
 
       let serverDelivered = false;
       try {
-        const res = await fetch('/api/inquiry', {
+        const isProdDomain =
+          typeof window !== 'undefined' &&
+          (window.location.hostname === 'digitalworldau.com' ||
+            window.location.hostname === 'www.digitalworldau.com');
+        const apiBase = isProdDomain ? '' : 'https://digitalworldau.com';
+        const res = await fetch(`${apiBase}/api/inquiry`, {
           method: 'POST',
           body: fd,
         });
         if (res.ok) {
-          const json = (await res.json()) as { ok?: boolean; refCode?: string };
-          if (json.ok) {
+          const json = (await res.json()) as {
+            ok?: boolean;
+            refCode?: string;
+            delivered?: boolean;
+            stored?: boolean;
+          };
+          if (json.ok && (json.delivered || json.stored)) {
             serverDelivered = true;
             submittedRef = json.refCode || refCode;
-            deliveryChannel = 'Direct Studio Inbox & Instant Alert';
+            deliveryChannel = json.delivered
+              ? 'Direct Studio Inbox & Instant Alert'
+              : 'Logged in Studio Queue';
           }
         }
       } catch {
@@ -578,12 +645,24 @@
 
               <label class="field">
                 <span>Current Website URL *</span>
-                <input type="url" required placeholder="https://yourbusiness.com.au" bind:value={auditWebsite} />
+                <input
+                  type="url"
+                  required
+                  placeholder="https://yourbusiness.com.au"
+                  bind:this={auditUrlInputEl}
+                  bind:value={auditWebsite}
+                />
               </label>
 
               <label class="field">
                 <span>Email to Receive Your Audit *</span>
-                <input type="email" required placeholder="you@company.com.au" bind:value={email} />
+                <input
+                  type="email"
+                  required
+                  placeholder="you@company.com.au"
+                  bind:this={auditEmailInputEl}
+                  bind:value={email}
+                />
               </label>
 
               {#if formError}
@@ -672,54 +751,6 @@
               </button>
             {:else}
               <div class="scope-group">
-                <div class="tpl-picker-head">
-                  <span class="scope-label">Choose an Example Design Style (Optional)</span>
-                  <span class="tpl-selected-pill">
-                    {selectedTemplateObj ? selectedTemplateObj.name : 'Custom From Scratch'}
-                  </span>
-                </div>
-                <div class="tpl-picker-grid" role="group" aria-label="Select visual starting template">
-                  <button
-                    type="button"
-                    class="tpl-thumb-card tpl-thumb-card--custom"
-                    aria-pressed={selectedTemplateId === 'custom'}
-                    class:selected={selectedTemplateId === 'custom'}
-                    onclick={() => (selectedTemplateId = 'custom')}
-                  >
-                    <div class="tpl-custom-badge">✦</div>
-                    <strong>Custom Bespoke</strong>
-                    <small>Built 100% from scratch</small>
-                  </button>
-                  {#each WEBSITE_TEMPLATES as tpl (tpl.id)}
-                    <button
-                      type="button"
-                      class="tpl-thumb-card"
-                      aria-pressed={selectedTemplateId === tpl.id}
-                      class:selected={selectedTemplateId === tpl.id}
-                      onclick={() => {
-                        selectedTemplateId = tpl.id;
-                        budgetIndex = tpl.suggestedBudgetIndex;
-                        if (tpl.suggestedScope && !selectedScopes.includes(tpl.suggestedScope)) {
-                          selectedScopes = [tpl.suggestedScope, ...selectedScopes];
-                        }
-                      }}
-                    >
-                      <img
-                        src={tpl.thumb}
-                        alt={tpl.name}
-                        loading="lazy"
-                        decoding="async"
-                        width="160"
-                        height="90"
-                      />
-                      <strong>{tpl.name}</strong>
-                      <small>{tpl.industry}</small>
-                    </button>
-                  {/each}
-                </div>
-              </div>
-
-              <div class="scope-group">
                 <span class="scope-label">What can we help you build?</span>
                 <div class="scope-pills">
                   {#each SCOPE_OPTIONS as scope}
@@ -764,36 +795,110 @@
                 <span>Project Overview &amp; Objectives</span>
                 <textarea
                   rows="3"
-                  placeholder="Tell us about your current site, target KPIs, desired launch window..."
+                  placeholder="Current website URL, desired launch date, or goals..."
                   bind:value={message}
                 ></textarea>
               </label>
 
-              <div
-                class="dropzone"
-                class:dragging
-                ondragover={(e) => {
-                  e.preventDefault();
-                  dragging = true;
-                }}
-                ondragleave={() => (dragging = false)}
-                ondrop={onDrop}
-              >
-                <input
-                  id="brief-upload"
-                  type="file"
-                  accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
-                  onchange={onFileInput}
-                />
-                <label for="brief-upload">
-                  {#if attachmentName}
-                    <strong class="ok">✓ Verified {attachmentKind}: {attachmentName}</strong>
-                    <span>Checked privately inside your browser for security.</span>
-                  {:else}
-                    <strong>Attach Project Brief, RFP or Wireframes (Optional)</strong>
-                    <span>Drag &amp; drop or browse — .pdf, .doc, .png, .jpg up to 10MB</span>
-                  {/if}
-                </label>
+              <div class="optional-drawers">
+                <button
+                  type="button"
+                  class="drawer-toggle"
+                  aria-expanded={showTemplatePicker}
+                  onclick={() => (showTemplatePicker = !showTemplatePicker)}
+                >
+                  <span>
+                    {selectedTemplateObj
+                      ? `✓ Selected Style: ${selectedTemplateObj.name}`
+                      : '+ Pick an optional design style'}
+                  </span>
+                  <span>{showTemplatePicker ? '−' : '+'}</span>
+                </button>
+
+                {#if showTemplatePicker}
+                  <div class="tpl-picker-grid" role="group" aria-label="Select visual starting template">
+                    <button
+                      type="button"
+                      class="tpl-thumb-card tpl-thumb-card--custom"
+                      aria-pressed={selectedTemplateId === 'custom'}
+                      class:selected={selectedTemplateId === 'custom'}
+                      onclick={() => (selectedTemplateId = 'custom')}
+                    >
+                      <div class="tpl-custom-badge">✦</div>
+                      <strong>Custom Bespoke</strong>
+                      <small>Built 100% from scratch</small>
+                    </button>
+                    {#each WEBSITE_TEMPLATES as tpl (tpl.id)}
+                      <button
+                        type="button"
+                        class="tpl-thumb-card"
+                        aria-pressed={selectedTemplateId === tpl.id}
+                        class:selected={selectedTemplateId === tpl.id}
+                        onclick={() => {
+                          selectedTemplateId = tpl.id;
+                          budgetIndex = tpl.suggestedBudgetIndex;
+                          if (tpl.suggestedScope && !selectedScopes.includes(tpl.suggestedScope)) {
+                            selectedScopes = [tpl.suggestedScope, ...selectedScopes];
+                          }
+                        }}
+                      >
+                        <img
+                          src={tpl.thumb}
+                          alt={tpl.name}
+                          loading="lazy"
+                          decoding="async"
+                          width="160"
+                          height="90"
+                        />
+                        <strong>{tpl.name}</strong>
+                        <small>{tpl.industry}</small>
+                      </button>
+                    {/each}
+                  </div>
+                {/if}
+
+                <button
+                  type="button"
+                  class="drawer-toggle"
+                  aria-expanded={showBriefUpload}
+                  onclick={() => (showBriefUpload = !showBriefUpload)}
+                >
+                  <span>
+                    {attachmentName
+                      ? `✓ Attached: ${attachmentName}`
+                      : '+ Attach project brief, RFP or wireframes (optional)'}
+                  </span>
+                  <span>{showBriefUpload ? '−' : '+'}</span>
+                </button>
+
+                {#if showBriefUpload}
+                  <div
+                    class="dropzone"
+                    class:dragging
+                    ondragover={(e) => {
+                      e.preventDefault();
+                      dragging = true;
+                    }}
+                    ondragleave={() => (dragging = false)}
+                    ondrop={onDrop}
+                  >
+                    <input
+                      id="brief-upload"
+                      type="file"
+                      accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                      onchange={onFileInput}
+                    />
+                    <label for="brief-upload">
+                      {#if attachmentName}
+                        <strong class="ok">✓ Verified {attachmentKind}: {attachmentName}</strong>
+                        <span>Checked privately inside your browser for security.</span>
+                      {:else}
+                        <strong>Drop file or browse</strong>
+                        <span>.pdf, .doc, .docx, .png, .jpg up to 10MB</span>
+                      {/if}
+                    </label>
+                  </div>
+                {/if}
               </div>
 
               {#if attachmentError}
@@ -1425,6 +1530,37 @@
       border-color: $accent-emerald;
       background: rgba(0, 245, 160, 0.1);
       box-shadow: 0 0 18px rgba(0, 245, 160, 0.2);
+    }
+  }
+
+  .optional-drawers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .drawer-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: $radius-sm;
+    border: 1px dashed rgba(132, 181, 230, 0.34);
+    background: rgba(255, 255, 255, 0.03);
+    color: $accent-blue-light;
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background $transition-fast, border-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background: rgba(1, 106, 212, 0.14);
+      border-color: rgba(132, 181, 230, 0.62);
+      color: #ffffff;
     }
   }
 </style>

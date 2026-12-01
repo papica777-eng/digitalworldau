@@ -2,8 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
+import PricingPackages from '../components/PricingPackages.astro';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
+
+const FAQS = [
+  {
+    q: 'Why do Sydney B2B & luxury brands switch from WordPress to Cloudflare Edge builds?',
+    a: 'In competitive Sydney markets (CBD law, advisory, cosmetic clinics, prestige property, and D2C retail), Google Ads clicks cost A$8–A$45+. A slow 4-second WordPress theme wastes half that budget before the page even paints. Our static edge builds load in under 0.8 seconds from Sydney PoPs, raising Quality Score and enquiry volume.',
+  },
+  {
+    q: 'Can you integrate with our CRM, HubSpot, Cliniko, or Stripe checkout?',
+    a: 'Yes. We wire zero-drop lead routing straight into HubSpot, Salesforce, Pipedrive, Cliniko, Fresha, Slack, email, or Stripe/Apple Pay with GTM Enhanced Conversions enabled.',
+  },
+  {
+    q: 'What are your fixed AUD pricing ranges for Sydney websites?',
+    a: 'Speed & Conversion Sprints are fixed at A$750 (48–72h). Campaign landing pages start at A$1,900–A$2,800, multi-page corporate websites range from A$4,500–A$8,500, and custom online stores start at A$6,500—all with 100% source code ownership.',
+  },
+];
 
 const schema = [
   {
@@ -11,7 +27,10 @@ const schema = [
     name: 'Web Design & Conversion Engineering Sydney',
     serviceType: 'Web Design Agency',
     provider: { '@id': 'https://digitalworldau.com/#organization' },
-    areaServed: { '@type': 'City', name: 'Sydney' },
+    areaServed: [
+      { '@type': 'City', name: 'Sydney' },
+      { '@type': 'State', name: 'New South Wales' },
+    ],
     description:
       'Bespoke corporate websites, dark-mode luxury brand flagships, and Google Ads conversion architecture for Sydney & NSW enterprises.',
     offers: {
@@ -21,12 +40,20 @@ const schema = [
       availability: 'https://schema.org/InStock',
     },
   },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
 ];
 ---
 
 <BaseLayout
   title="Web Design Sydney & NSW — High-Converting Corporate Websites | Digital World AU"
-  description="Custom web design and performance conversion agency serving Sydney CBD & NSW. Build ultra-fast corporate websites, Google Ads landing systems, and bespoke web apps."
+  description="Custom web design and performance conversion agency serving Sydney CBD & NSW. Ultra-fast corporate websites, Google Ads landing systems, and bespoke online stores in 14 days."
   canonical="https://digitalworldau.com/web-design-sydney/"
   pageType="landing"
   extraSchema={schema}
@@ -40,7 +67,7 @@ const schema = [
         <span class="eyebrow">Sydney &amp; New South Wales • Enterprise Web Flagships</span>
         <h1 class="section-title">Web Design in Sydney engineered to convert enterprise traffic.</h1>
         <p class="section-lead">
-          When Sydney B2B buyers and high-net-worth consumers click your link or Google Ad, slow templates cost six-figure deals. We pair unmistakable dark-mode visual authority with instant Cloudflare edge speeds and Consent Mode v2 attribution.
+          When Sydney B2B buyers and high-net-worth consumers click your link or Google Ad, slow templates cost six-figure deals. We pair executive visual authority with instant Cloudflare Sydney edge speeds, fixed AUD milestones, and verified lead attribution.
         </p>
 
         <div class="landing-actions">
@@ -51,23 +78,49 @@ const schema = [
         <div class="deliverables-grid">
           <article class="deliv-card" data-glow-card>
             <h3>Higher Google Ads Quality Score</h3>
-            <p>Dedicated campaign landing pages with instant sub-second load times cut Cost-Per-Click while boosting qualified inquiry conversion rates.</p>
+            <p>Dedicated campaign landing pages served from Sydney edge nodes cut Cost-Per-Click while boosting qualified enquiry conversion rates on mobile.</p>
           </article>
           <article class="deliv-card" data-glow-card>
             <h3>Executive UI/UX Design Systems</h3>
-            <p>Custom typography, dark glassmorphism depth, interactive calculators, and accessible contrast tailored to financial, legal, medical &amp; luxury sectors.</p>
+            <p>Custom typography, dark glassmorphism or editorial clarity, interactive estimators, and WCAG contrast tailored to financial, legal, medical &amp; luxury sectors.</p>
           </article>
           <article class="deliv-card" data-glow-card>
-            <h3>Fixed-Scope AUD Transparency</h3>
-            <p>Predictable milestones from A$1,900 to A$35,000+ (plus standalone A$750 Speed Optimisation Sprints) with overnight AU/EU delivery and 100% source code ownership.</p>
+            <h3>Overnight Delivery &amp; 100% Ownership</h3>
+            <p>Approve staging links every Sydney morning AEST with transparent fixed-scope AUD pricing and complete Git repository handover upon launch.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <PricingPackages />
+
+    <section class="section faq-landing">
+      <div class="container faq-narrow">
+        <span class="eyebrow">Sydney Web Design FAQ</span>
+        <h2 class="section-title">Key answers for Sydney &amp; NSW decision-makers</h2>
+        <div class="faq-stack">
+          {FAQS.map((f) => (
+            <details class="faq-box">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="cross-links">
+          <span>Also explore:</span>
+          <a href="/web-design-melbourne/">Web Design Melbourne</a>
+          <a href="/ecommerce-australia/">E-Commerce Australia</a>
+          <a href="/website-speed-optimisation-australia/">A$750 Speed Sprint</a>
+          <a href="/blog/corporate-website-authority-blueprint/">B2B Corporate Blueprint</a>
+        </div>
+      </div>
+    </section>
+
     <QuoteForm
-      client:load
+      client:visible
       defaultScope="UI/UX & Web Design"
+      defaultMode="quote"
       eyebrow="Sydney & NSW Inquiries"
       heading="Launch a faster, higher-converting Sydney website."
     />
@@ -124,6 +177,56 @@ const schema = [
       margin: 0;
       font-size: 0.92rem;
       color: $text-secondary;
+      line-height: 1.6;
+    }
+  }
+
+  .faq-narrow {
+    max-width: 860px;
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-box {
+    @include glass-surface;
+    border-radius: $radius-md;
+    padding: 1.1rem 1.35rem;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: $text-secondary;
+    }
+  }
+
+  .cross-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+    align-items: center;
+    font-size: 0.84rem;
+    color: $text-muted;
+
+    a {
+      color: $accent-blue-light;
+      text-decoration: underline;
+
+      &:hover {
+        color: $accent-emerald;
+      }
     }
   }
 </style>

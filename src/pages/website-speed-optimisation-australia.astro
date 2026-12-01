@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import HeaderNav from '../components/HeaderNav.svelte';
+import HeroAuditBar from '../components/HeroAuditBar.svelte';
+import PricingPackages from '../components/PricingPackages.astro';
+import QuoteForm from '../components/QuoteForm.svelte';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const FAQS = [
+  {
+    q: 'What is included in the fixed A$750 Speed & Conversion Sprint?',
+    a: 'We optimise your existing website in 48–72 hours: compressing heavy images/videos to WebP/MP4, removing render-blocking JS/CSS, tuning Cloudflare caching/headers, fixing above-the-fold CTA clarity and mobile form leaks, and verifying GTM/Google Ads conversion tracking.',
+  },
+  {
+    q: 'Does the A$750 sprint work on WordPress, Elementor, Shopify, and custom sites?',
+    a: 'Yes. Whether your site runs on WordPress/Elementor, WooCommerce, Shopify, Webflow, or custom HTML/Astro, we deliver a verified Before/After Core Web Vitals report and concrete conversion improvements without breaking your live design.',
+  },
+  {
+    q: 'Can I test my site first before paying anything?',
+    a: 'Absolutely. Use the live scanner right at the top of this page to check your site speed instantly and claim a Free 48-Hour Website Audit PDF before committing a single dollar.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Service',
+    name: 'Website Speed & Conversion Optimisation Australia',
+    serviceType: 'Core Web Vitals & PageSpeed Optimisation',
+    provider: { '@id': 'https://digitalworldau.com/#organization' },
+    areaServed: { '@type': 'Country', name: 'Australia' },
+    description:
+      'Fixed-price A$750 Website Speed & Conversion Sprint delivered in 48–72 hours for Australian businesses seeking 95–100 Google PageSpeed and lower Google Ads CPC.',
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'AUD',
+      price: '750',
+      availability: 'https://schema.org/InStock',
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Website Speed Optimisation Australia — A$750 Core Web Vitals Sprint | Digital World AU"
+  description="Fix slow mobile load times in 48–72 hours for a fixed A$750. Improve Google PageSpeed to 95+, lower Google Ads CPC, and stop leaking mobile enquiries across Australia."
+  canonical="https://digitalworldau.com/website-speed-optimisation-australia/"
+  pageType="landing"
+  extraSchema={schema}
+>
+  <AnnouncementBar />
+  <HeaderNav client:load />
+
+  <main>
+    <section class="section landing-hero">
+      <div class="container">
+        <div class="center-head">
+          <span class="eyebrow">48–72 Hour Turnaround • Fixed A$750 Sprint</span>
+          <h1 class="section-title">Turn a Slow 35/100 Website Into a 95+ Lead Machine.</h1>
+          <p class="section-lead">
+            Slow websites silently burn 30–50% of your Australian Google Ads budget. Test your domain right below for instant live telemetry—or book our fixed-price <strong>A$750 Speed &amp; Conversion Sprint</strong>.
+          </p>
+
+          <HeroAuditBar client:load />
+
+          <div class="landing-actions">
+            <a
+              href="#contact"
+              data-preset-service="Speed & Conversion Sprint (A$750)"
+              data-preset-budget="0"
+              class="btn btn-primary"
+            >
+              Book A$750 Speed Sprint →
+            </a>
+            <a href="/free-website-audit/" class="btn btn-ghost">See Full 48h Audit Breakdown</a>
+          </div>
+        </div>
+
+        <div class="deliverables-grid">
+          <article class="deliv-card" data-glow-card>
+            <h3>01 • Sub-Second LCP &amp; Edge Caching</h3>
+            <p>We strip render-blocking CSS/JS, convert bloated PNG/JPG assets into WebP, and deploy Cloudflare Sydney/Melbourne PoP edge rules.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>02 • Lower Google Ads Cost-Per-Click</h3>
+            <p>Faster landing-page experience directly lifts Google Ads Quality Score and slashes mobile bounce rate before visitors even see your offer.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>03 • Above-the-Fold CRO Fixes</h3>
+            <p>We tighten mobile CTA buttons, click-to-call/WhatsApp routing, and lead form validation so speed gains turn directly into more enquiries.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <PricingPackages />
+
+    <section class="section faq-landing">
+      <div class="container faq-narrow">
+        <span class="eyebrow">Speed Sprint FAQ</span>
+        <h2 class="section-title">How our A$750 Speed &amp; CRO Sprint works</h2>
+        <div class="faq-stack">
+          {FAQS.map((f) => (
+            <details class="faq-box">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <QuoteForm
+      client:visible
+      defaultScope="Speed & Conversion Sprint (A$750)"
+      defaultMode="quote"
+      eyebrow="A$750 Speed Sprint"
+      heading="Lock in your 48–72 hour Speed & Conversion Sprint."
+    />
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  @use '../styles/mixins' as *;
+
+  .center-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2.75rem;
+
+    .section-title {
+      max-width: 20ch;
+    }
+
+    .section-lead {
+      max-width: 64ch;
+      margin-bottom: 1.75rem;
+    }
+  }
+
+  .landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 0.65rem;
+  }
+
+  .deliverables-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .deliv-card {
+    @include interactive-card;
+    padding: 1.5rem;
+
+    h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.12rem;
+      color: #ffffff;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: $text-secondary;
+      line-height: 1.6;
+    }
+  }
+
+  .faq-narrow {
+    max-width: 860px;
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-box {
+    @include glass-surface;
+    border-radius: $radius-md;
+    padding: 1.1rem 1.35rem;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: $text-secondary;
+    }
+  }
+</style>

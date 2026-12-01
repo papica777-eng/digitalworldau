@@ -2,8 +2,6 @@
   import { onMount } from 'svelte';
   import {
     WEBSITE_TEMPLATES,
-    CASE_STUDIES,
-    ANCHIALO_SHOWCASE_SLIDES,
     type TemplateIndustry,
     type TemplateBlueprint,
   } from '../data/agencyData';
@@ -119,13 +117,10 @@
     },
   ];
 
-  const clientShowcaseStudies = CASE_STUDIES.slice(1);
-
   let lightboxTemplate = $state<TemplateBlueprint | null>(null);
   let activeTourIdx = $state(0);
   let slidePaused = $state(false);
   let deckStageEl: HTMLDivElement | undefined = $state();
-  let clientsRowsEl: HTMLDivElement | undefined = $state();
   let currentTour = $derived(LIVE_TOURS[activeTourIdx]);
 
   function selectTemplateForQuote(tpl: TemplateBlueprint) {
@@ -139,14 +134,6 @@
     }
   }
 
-  function prevTour() {
-    activeTourIdx = (activeTourIdx - 1 + LIVE_TOURS.length) % LIVE_TOURS.length;
-  }
-
-  function nextTour() {
-    activeTourIdx = (activeTourIdx + 1) % LIVE_TOURS.length;
-  }
-
   onMount(() => {
     const timer = setInterval(() => {
       if (!slidePaused) {
@@ -154,27 +141,8 @@
       }
     }, 7500);
 
-    let videoObserver: IntersectionObserver | undefined;
-    if (clientsRowsEl && typeof IntersectionObserver !== 'undefined') {
-      videoObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            const vid = entry.target as HTMLVideoElement;
-            if (entry.isIntersecting) {
-              vid.play().catch(() => {});
-            } else {
-              vid.pause();
-            }
-          }
-        },
-        { threshold: 0.2 }
-      );
-      clientsRowsEl.querySelectorAll('video').forEach((v) => videoObserver?.observe(v));
-    }
-
     return () => {
       clearInterval(timer);
-      videoObserver?.disconnect();
     };
   });
 
@@ -205,10 +173,10 @@
 <section class="section portfolio-section" id="projects" aria-labelledby="projects-heading">
   <div class="container" data-reveal>
     <div class="marquee-header-frame">
-      <span class="eyebrow">Signature Design Templates</span>
-      <h2 class="marquee-title" id="projects-heading">Pick a Brutal Starting Template — Customised 100% to Your Brand</h2>
+      <span class="eyebrow">Industry-Proven Design Blueprints</span>
+      <h2 class="marquee-title" id="projects-heading">Choose a Proven Starting Style — Tailored 100% to Your Brand</h2>
       <p class="marquee-subtitle">
-        Browse our studio-crafted Australian website blueprints below. Hover to pause, inspect any design in full screen, or load it directly into your quote.
+        Explore studio-crafted Australian website blueprints below. Hover to pause, inspect any design in full screen, or load it straight into your fixed-scope quote.
       </p>
 
       <div class="industry-filter-row" role="tablist" aria-label="Filter design templates by industry">
@@ -323,7 +291,21 @@
     <article class="case-white-card" data-reveal>
       <div class="case-white-card__copy">
         <div class="white-top-meta">
-          <span class="white-kicker">{currentTour.tag}</span>
+          <div class="tour-domain-pills" role="tablist" aria-label="Select live client platform to tour">
+            {#each LIVE_TOURS as tour, idx (tour.id)}
+              <button
+                type="button"
+                role="tab"
+                class="tour-pill"
+                class:active={idx === activeTourIdx}
+                aria-selected={idx === activeTourIdx}
+                onclick={() => (activeTourIdx = idx)}
+              >
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>{tour.domain}</span>
+              </button>
+            {/each}
+          </div>
           <span class="stars" role="img" aria-label="5 out of 5 stars">
             {#each [0, 1, 2, 3, 4] as _}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -394,50 +376,25 @@
             </div>
           </div>
 
-          <a href={currentTour.liveUrl} target="_blank" rel="noopener" class="white-visit-cta">
-            Visit {currentTour.domain} ↗
-          </a>
+          <div class="white-cta-group">
+            <a href="#contact" data-preset-quote class="white-quote-cta">
+              Build Like This →
+            </a>
+            <a href={currentTour.liveUrl} target="_blank" rel="noopener" class="white-visit-cta">
+              Visit {currentTour.domain} ↗
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Live Site Tour Frame (anchialo.com, cptmma.com, aeterna.website) -->
+      <!-- Direct Screen Recording Display (Borderless & Seamless) -->
       <div
         class="case-white-card__visual"
         onmouseenter={() => (slidePaused = true)}
         onmouseleave={() => (slidePaused = false)}
         role="region"
-        aria-label="Direct visual preview and video tour of live client platforms"
+        aria-label="Direct screen recording of live website"
       >
-        <div class="white-browser-bar">
-          <div class="browser-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-
-          <div class="tour-domain-tabs" role="tablist" aria-label="Select live client platform to tour">
-            {#each LIVE_TOURS as tour, idx (tour.id)}
-              <button
-                type="button"
-                role="tab"
-                class="tour-tab-btn"
-                class:active={idx === activeTourIdx}
-                aria-selected={idx === activeTourIdx}
-                onclick={() => (activeTourIdx = idx)}
-              >
-                <span class="tab-dot" aria-hidden="true"></span>
-                {tour.domain}
-              </button>
-            {/each}
-          </div>
-
-          <a href={currentTour.liveUrl} target="_blank" rel="noopener" class="bar-visit-btn">
-            Open ↗
-          </a>
-
-          <span class="slide-counter">
-            {String(activeTourIdx + 1).padStart(2, '0')} / {String(LIVE_TOURS.length).padStart(2, '0')}
-          </span>
-        </div>
-
         <div class="deck-stage" bind:this={deckStageEl}>
           {#each LIVE_TOURS as tour, idx (tour.id)}
             <div
@@ -458,128 +415,9 @@
               </video>
             </div>
           {/each}
-
-          <button
-            type="button"
-            class="deck-nav deck-nav--prev"
-            onclick={prevTour}
-            aria-label="Previous live site tour"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            class="deck-nav deck-nav--next"
-            onclick={nextTour}
-            aria-label="Next live site tour"
-          >
-            ›
-          </button>
-
-          <div class="deck-overlay">
-            <div class="deck-caption">
-              <span class="deck-badge">{currentTour.badge}</span>
-              <strong>{currentTour.client}</strong>
-            </div>
-
-            <div class="deck-dots" role="tablist" aria-label="Select live site tour slide">
-              {#each LIVE_TOURS as tour, idx (tour.id)}
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeTourIdx}
-                  aria-label={tour.title}
-                  class:active={idx === activeTourIdx}
-                  onclick={() => (activeTourIdx = idx)}
-                ></button>
-              {/each}
-            </div>
-          </div>
         </div>
       </div>
     </article>
-
-    <div class="clients-showcase-frame" data-reveal>
-      <div class="clients-showcase-head">
-        <div>
-          <span class="eyebrow">Verified Live Case Studies</span>
-          <h3 class="clients-frame-title">Clients on Digital World AU</h3>
-        </div>
-        <p class="clients-frame-sub">
-          Because our best advertisement is our clients’ growth. Real performance metrics shared directly by founders and teams we partner with worldwide.
-        </p>
-      </div>
-
-      <div class="clients-rows" bind:this={clientsRowsEl}>
-        {#each clientShowcaseStudies as study, idx}
-          <article class="client-row" class:reversed={idx % 2 === 1}>
-            <div class="client-row__copy">
-              <div class="client-row__tags">
-                <span class="tag">{study.tag}</span>
-                <span class="live-chip">● {study.liveDomain}</span>
-              </div>
-              <h4>{study.client}</h4>
-              <p class="client-row__headline">{study.headline}</p>
-              <blockquote class="client-row__quote">“{study.quote}”</blockquote>
-
-              <div class="client-row__stats">
-                {#each study.stats as stat}
-                  <div>
-                    <strong>{stat.value}</strong>
-                    <span>{stat.label}</span>
-                  </div>
-                {/each}
-              </div>
-
-              <div class="client-row__bar">
-                <div class="client-author">
-                  {#if study.avatar}
-                    <img src={study.avatar} alt={study.author} loading="lazy" />
-                  {:else}
-                    <span class="monogram-avatar" aria-hidden="true">{study.monogram}</span>
-                  {/if}
-                  <div>
-                    <strong>{study.author}</strong>
-                    <span>{study.role}</span>
-                  </div>
-                </div>
-
-                {#if study.liveUrl}
-                  <a
-                    href={study.liveUrl}
-                    target="_blank"
-                    rel="noopener"
-                    class="circle-cobalt-btn"
-                    aria-label={`Visit ${study.liveDomain}`}
-                    title={`Open ${study.liveDomain}`}
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
-                  </a>
-                {/if}
-              </div>
-            </div>
-
-            <div class="client-row__visual">
-              {#if study.video}
-                <video
-                  src={study.video}
-                  poster={study.poster}
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                ></video>
-              {:else}
-                <img src={study.poster} alt={study.client} loading="lazy" decoding="async" width="627" height="352" />
-              {/if}
-            </div>
-          </article>
-        {/each}
-      </div>
-    </div>
   </div>
 
   {#if lightboxTemplate}
@@ -1080,15 +918,14 @@
     background: #ffffff;
     color: #0d0d0d;
     border-radius: 36px;
-    padding: clamp(1.75rem, 4vw, 3.25rem);
+    padding: 0;
+    overflow: hidden;
     display: grid;
-    gap: 2.25rem;
-    align-items: center;
     box-shadow: 0 30px 72px rgba(0, 0, 0, 0.65);
 
     @include respond-up(lg) {
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 3rem;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: stretch;
     }
 
     h3 {
@@ -1100,12 +937,30 @@
       color: #0d0d0d;
     }
 
+    &__copy {
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
     &__visual {
-      border-radius: 22px;
+      border: none;
+      border-radius: 0;
+      background: #090d16;
+      box-shadow: none;
+      position: relative;
       overflow: hidden;
-      border: 1px solid rgba(13, 13, 13, 0.14);
-      background: #0b0e16;
-      box-shadow: 0 22px 48px rgba(13, 13, 13, 0.22);
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      aspect-ratio: 16 / 10;
+
+      @include respond-up(lg) {
+        min-height: 480px;
+        aspect-ratio: auto;
+      }
     }
   }
 
@@ -1113,7 +968,58 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tour-domain-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .tour-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: $radius-pill;
+    background: #f1f3f7;
+    border: 1px solid rgba(13, 13, 13, 0.1);
+    color: #4b5563;
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9ca3af;
+      transition: background $transition-fast, box-shadow $transition-fast;
+    }
+
+    &:hover {
+      background: #e5e7eb;
+      color: #111827;
+      border-color: rgba(13, 13, 13, 0.2);
+    }
+
+    &.active {
+      background: #0d111a;
+      color: #ffffff;
+      border-color: #0d111a;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+
+      .pulse-dot {
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+      }
+    }
   }
 
   .white-kicker {
@@ -1243,138 +1149,24 @@
     }
   }
 
-  .white-browser-bar {
-    height: 38px;
-    padding-inline: 0.9rem;
-    background: #0f1420;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .browser-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.34rem;
-
-    span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
-    }
-  }
-
-  .browser-domain {
-    font-family: $font-mono;
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: $accent-blue-light;
-    margin-right: auto;
-  }
-
-  .tour-domain-tabs {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-right: auto;
-    &::-webkit-scrollbar { display: none; }
-  }
-
-  .tour-tab-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.25rem 0.65rem;
-    border-radius: $radius-pill;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.72);
-    font-family: $font-mono;
-    font-size: 0.72rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background $transition-fast, color $transition-fast, border-color $transition-fast;
-
-    .tab-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-    }
-
-    &.active {
-      background: rgba(1, 106, 212, 0.25);
-      border-color: rgba(132, 181, 230, 0.55);
-      color: #ffffff;
-
-      .tab-dot {
-        background: #10b981;
-        box-shadow: 0 0 6px #10b981;
-      }
-    }
-  }
-
-  .bar-visit-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.22rem 0.6rem;
-    border-radius: $radius-pill;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-family: $font-mono;
-    font-weight: 500;
-    transition: background $transition-fast, border-color $transition-fast;
-
-    &:hover {
-      background: $accent-cobalt;
-      border-color: rgba(132, 181, 230, 0.6);
-    }
-  }
-
-  .slide-counter {
-    font-family: $font-mono;
-    font-size: 0.68rem;
-    color: rgba(255, 255, 255, 0.56);
-  }
-
-  .bar-pdf-btn {
-    padding: 0.24rem 0.62rem;
-    border-radius: $radius-pill;
-    background: rgba(1, 106, 212, 0.85);
-    border: 1px solid rgba(132, 181, 230, 0.55);
-    font-family: $font-mono;
-    font-size: 0.66rem;
-    font-weight: 600;
-    color: #ffffff;
-    transition: background $transition-fast;
-
-    &:hover {
-      background: #0b7ae8;
-    }
-  }
-
   .deck-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    background: #0b0e16;
+    height: 100%;
+    min-height: 340px;
+    background: #090d16;
     overflow: hidden;
+
+    @include respond-up(lg) {
+      min-height: 480px;
+    }
   }
 
   .deck-slide {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     opacity: 0;
     transform: scale(1.02);
     transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1392,286 +1184,31 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       display: block;
     }
-
-    &.is-doc img {
-      object-fit: contain;
-      padding: 0.65rem 0.65rem 3.2rem;
-    }
   }
 
-  .deck-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 4;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(8, 12, 22, 0.66);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #ffffff;
-    font-size: 1.25rem;
-    line-height: 1;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: background $transition-fast, transform $transition-fast;
-
-    &:hover {
-      background: $accent-cobalt;
-      transform: translateY(-50%) scale(1.08);
-    }
-
-    &--prev {
-      left: 0.7rem;
-    }
-
-    &--next {
-      right: 0.7rem;
-    }
-  }
-
-  .deck-overlay {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    z-index: 4;
-    padding: 0.85rem 1rem;
-    background: linear-gradient(to top, rgba(6, 9, 16, 0.94) 30%, rgba(6, 9, 16, 0.62) 78%, transparent);
+  .white-cta-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.55rem 0.85rem;
-  }
-
-  .deck-caption {
-    display: flex;
-    align-items: center;
     gap: 0.55rem;
-    min-width: 0;
-
-    strong {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
   }
 
-  .deck-badge {
-    padding: 0.2rem 0.55rem;
+  .white-quote-cta {
+    padding: 0.72rem 1.25rem;
     border-radius: $radius-pill;
-    background: rgba(1, 106, 212, 0.85);
-    border: 1px solid rgba(132, 181, 230, 0.5);
-    font-family: $font-mono;
-    font-size: 0.62rem;
-    font-weight: 700;
+    background: #0d111a;
     color: #ffffff;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .deck-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.32rem;
-
-    button {
-      width: 14px;
-      height: 5px;
-      border-radius: $radius-pill;
-      border: none;
-      padding: 0;
-      background: rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-      transition: width $transition-fast, background $transition-fast;
-
-      &.active {
-        width: 24px;
-        background: $accent-blue-light;
-      }
-    }
-  }
-
-  .clients-showcase-frame {
-    @include agma-border(44px, 2);
-    border-radius: 44px;
-    background: rgba(14, 15, 22, 0.56);
-    backdrop-filter: blur(22px) saturate(145%);
-    -webkit-backdrop-filter: blur(22px) saturate(145%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    padding: clamp(2rem, 4.5vw, 3.75rem);
-  }
-
-  .clients-showcase-head {
-    display: grid;
-    gap: 1.5rem;
-    align-items: end;
-    padding-bottom: clamp(2rem, 4vw, 3rem);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: clamp(2rem, 4vw, 3rem);
-
-    @include respond-up(lg) {
-      grid-template-columns: 1fr 0.95fr;
-      gap: 3rem;
-    }
-  }
-
-  .clients-frame-title {
-    margin: 0;
     font-family: $font-display;
+    font-size: 0.76rem;
     font-weight: 500;
-    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
-    line-height: 1.12;
-    color: #ffffff;
-  }
+    transition: background $transition-fast, transform $transition-fast;
 
-  .clients-frame-sub {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.72);
-    font-weight: 300;
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-
-  .clients-rows {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .client-row {
-    display: grid;
-    gap: 2rem;
-    align-items: center;
-
-    @include respond-up(lg) {
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 3rem;
-
-      &.reversed .client-row__copy {
-        order: 2;
-      }
-
-      &.reversed .client-row__visual {
-        order: 1;
-      }
-    }
-
-    h4 {
-      margin: 0.85rem 0 0.45rem;
-      font-family: $font-display;
-      font-weight: 500;
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-      color: #ffffff;
-    }
-
-    &__tags {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    &__headline {
-      margin: 0 0 1rem;
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 0.96rem;
-    }
-
-    &__quote {
-      margin: 0 0 1.25rem;
-      padding-left: 1rem;
-      border-left: 2px solid $accent-cobalt;
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 0.92rem;
-      font-style: italic;
-    }
-
-    &__stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.8rem;
-      padding: 0.9rem 1rem;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      margin-bottom: 1.35rem;
-
-      strong {
-        display: block;
-        font-family: $font-display;
-        font-size: 1.08rem;
-        font-weight: 500;
-        color: #ffffff;
-      }
-
-      span {
-        font-size: 0.74rem;
-        color: $text-muted;
-      }
-    }
-
-    &__bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    &__visual {
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #0d0d0d;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
-
-      video,
-      img {
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        display: block;
-      }
-    }
-  }
-
-  .live-chip {
-    font-family: $font-mono;
-    font-size: 0.72rem;
-    color: $accent-blue-light;
-  }
-
-  .client-author {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-
-    img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: contain;
-      padding: 5px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    strong {
-      display: block;
-      font-size: 0.92rem;
-      color: #ffffff;
-    }
-
-    span {
-      font-size: 0.76rem;
-      color: $text-muted;
+    &:hover {
+      background: #1f2937;
+      transform: translateY(-2px);
     }
   }
 
@@ -1684,29 +1221,10 @@
     font-family: $font-mono;
     font-weight: 700;
     font-size: 0.82rem;
-    background: rgba(1, 106, 212, 0.24);
-    border: 1px solid rgba(132, 181, 230, 0.42);
-    color: $accent-blue-light;
+    background: rgba(1, 106, 212, 0.14);
+    border: 1px solid rgba(1, 106, 212, 0.35);
+    color: $accent-cobalt;
     flex-shrink: 0;
-  }
-
-  .circle-cobalt-btn {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: $accent-cobalt;
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    box-shadow: 0 10px 28px rgba(1, 106, 212, 0.48);
-    transition: transform $transition-fast, background $transition-fast, box-shadow $transition-fast;
-
-    &:hover {
-      transform: scale(1.06);
-      background: #0b7ae8;
-      box-shadow: 0 14px 36px rgba(1, 106, 212, 0.65);
-    }
   }
 
   .lightbox {

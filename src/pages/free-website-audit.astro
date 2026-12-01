@@ -2,9 +2,30 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
+import HeroAuditBar from '../components/HeroAuditBar.svelte';
+import PricingPackages from '../components/PricingPackages.astro';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
 import AdVideo from '../components/AdVideo.svelte';
+
+const FAQS = [
+  {
+    q: 'Is the 48-hour website audit genuinely free with zero obligation?',
+    a: 'Yes. Enter your domain and email, and we send you a written, prioritised PDF teardown within 48 hours. There are zero automatic charges, zero forced sales calls, and you are free to hand the report to your existing developer or hire us for our A$750 Speed Sprint.',
+  },
+  {
+    q: 'Is this just an automated Lighthouse screenshot?',
+    a: 'No. While our instant hero bar immediately pulls live edge telemetry (TTFB, payload weight, blocking assets, and SEO tags), our senior leads personally review your mobile funnel, headline hierarchy, form friction, and Google Ads landing alignment before sending your 48-hour PDF.',
+  },
+  {
+    q: 'What types of Australian websites benefit most from this audit?',
+    a: 'Service businesses (clinics, builders, tradies, law/advisory, coaching academies) and D2C e-commerce brands running Google Ads or Meta Ads who suspect slow WordPress/Shopify templates are leaking mobile enquiries.',
+  },
+  {
+    q: 'How fast can you fix the issues you find in the audit?',
+    a: 'Most critical speed, Core Web Vitals, and conversion leaks can be resolved in 48–72 hours under our fixed A$750 Speed & Conversion Sprint, or completely rebuilt in 14 days as a sub-second Cloudflare Edge website.',
+  },
+];
 
 const schema = [
   {
@@ -12,7 +33,7 @@ const schema = [
     name: 'Free 48-Hour Expert Website Audit',
     serviceType: 'Website UX, Speed & SEO Audit',
     provider: { '@id': 'https://digitalworldau.com/#organization' },
-    areaServed: ['Australia', 'Europe'],
+    areaServed: ['Melbourne', 'Sydney', 'Australia', 'Europe'],
     description:
       'Complimentary 48-hour diagnostic report covering mobile Core Web Vitals, conversion funnel leaks, and Google SEO opportunities.',
     offers: {
@@ -22,12 +43,20 @@ const schema = [
       availability: 'https://schema.org/InStock',
     },
   },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
 ];
 ---
 
 <BaseLayout
   title="Free 48-Hour Expert Website Audit — UX, Speed & SEO | Digital World AU"
-  description="Claim your complimentary 48-hour expert website audit covering mobile PageSpeed, Google Ads conversion leaks, and technical SEO. Zero obligation."
+  description="Claim your complimentary 48-hour expert website audit covering mobile PageSpeed, Google Ads conversion leaks, and technical SEO for Australian websites. Zero obligation."
   canonical="https://digitalworldau.com/free-website-audit/"
   pageType="landing"
   extraSchema={schema}
@@ -38,22 +67,43 @@ const schema = [
   <main>
     <section class="section landing-hero">
       <div class="container">
-        <span class="eyebrow">Complimentary 48-Hour Diagnostic • Zero Obligation</span>
-        <h1 class="section-title">Free 48-Hour Expert Website Audit.</h1>
-        <p class="section-lead">
-          Just paste your website URL and email—no long forms, no sales pressure. Within 48 hours, our Melbourne &amp; European leads inspect your site manually and deliver a clear, prioritised action roadmap.
-        </p>
+        <div class="audit-hero-center">
+          <span class="eyebrow">Complimentary 48-Hour Diagnostic • Zero Obligation</span>
+          <h1 class="section-title">Free 48-Hour Expert Website Audit.</h1>
+          <p class="section-lead">
+            Paste your website URL and email right below. You get instant live edge telemetry immediately, followed by a manual 48-hour PDF action roadmap covering mobile speed, UX friction, and Google Ads conversion leaks.
+          </p>
 
-        <div class="landing-actions">
-          <a href="#contact" class="btn btn-primary" data-preset-audit>Request My 48-Hour Audit Now</a>
-          <a
-            href="/docs/Digital-World-AU-48h-Website-Audit-Template.pdf"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-ghost"
-          >
-            Preview Sample Audit Report PDF ↗
-          </a>
+          <HeroAuditBar client:load />
+
+          <div class="landing-actions">
+            <a
+              href="/docs/Digital-World-AU-48h-Website-Audit-Template.pdf"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-ghost"
+            >
+              Preview Sample Audit Report PDF ↗
+            </a>
+            <a href="/website-speed-optimisation-australia/" class="btn btn-ghost">
+              See A$750 Speed Sprint →
+            </a>
+          </div>
+        </div>
+
+        <div class="deliverables-grid">
+          <article class="deliv-card" data-glow-card>
+            <h3>1. Mobile Speed &amp; Core Web Vitals</h3>
+            <p>Full audit of heavy images, render-blocking scripts, slow hosting TTFB, and bloated WordPress/Shopify themes hurting 4G/5G buyers.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>2. Above-the-Fold CRO &amp; Form Leaks</h3>
+            <p>Line-by-line review of headline clarity, CTA hierarchy, mobile thumb reach, trust proof, and quote-form drop-off friction.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>3. Local AU SEO &amp; Google Ads Attribution</h3>
+            <p>Checks on canonicals, sitemap/robots, Schema.org local markup, Consent Mode v2 lead tracking, and Quality Score landing alignment.</p>
+          </article>
         </div>
 
         <div class="audit-video-wrap">
@@ -62,30 +112,33 @@ const schema = [
             src="/videos/ad-audit.mp4"
             poster="/media/ads/ad-audit.webp"
             hasVoice={true}
-            caption="Free 48-hour audit — tap for sound."
+            caption="What we uncover in your free 48-hour audit — tap for sound."
           />
         </div>
+      </div>
+    </section>
 
-        <div class="deliverables-grid">
-          <article class="deliv-card" data-glow-card>
-            <h3>1. Mobile Speed &amp; Core Web Vitals</h3>
-            <p>Full audit of heavy images, render-blocking scripts, and TTFB latency slowing down 4G/5G buyers.</p>
-          </article>
-          <article class="deliv-card" data-glow-card>
-            <h3>2. Above-the-Fold CRO &amp; Form Leaks</h3>
-            <p>Line-by-line review of headline clarity, CTA placement, trust proof, and form drop-off friction.</p>
-          </article>
-          <article class="deliv-card" data-glow-card>
-            <h3>3. Local SEO &amp; Tracking Health</h3>
-            <p>Checks on canonicals, sitemap/robots setup, Schema.org rich snippets, and Consent Mode v2 lead attribution.</p>
-          </article>
+    <PricingPackages />
+
+    <section class="section faq-landing">
+      <div class="container faq-narrow">
+        <span class="eyebrow">Audit FAQ</span>
+        <h2 class="section-title">Questions about our Free 48-Hour Audit</h2>
+        <div class="faq-stack">
+          {FAQS.map((f) => (
+            <details class="faq-box">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
 
     <QuoteForm
-      client:load
+      client:visible
       defaultScope="Free 48-Hour Website Audit"
+      defaultMode="audit"
       eyebrow="Claim Your Free Diagnostic"
       heading="Enter your website URL & email for a 48-hour audit."
     />
@@ -100,26 +153,35 @@ const schema = [
 
   .landing-hero {
     padding-bottom: 2rem;
+  }
+
+  .audit-hero-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2.75rem;
 
     .section-title {
       max-width: 19ch;
     }
 
     .section-lead {
-      max-width: 68ch;
-      margin-bottom: 2rem;
+      max-width: 66ch;
+      margin-bottom: 1.75rem;
     }
   }
 
   .landing-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 2.75rem;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
   }
 
   .audit-video-wrap {
-    margin-bottom: 2.5rem;
+    margin-top: 2.75rem;
   }
 
   .deliverables-grid {
@@ -145,6 +207,37 @@ const schema = [
     p {
       margin: 0;
       font-size: 0.92rem;
+      color: $text-secondary;
+      line-height: 1.6;
+    }
+  }
+
+  .faq-narrow {
+    max-width: 860px;
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-box {
+    @include glass-surface;
+    border-radius: $radius-md;
+    padding: 1.1rem 1.35rem;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
       color: $text-secondary;
     }
   }

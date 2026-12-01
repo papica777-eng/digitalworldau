@@ -4,7 +4,9 @@ compatibility_date = "2026-11-26"
 
 routes = [
   { pattern = "digitalworldau.com/api/inquiry*", zone_name = "digitalworldau.com" },
-  { pattern = "www.digitalworldau.com/api/inquiry*", zone_name = "digitalworldau.com" }
+  { pattern = "www.digitalworldau.com/api/inquiry*", zone_name = "digitalworldau.com" },
+  { pattern = "digitalworldau.com/api/scan*", zone_name = "digitalworldau.com" },
+  { pattern = "www.digitalworldau.com/api/scan*", zone_name = "digitalworldau.com" }
 ]
 
 [[kv_namespaces]]

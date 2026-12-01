@@ -65,13 +65,36 @@ const benefits = [
       ))}
     </div>
 
-    <div class="craft-video-wrap" data-reveal>
-      <AdVideo
-        client:visible
-        src="/videos/ad-craft.mp4"
-        poster="/media/ads/ad-craft.webp"
-        caption="Swiss-watch precision, engineered for Melbourne & Sydney businesses."
-      />
+    <div class="craft-banner" data-reveal data-glow-card>
+      <div class="craft-banner__copy">
+        <span class="eyebrow">Zero-Obligation Diagnostic</span>
+        <h3>Not sure why your current site isn’t converting mobile visitors?</h3>
+        <p>
+          In 48 hours we manually inspect your mobile load times, Google Ads landing experience, checkout friction, and local SEO structure—and send you a clear prioritised PDF roadmap.
+        </p>
+        <div class="craft-banner__actions">
+          <a href="#contact" data-preset-audit class="btn btn-primary">
+            Claim Free 48-Hour Website Audit →
+          </a>
+          <a
+            href="/docs/Digital-World-AU-48h-Website-Audit-Template.pdf"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-ghost"
+          >
+            Preview Sample Audit PDF ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="craft-banner__media">
+        <AdVideo
+          client:visible
+          src="/videos/ad-craft.mp4"
+          poster="/media/ads/ad-craft.webp"
+          caption="Precision web craft for Melbourne & Sydney businesses."
+        />
+      </div>
     </div>
 
     <details class="tech-disclosure" data-reveal>
@@ -145,8 +168,44 @@ const benefits = [
     }
   }
 
-  .craft-video-wrap {
-    margin-top: 2.5rem;
+  .craft-banner {
+    @include interactive-card;
+    margin-top: 2.25rem;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+
+    @include respond-up(lg) {
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2.75rem;
+    }
+
+    &__copy {
+      h3 {
+        margin: 0.4rem 0 0.8rem;
+        font-family: $font-display;
+        font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+        font-weight: 500;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+
+      p {
+        margin: 0 0 1.4rem;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: $text-secondary;
+        max-width: 58ch;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
   }
 
   .tech-disclosure {

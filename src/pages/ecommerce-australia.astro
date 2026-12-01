@@ -2,8 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
+import PricingPackages from '../components/PricingPackages.astro';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
+
+const FAQS = [
+  {
+    q: 'Can you migrate our slow WooCommerce or Shopify store without losing SEO rankings?',
+    a: 'Yes. We map every product URL, preserve 301 redirects, inject valid Product JSON-LD schema (price, stock, AUD currency, reviews), and test checkout end-to-end before switching DNS with zero downtime.',
+  },
+  {
+    q: 'Which Australian payment gateways and shipping methods do you support?',
+    a: 'We integrate Stripe Express, Apple Pay, Google Pay, Afterpay, PayPal, and Australia Post / Melbourne & Sydney courier flat-rate or tiered free-shipping thresholds natively in AUD.',
+  },
+  {
+    q: 'Why does sub-second speed matter so much for Australian D2C stores?',
+    a: 'Over 74% of Australian Instagram, TikTok, and Google Shopping clicks arrive on smartphones. Cutting mobile product-page load time from 4.5s down to under 0.8s routinely lifts add-to-cart rate by 25–45% without increasing ad spend.',
+  },
+];
 
 const schema = [
   {
@@ -14,13 +30,27 @@ const schema = [
     areaServed: { '@type': 'Country', name: 'Australia' },
     description:
       'High-converting Australian online stores, Stripe/Shopify/Headless D2C checkouts, and subscription storefronts proven on live brands like anchialo.com.',
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'AUD',
+      price: '6500',
+      availability: 'https://schema.org/InStock',
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   },
 ];
 ---
 
 <BaseLayout
   title="E-Commerce Development Australia — Fast D2C Online Stores | Digital World AU"
-  description="High-converting Australian e-commerce web design and online store engineering. Fast mobile checkout, Stripe & Apple Pay speed, and Google Shopping SEO built for Australian brands."
+  description="High-converting Australian e-commerce web design and online store engineering. Sub-second mobile checkout, Stripe, Apple Pay & Afterpay AUD speed built for Australian brands."
   canonical="https://digitalworldau.com/ecommerce-australia/"
   pageType="landing"
   extraSchema={schema}
@@ -34,34 +64,60 @@ const schema = [
         <span class="eyebrow">Australian D2C &amp; Wholesale E-Commerce</span>
         <h1 class="section-title">Online Stores engineered for instant mobile checkout.</h1>
         <p class="section-lead">
-          Every 100ms delay on a product page drops cart completion. We design and launch blazing-fast Australian e-commerce flagships—like <a href="https://anchialo.com" target="_blank" rel="noopener" class="inline-domain">anchialo.com ↗</a>—with rich storytelling, effortless dose/variant selection, and Stripe/Apple Pay speed.
+          Every 100ms delay on a product page drops cart completion. We design and launch blazing-fast Australian e-commerce flagships—like <a href="https://anchialo.com" target="_blank" rel="noopener" class="inline-domain">anchialo.com ↗</a>—with rich storytelling, effortless variant selection, and Stripe/Apple Pay speed.
         </p>
 
         <div class="landing-actions">
-          <a href="#contact" class="btn btn-primary" data-preset-service="E-Commerce Store">Scope Your Online Store</a>
+          <a href="#contact" class="btn btn-primary" data-preset-service="E-Commerce Store" data-preset-budget="3">Scope Your Online Store</a>
           <a href="/free-website-audit/" class="btn btn-ghost">Audit Your Current Store Free →</a>
         </div>
 
         <div class="deliverables-grid">
           <article class="deliv-card" data-glow-card>
             <h3>Mobile-First Cart Architecture</h3>
-            <p>Sticky buy bars, transparent Melbourne/Sydney dispatch promises, and Apple Pay / Google Pay / Stripe checkout tuned for thumb navigation.</p>
+            <p>Sticky buy bars, transparent Melbourne/Sydney dispatch promises, bundle upsells, and Apple Pay / Google Pay / Stripe checkout tuned for thumb navigation.</p>
           </article>
           <article class="deliv-card" data-glow-card>
             <h3>Product Schema &amp; Merchant SEO</h3>
-            <p>Structured product attributes, pricing, and lab/quality proof built right into clean static product pages so Google Shopping and organic traffic compound.</p>
+            <p>Structured product attributes, AUD pricing, and lab/quality proof built right into clean static product pages so Google Shopping and organic traffic compound.</p>
           </article>
           <article class="deliv-card" data-glow-card>
             <h3>Australian AUD &amp; Afterpay Ready</h3>
-            <p>Frictionless Australian Dollar checkouts supporting Stripe, Apple Pay, Google Pay, and flexible local shipping rules with zero platform lock-in.</p>
+            <p>Frictionless Australian Dollar checkouts supporting Stripe, Apple Pay, Google Pay, Afterpay, and flexible Australia Post / wholesale shipping rules with zero lock-in.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <PricingPackages />
+
+    <section class="section faq-landing">
+      <div class="container faq-narrow">
+        <span class="eyebrow">E-Commerce FAQ</span>
+        <h2 class="section-title">Questions from Australian e-commerce founders</h2>
+        <div class="faq-stack">
+          {FAQS.map((f) => (
+            <details class="faq-box">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="cross-links">
+          <span>Also explore:</span>
+          <a href="/free-website-audit/">Free 48-Hour Store Audit</a>
+          <a href="/website-speed-optimisation-australia/">A$750 Speed Sprint</a>
+          <a href="/web-design-melbourne/">Web Design Melbourne</a>
+          <a href="/web-design-sydney/">Web Design Sydney</a>
+        </div>
+      </div>
+    </section>
+
     <QuoteForm
-      client:load
+      client:visible
       defaultScope="E-Commerce Store"
+      defaultMode="quote"
       eyebrow="Australian E-Commerce Studio"
       heading="Launch or scale your Australian online store."
     />
@@ -124,6 +180,56 @@ const schema = [
       margin: 0;
       font-size: 0.92rem;
       color: $text-secondary;
+      line-height: 1.6;
+    }
+  }
+
+  .faq-narrow {
+    max-width: 860px;
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-box {
+    @include glass-surface;
+    border-radius: $radius-md;
+    padding: 1.1rem 1.35rem;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: $text-secondary;
+    }
+  }
+
+  .cross-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+    align-items: center;
+    font-size: 0.84rem;
+    color: $text-muted;
+
+    a {
+      color: $accent-blue-light;
+      text-decoration: underline;
+
+      &:hover {
+        color: $accent-emerald;
+      }
     }
   }
 </style>

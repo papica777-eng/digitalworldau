@@ -72,11 +72,23 @@ const articleSchema = [
         </div>
 
         <div class="article-body">
-          {post.sections.map((sec) => (
-            <section class="article-sec">
-              <h2>{sec.heading}</h2>
-              <p>{sec.body}</p>
-            </section>
+          {post.sections.map((sec, sIdx) => (
+            <>
+              <section class="article-sec">
+                <h2>{sec.heading}</h2>
+                <p>{sec.body}</p>
+              </section>
+              {sIdx === 1 && (
+                <div class="mid-article-cta" data-glow-card>
+                  <div>
+                    <span class="tag">Free 48-Hour Diagnostic</span>
+                    <strong>See what is slowing down your website right now.</strong>
+                    <p>Run our instant live edge check and receive a manual 48h UX, Speed &amp; SEO PDF roadmap (A$0).</p>
+                  </div>
+                  <a href="/free-website-audit/" class="btn btn-primary">Claim Free 48h Audit →</a>
+                </div>
+              )}
+            </>
           ))}
 
           <div class="takeaways-box" data-glow-card>
@@ -217,9 +229,11 @@ const articleSchema = [
     }
   }
 
-  .article-cta {
+  .article-cta,
+  .mid-article-cta {
     @include interactive-card;
-    padding: 1.65rem;
+    padding: 1.5rem 1.65rem;
+    margin: 2rem 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -228,8 +242,9 @@ const articleSchema = [
 
     strong {
       display: block;
-      font-size: 1.12rem;
-      margin-bottom: 0.3rem;
+      font-size: 1.1rem;
+      margin: 0.4rem 0 0.3rem;
+      color: #ffffff;
     }
 
     p {

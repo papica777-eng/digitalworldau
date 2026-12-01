@@ -7,8 +7,62 @@
   let convLiftPct = $state(1.1);
   let aovAmount = $state(400);
 
+  interface LiveScan {
+    ok: boolean;
+    url: string;
+    host: string;
+    ttfbMs: number;
+    htmlKb: number;
+    platform: string;
+    blockingAssets: number;
+    speedScore: number;
+    seoScore: number;
+    overallScore: number;
+    issues: string[];
+  }
+
   let speedVideoEl: HTMLVideoElement | undefined = $state();
   let speedMuted = $state(true);
+  let scanUrlInput = $state('');
+  let scanBusy = $state(false);
+  let scanErr = $state('');
+  let liveScan = $state<LiveScan | null>(null);
+
+  async function runLiveSiteScan(e: SubmitEvent) {
+    e.preventDefault();
+    scanErr = '';
+    const trimmed = scanUrlInput.trim();
+    if (!trimmed) {
+      scanErr = 'Enter a domain like yourbusiness.com.au';
+      return;
+    }
+    const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    scanBusy = true;
+    try {
+      const isProdDomain =
+        typeof window !== 'undefined' &&
+        (window.location.hostname === 'digitalworldau.com' ||
+          window.location.hostname === 'www.digitalworldau.com');
+      const apiBase = isProdDomain ? '' : 'https://digitalworldau.com';
+      const res = await fetch(`${apiBase}/api/scan?url=${encodeURIComponent(normalized)}`);
+      const data = (await res.json()) as LiveScan & { error?: string };
+      if (!res.ok || !data.ok) {
+        scanErr = data.error || 'Unable to reach that website right now.';
+        return;
+      }
+      liveScan = data;
+      legacyScore = data.overallScore;
+    } catch {
+      scanErr = 'Live edge check unavailable — claim your free manual 48-hour audit below.';
+    } finally {
+      scanBusy = false;
+    }
+  }
+
+  function sendScannedUrlToAudit() {
+    if (!liveScan || typeof window === 'undefined') return;
+    window.dispatchEvent(new CustomEvent('dw:preset-audit-url', { detail: { url: liveScan.url } }));
+  }
 
   function toggleSpeedSound() {
     if (!speedVideoEl) return;
@@ -77,7 +131,9 @@
       if (cancelled) return;
       baselineRevCents = bRev;
       projectedRevCents = pRev;
-      legacyScore = lScore;
+      if (!liveScan) {
+        legacyScore = lScore;
+      }
       modernScore = mScore;
     })();
 
@@ -175,10 +231,51 @@
             </div>
           </div>
 
+          <!-- Live Real-Time Website Diagnostic Scanner -->
+          <div class="live-scan-box">
+            <div class="live-scan-head">
+              <strong>Test Your Real Website Speed (Live)</strong>
+              <span>Instant Edge Telemetry</span>
+            </div>
+            <form class="live-scan-form" onsubmit={runLiveSiteScan} novalidate>
+              <label class="sr-only" for="live-scan-url">Enter your website URL</label>
+              <input
+                id="live-scan-url"
+                type="text"
+                inputmode="url"
+                placeholder="yourbusiness.com.au"
+                bind:value={scanUrlInput}
+              />
+              <button type="submit" disabled={scanBusy}>
+                {scanBusy ? 'Scanning…' : 'Scan Live →'}
+              </button>
+            </form>
+            {#if scanErr}
+              <p class="scan-err" role="alert">{scanErr}</p>
+            {/if}
+            {#if liveScan}
+              <div class="scan-readout">
+                <div class="scan-pills">
+                  <span>TTFB: <strong>{liveScan.ttfbMs} ms</strong></span>
+                  <span>HTML: <strong>{liveScan.htmlKb} KB</strong></span>
+                  <span>Stack: <strong>{liveScan.platform}</strong></span>
+                  <span>Blocking: <strong>{liveScan.blockingAssets}</strong></span>
+                </div>
+                {#if liveScan.issues.length > 0}
+                  <p class="scan-leak">⚠ {liveScan.issues[0]}</p>
+                {/if}
+              </div>
+            {/if}
+          </div>
+
           <div class="vitals-compare" aria-label="Before and after PageSpeed comparison">
             <div class="vital-row">
               <div class="vital-meta">
-                <span>Legacy Template Bloat (Before • 4.2s Load)</span>
+                <span>
+                  {liveScan
+                    ? `Your Site Now (${liveScan.host} • ${liveScan.ttfbMs}ms TTFB)`
+                    : 'Legacy Template Bloat (Before • 4.2s Load)'}
+                </span>
                 <strong class="vital-legacy">{legacyScore} / 100</strong>
               </div>
               <div class="vital-track">
@@ -239,9 +336,15 @@
             </div>
           </div>
 
-          <a href="#contact" data-preset-service="SEO & Paid Growth" class="btn btn-primary roi-cta">
-            Lock In This Growth Roadmap &rarr;
-          </a>
+          {#if liveScan}
+            <button type="button" class="btn btn-primary roi-cta" onclick={sendScannedUrlToAudit}>
+              Fix {liveScan.host} ({liveScan.overallScore}/100 → 95+) — Free 48h Audit &rarr;
+            </button>
+          {:else}
+            <a href="#contact" data-preset-audit class="btn btn-primary roi-cta">
+              Get Free 48-Hour Speed &amp; Conversion Audit &rarr;
+            </a>
+          {/if}
         </div>
       </div>
     </div>
@@ -551,5 +654,117 @@
 
   .roi-cta {
     width: 100%;
+  }
+
+  .live-scan-box {
+    padding: 0.95rem 1.05rem;
+    border-radius: $radius-md;
+    background: rgba(1, 106, 212, 0.1);
+    border: 1px solid rgba(132, 181, 230, 0.34);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .live-scan-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    strong {
+      font-size: 0.84rem;
+      color: #ffffff;
+    }
+
+    span {
+      font-family: $font-mono;
+      font-size: 0.68rem;
+      color: $accent-emerald;
+    }
+  }
+
+  .live-scan-form {
+    display: flex;
+    gap: 0.5rem;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.62rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(6, 9, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.84rem;
+      outline: none;
+
+      &:focus {
+        border-color: $accent-blue-light;
+      }
+    }
+
+    button {
+      padding: 0.62rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: $accent-cobalt;
+      color: #ffffff;
+      font-family: $font-mono;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background $transition-fast;
+
+      &:hover:not(:disabled) {
+        background: #0b7ae8;
+      }
+
+      &:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+    }
+  }
+
+  .scan-err {
+    margin: 0;
+    font-size: 0.76rem;
+    color: #fda4af;
+  }
+
+  .scan-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .scan-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $text-secondary;
+
+    span {
+      padding: 0.22rem 0.55rem;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    strong {
+      color: #ffffff;
+    }
+  }
+
+  .scan-leak {
+    margin: 0;
+    font-size: 0.76rem;
+    color: #fecdd3;
+    line-height: 1.45;
   }
 </style>

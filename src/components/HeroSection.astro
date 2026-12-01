@@ -1,0 +1,303 @@
+---
+import HeroAuditBar from './HeroAuditBar.svelte';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-heading">
+  <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+  <div class="container hero-stage">
+    <div class="hero-center">
+      <div class="hero-kicker-pill">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Melbourne &amp; Sydney Client Desk • Senior EU Engineering • Overnight Delivery</span>
+      </div>
+
+      <h1 class="hero-title" id="hero-heading">
+        Websites &amp; Online Stores Built to Win Australian Customers.
+      </h1>
+
+      <p class="hero-sub">
+        Sub-second mobile speed, fixed AUD pricing, and Google Ads conversion architecture — launched in <strong>14 days</strong> with 100% source code ownership.
+      </p>
+
+      <!-- Instant 2-Field Express Audit + Live Edge Telemetry right Above the Fold -->
+      <HeroAuditBar client:load />
+
+      <div class="hero-action-row">
+        <a href="#contact" class="hero-cobalt-cta" data-preset-quote>
+          <span>Request a Fixed-Scope Quote</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+
+        <a href="#pricing" class="hero-ghost-cta">
+          See Transparent AUD Pricing →
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-trust-bottom" aria-label="Verified performance standards and live client platforms">
+      <p class="trust-kicker">Verified Production Performance &amp; Live Client Platforms</p>
+      <div class="hero-trust-tiles">
+        <div class="hero-tile">
+          <strong>100 / 100</strong>
+          <span>Google PageSpeed</span>
+        </div>
+
+        <div class="hero-tile">
+          <strong>&lt; 0.8 sec</strong>
+          <span>Mobile Load Speed</span>
+        </div>
+
+        <div class="hero-tile">
+          <strong>14 Days</strong>
+          <span>Average Launch</span>
+        </div>
+
+        <a href="https://anchialo.com" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
+          <strong>anchialo.com ↗</strong>
+          <span>Live AU Store</span>
+        </a>
+
+        <a href="https://cptmma.com" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
+          <strong>cptmma.com ↗</strong>
+          <span>Melbourne Academy</span>
+        </a>
+
+        <a href="https://aeterna.website" target="_blank" rel="noopener" class="hero-tile hero-tile--link">
+          <strong>aeterna.website ↗</strong>
+          <span>Interactive Flagship</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  @use '../styles/mixins' as *;
+
+  .hero {
+    position: relative;
+    padding-block: clamp(1.4rem, 3.5vw, 2.75rem) clamp(2rem, 4.5vw, 3.25rem);
+    overflow: hidden;
+  }
+
+  .hero-ambient-glow {
+    position: absolute;
+    top: -160px;
+    left: -120px;
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(1, 106, 212, 0.44) 0%,
+      rgba(1, 106, 212, 0.12) 45%,
+      transparent 72%
+    );
+    filter: blur(44px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-stage {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 110px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .hero-center {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: clamp(0.75rem, 2.5vw, 1.85rem);
+  }
+
+  .hero-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.44rem 1rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(132, 181, 230, 0.28);
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 1.55rem;
+  }
+
+  .kicker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $accent-emerald;
+    box-shadow: 0 0 10px $accent-emerald;
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    font-family: $font-display;
+    font-weight: 500;
+    font-size: clamp(2.15rem, 4.9vw, 4.05rem);
+    line-height: 1.09;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    max-width: 22ch;
+    margin: 0 0 1.25rem;
+  }
+
+  .hero-sub {
+    font-family: $font-sans;
+    font-weight: 300;
+    font-size: clamp(0.98rem, 1.35vw, 1.14rem);
+    line-height: 1.58;
+    color: rgba(255, 255, 255, 0.76);
+    max-width: 60ch;
+    margin: 0 0 1.85rem;
+
+    strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+  }
+
+  .hero-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem 1.15rem;
+  }
+
+  .hero-cobalt-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.62rem 0.74rem 0.62rem 1.45rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(132, 181, 230, 0.35);
+    color: #ffffff;
+    font-family: $font-display;
+    font-weight: 500;
+    font-size: 0.78rem;
+    transition: transform $transition-fast, background $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      transform: translateY(-2px);
+      background: $accent-cobalt;
+      border-color: $accent-cobalt;
+    }
+
+    .cta-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+    }
+  }
+
+  .hero-ghost-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.78rem 1.35rem;
+    border-radius: $radius-pill;
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: $accent-blue-light;
+    transition: color $transition-fast, transform $transition-fast;
+
+    &:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+  }
+
+  .hero-trust-bottom {
+    width: 100%;
+    padding-top: 0.5rem;
+  }
+
+  .trust-kicker {
+    text-align: center;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.52);
+    margin: 0 0 0.9rem;
+  }
+
+  .hero-trust-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @include respond-up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .hero-tile {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.9rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.25rem;
+    transition: border-color $transition-fast, background $transition-fast, transform $transition-fast;
+
+    strong {
+      font-family: $font-display;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    span {
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    &--link:hover {
+      border-color: rgba(132, 181, 230, 0.45);
+      background: rgba(255, 255, 255, 0.065);
+      transform: translateY(-2px);
+
+      strong {
+        color: $accent-blue-light;
+      }
+    }
+  }
+</style>

@@ -46,17 +46,6 @@
       );
     };
 
-    const onMouseDown = (e: MouseEvent) => {
-      if (disposed || !simulation || !mountEl) return;
-      const canvas = mountEl.querySelector('canvas');
-      if (!canvas) return;
-      const ratioX = canvas.width / Math.max(1, canvas.clientWidth);
-      const cx = e.clientX * ratioX;
-      const cy = e.clientY;
-      simulation.splatAtLocation(cx, cy, 175, 135, '#016ad4');
-      simulation.splatAtLocation(cx, cy, -175, -135, '#b83280');
-    };
-
     const onVisibilityChange = () => {
       if (!simulation) return;
       if (document.hidden) {
@@ -108,7 +97,6 @@
       simulation = sim;
 
       window.addEventListener('mousemove', onMouseMove, { passive: true });
-      window.addEventListener('mousedown', onMouseDown, { passive: true });
       document.addEventListener('visibilitychange', onVisibilityChange);
       window.addEventListener('resize', onResize, { passive: true });
     })();
@@ -116,7 +104,6 @@
     return () => {
       disposed = true;
       window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mousedown', onMouseDown);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('resize', onResize);
       if (simulation) {
