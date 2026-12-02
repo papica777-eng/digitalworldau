@@ -19,6 +19,7 @@ import socket
 import sqlite3
 import ssl
 import subprocess
+import time
 import urllib.parse
 from typing import Any
 
@@ -466,6 +467,7 @@ async def check_inbox_replies_and_forward(db_path: str | None = None, limit: int
 
         if not already_logged:
             proposal_note = ""
+            proposal_filename = ""
             if lead_id is not None:
                 try:
                     from outreach_agent import resolve_business_offer
@@ -476,9 +478,30 @@ async def check_inbox_replies_and_forward(db_path: str | None = None, limit: int
                     if full_lead:
                         lead_dict = dict(full_lead)
                         prop_path = generate_client_proposal(lead_dict, resolve_business_offer(lead_dict))
-                        proposal_note = f"\nAuto-Proposal Generated: {prop_path}"
+                        proposal_filename = os.path.basename(prop_path)
+                        proposal_note = f"\nAuto-Proposal Generated: {proposal_filename}"
                 except Exception as exc:
                     logger.warning("Auto-proposal generation skipped: %s", exc)
+
+            with get_conn(db_path) as conn:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO au_replies (
+                        lead_id, business_name, city, sender_email, subject, message_body, msg_uid, proposal_file, received_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        lead_id,
+                        biz_name,
+                        city,
+                        sender,
+                        m["subject"][:240],
+                        m["preview"][:1500],
+                        uid,
+                        proposal_filename,
+                        int(time.time()),
+                    ),
+                )
 
             tg_msg = (
                 f"🔥 NEW AU CLIENT REPLY (WARM LEAD!)\n"

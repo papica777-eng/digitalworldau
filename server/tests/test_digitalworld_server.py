@@ -277,7 +277,27 @@ def test_fastapi_health_dashboard_and_unsubscribe(tmp_path, monkeypatch):
     d = client.get("/dashboard")
     assert d.status_code == 200
     assert "Digital World AU" in d.text
-    assert "Accounting" in d.text
+    assert "Client Replies" in d.text
+    assert "Already Sent Registry" in d.text
+
+    # Insert a warm client reply and verify both /api/replies and /dashboard render it live
+    with get_conn(db_file) as conn:
+        conn.execute(
+            """
+            INSERT INTO au_replies (business_name, city, sender_email, subject, message_body, msg_uid, proposal_file, received_at)
+            VALUES ('AutoTech WorldSquare', 'Sydney', 'owner@autotech.net.au', 'Re: Quick question', 'YES please build the preview!', 'uid-test-1', 'Proposal_autotech.html', ?)
+            """,
+            (int(time.time()),),
+        )
+    r_api = client.get("/api/replies")
+    assert r_api.status_code == 200
+    assert r_api.json()["total"] == 1
+    assert "YES please build the preview!" in r_api.json()["replies"][0]["message_body"]
+
+    d2 = client.get("/dashboard")
+    assert "YES please build the preview!" in d2.text
+    assert "owner@autotech.net.au" in d2.text
+    assert "/proposals/Proposal_autotech.html" in d2.text
 
     a = client.get("/api/accounting")
     assert a.status_code == 200

@@ -135,6 +135,19 @@ def init_db(db_path: str | None = None) -> str:
                 status TEXT NOT NULL DEFAULT 'ok',
                 notes TEXT NOT NULL DEFAULT ''
             );
+
+            CREATE TABLE IF NOT EXISTS au_replies (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                lead_id INTEGER,
+                business_name TEXT NOT NULL DEFAULT '',
+                city TEXT NOT NULL DEFAULT '',
+                sender_email TEXT NOT NULL,
+                subject TEXT NOT NULL DEFAULT '',
+                message_body TEXT NOT NULL DEFAULT '',
+                msg_uid TEXT NOT NULL UNIQUE,
+                proposal_file TEXT NOT NULL DEFAULT '',
+                received_at INTEGER NOT NULL
+            );
             """
         )
     return resolved

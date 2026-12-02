@@ -24,8 +24,8 @@ from notifications import (
     send_telegram_alert,
     verify_unsubscribe_token,
 )
-from outreach_agent import resolve_business_offer, run_daily_au_outreach
-from places_crawler import crawl_australia_businesses, get_top_qualified_targets
+from outreach_agent import build_no_website_sms_pitch, resolve_business_offer, run_daily_au_outreach
+from places_crawler import crawl_australia_businesses, get_no_website_high_impact_leads, get_top_qualified_targets
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("digitalworld.app")
@@ -181,6 +181,36 @@ def unsubscribe_endpoint(email: str = Query(...), token: str = Query(...)) -> HT
         f"<p><strong>{html.escape(clean_email)}</strong> has been permanently removed from Digital World AU outreach.</p>"
         f"</body></html>"
     )
+
+
+@app.get("/api/replies")
+def api_client_replies(limit: int = Query(default=100, ge=1, le=500)) -> dict[str, Any]:
+    """Return all captured AU client email replies (warm leads)."""
+    init_db()
+    with get_conn() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, lead_id, business_name, city, sender_email, subject, message_body, proposal_file, received_at
+            FROM au_replies
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+    return {"total": len(rows), "replies": [dict(r) for r in rows]}
+
+
+@app.get("/proposals/{filename}", response_class=HTMLResponse)
+def view_generated_proposal(filename: str) -> HTMLResponse:
+    """Serve an auto-generated branded HTML proposal for a warm client reply."""
+    safe_name = os.path.basename(filename)
+    if not safe_name.endswith(".html") or ".." in filename or "/" in filename or "\\" in filename:
+        raise HTTPException(status_code=400, detail="Invalid proposal filename")
+    prop_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "proposals", safe_name)
+    if not os.path.isfile(prop_path):
+        raise HTTPException(status_code=404, detail="Proposal not found")
+    with open(prop_path, encoding="utf-8") as fh:
+        return HTMLResponse(fh.read())
 
 
 @app.get("/api/sent")
@@ -373,22 +403,90 @@ def dashboard_html() -> HTMLResponse:
     max_score = int(os.environ.get("MAX_AUDIT_SCORE") or "50")
     with get_conn() as conn:
         acct = get_accounting_summary(conn)
+        client_replies = conn.execute(
+            """
+            SELECT business_name, city, sender_email, subject, message_body, proposal_file, received_at
+            FROM au_replies
+            ORDER BY id DESC
+            LIMIT 50
+            """
+        ).fetchall()
+        sent_history = conn.execute(
+            """
+            SELECT o.step, o.recipient_email, o.subject, o.status AS send_status, o.sent_at,
+                   l.name, l.city, l.audit_score, l.load_ms, l.reviews_count, l.status AS lead_status, l.category
+            FROM au_outreach_log o
+            JOIN au_leads l ON l.id = o.lead_id
+            ORDER BY o.id DESC
+            LIMIT 50
+            """
+        ).fetchall()
         recent_ledger = conn.execute(
             """
             SELECT date_au, event_type, business_name, recipient_email, step, transport,
                    api_calls_used, estimated_cost_aud, pipeline_value_aud, status, notes
-            FROM accounting_ledger ORDER BY id DESC LIMIT 25
+            FROM accounting_ledger ORDER BY id DESC LIMIT 30
             """
         ).fetchall()
     top_targets = get_top_qualified_targets(max_audit_score=max_score, limit=30)
+    no_site_leads = get_no_website_high_impact_leads(limit=15)
+
+    def _fmt_ts(ts_val: int) -> str:
+        if not ts_val:
+            return "—"
+        return datetime.fromtimestamp(int(ts_val), MELBOURNE_TZ).strftime("%Y-%m-%d %H:%M AEST")
+
+    def _status_badge(st: str) -> str:
+        low = (st or "").lower()
+        if low == "warm":
+            return '<span class="pill pill-warm">🔥 WARM REPLY</span>'
+        if low == "contacted":
+            return '<span class="pill pill-sent">SENT</span>'
+        if low == "unsubscribed":
+            return '<span class="pill pill-unsub">UNSUB</span>'
+        return f'<span class="pill">{html.escape(st or "new")}</span>'
+
+    def _proposal_btn(fname: str) -> str:
+        if not fname:
+            return '<span class="muted">Pending</span>'
+        safe = html.escape(fname)
+        return f'<a class="btn" href="/proposals/{safe}" target="_blank">Open Proposal</a>'
+
+    reply_rows = "".join(
+        f"<tr class='warm-row'><td>{html.escape(_fmt_ts(r['received_at']))}</td>"
+        f"<td><strong>{html.escape(r['business_name'])}</strong><br><span class='muted'>{html.escape(r['city'])}</span></td>"
+        f"<td>{html.escape(r['sender_email'])}</td>"
+        f"<td><strong>{html.escape(r['subject'])}</strong><div class='reply-msg'>{html.escape(r['message_body'])}</div></td>"
+        f"<td>{_proposal_btn(r['proposal_file'])}</td></tr>"
+        for r in client_replies
+    ) or "<tr><td colspan='5' class='muted'>No client replies received yet — IMAP watcher checks every 2 minutes 24/7 and pushes replies here &amp; to @Digitalworldaubot automatically.</td></tr>"
+
+    sent_rows = "".join(
+        f"<tr><td>{html.escape(_fmt_ts(r['sent_at']))}</td>"
+        f"<td><strong>{html.escape(r['name'])}</strong><br><span class='muted'>{html.escape(r['city'])} · {r['reviews_count']} rev</span></td>"
+        f"<td>{html.escape(r['recipient_email'])}</td>"
+        f"<td>Step {r['step']}/3 · A${resolve_business_offer(dict(r))['price_aud']:,}</td>"
+        f"<td>{html.escape(r['subject'])}</td>"
+        f"<td>{_status_badge(r['lead_status'])}</td></tr>"
+        for r in sent_history
+    ) or "<tr><td colspan='6' class='muted'>No outreach emails dispatched yet.</td></tr>"
 
     lead_rows = "".join(
         f"<tr><td>{html.escape(r['name'])}</td><td>{html.escape(r['city'])} · {html.escape(r['suburb'])}</td>"
         f"<td><strong>{r['audit_score']}/100</strong> ({r['load_ms']/1000:.1f}s · {r['reviews_count']} rev)</td>"
         f"<td>A${resolve_business_offer(r)['price_aud']:,}</td>"
-        f"<td>{html.escape(r['email'] or '—')}</td><td>{html.escape(r['status'])}</td></tr>"
+        f"<td>{html.escape(r['email'] or '—')}</td><td>{_status_badge(r['status'])}</td></tr>"
         for r in top_targets
     ) or "<tr><td colspan='6'>No qualified targets under score 50 yet.</td></tr>"
+
+    no_site_rows = "".join(
+        f"<tr><td><strong>{html.escape(r['name'])}</strong> ({html.escape(r['city'])})</td>"
+        f"<td>{r['rating']:.1f}★ ({r['reviews_count']} rev)</td>"
+        f"<td>{html.escape(r['phone'] or 'Maps only')}</td>"
+        f"<td>A${resolve_business_offer(r)['price_aud']:,}</td>"
+        f"<td class='muted' style='font-size:12px;'>{html.escape(build_no_website_sms_pitch(r))}</td></tr>"
+        for r in no_site_leads
+    ) or "<tr><td colspan='5' class='muted'>No no-website prospects logged yet.</td></tr>"
 
     ledger_rows = "".join(
         f"<tr><td>{html.escape(r['date_au'])}</td><td><strong>{html.escape(r['event_type'])}</strong></td>"
@@ -398,39 +496,69 @@ def dashboard_html() -> HTMLResponse:
         for r in recent_ledger
     ) or "<tr><td colspan='8'>No accounting events recorded yet.</td></tr>"
 
+    last_inb = HEARTBEAT_STATE.get("last_inbox_check") or {}
+    last_inb_str = _fmt_ts(int(last_inb.get("ts") or 0)) if last_inb.get("ts") else "Initializing..."
+    inb_checked = int(last_inb.get("checked") or 0)
+
     return HTMLResponse(
         f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Digital World AU · Google Maps Audit & Accounting Telemetry</title>
+<meta http-equiv="refresh" content="60">
+<title>Digital World AU · Live Replies, Outreach &amp; Accounting Dashboard</title>
 <style>
-  body {{ background:#090d16; color:#e2e8f0; font-family:system-ui,sans-serif; margin:0; padding:28px; }}
-  h1,h2 {{ margin:0 0 12px; }}
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:18px 0 28px; }}
-  .card {{ background:#111827; border:1px solid #1e293b; border-radius:10px; padding:16px; }}
-  .num {{ font-size:26px; font-weight:700; color:#fbbf24; }}
-  .lbl {{ font-size:11px; color:#94a3b8; text-transform:uppercase; margin-top:4px; }}
-  table {{ width:100%; border-collapse:collapse; background:#111827; border-radius:10px; overflow:hidden; margin-bottom:28px; }}
-  th,td {{ padding:10px 12px; border-bottom:1px solid #1e293b; text-align:left; font-size:13px; }}
+  body {{ background:#090d16; color:#e2e8f0; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:24px 28px; }}
+  h1 {{ margin:0 0 6px; font-size:24px; }}
+  h2 {{ margin:26px 0 10px; font-size:16px; color:#f8fafc; }}
+  .sub {{ color:#94a3b8; font-size:13px; margin-bottom:18px; }}
+  .live-dot {{ display:inline-block; width:9px; height:9px; border-radius:50%; background:#10b981; margin-right:6px; box-shadow:0 0 8px #10b981; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:16px 0 26px; }}
+  .card {{ background:#111827; border:1px solid #1e293b; border-radius:10px; padding:15px; }}
+  .card-warm {{ border-color:#10b981; background:linear-gradient(135deg,#0d231e,#111827); }}
+  .num {{ font-size:25px; font-weight:800; color:#fbbf24; }}
+  .card-warm .num {{ color:#34d399; }}
+  .lbl {{ font-size:11px; color:#94a3b8; text-transform:uppercase; margin-top:4px; letter-spacing:0.4px; }}
+  table {{ width:100%; border-collapse:collapse; background:#111827; border-radius:10px; overflow:hidden; margin-bottom:22px; border:1px solid #1e293b; }}
+  th,td {{ padding:10px 12px; border-bottom:1px solid #1e293b; text-align:left; font-size:13px; vertical-align:top; }}
   th {{ background:#0f172a; color:#94a3b8; font-size:11px; text-transform:uppercase; }}
+  .warm-box {{ border:1px solid rgba(16,185,129,0.45); }}
+  .warm-row {{ background:rgba(16,185,129,0.08); }}
+  .reply-msg {{ margin-top:6px; padding:8px 10px; background:#0b1220; border-left:3px solid #10b981; border-radius:4px; white-space:pre-wrap; color:#e2e8f0; font-size:12.5px; }}
+  .muted {{ color:#94a3b8; }}
+  .pill {{ display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:#1e293b; color:#cbd5e1; }}
+  .pill-warm {{ background:rgba(16,185,129,0.2); color:#34d399; border:1px solid rgba(16,185,129,0.5); }}
+  .pill-sent {{ background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); }}
+  .pill-unsub {{ background:rgba(239,68,68,0.15); color:#f87171; }}
+  .btn {{ display:inline-block; padding:6px 10px; background:#10b981; color:#04130d; font-weight:700; border-radius:6px; text-decoration:none; font-size:12px; }}
 </style>
 </head>
 <body>
-  <h1>Digital World AU — Australia Maps Audit, Telegram &amp; Accounting Ledger</h1>
+  <h1>Digital World AU — Live Replies, Outreach &amp; Accounting Dashboard</h1>
+  <div class="sub"><span class="live-dot"></span>24/7 Akash Autopilot · IMAP Reply Watcher (2 min interval · Last check: <strong>{html.escape(last_inb_str)}</strong>, scanned {inb_checked} emails) · Auto-refreshes every 60s</div>
   <div class="grid">
-    <div class="card"><div class="num">{acct['total_leads']}</div><div class="lbl">Total AU Leads</div></div>
-    <div class="card"><div class="num">{acct['no_website_leads']}</div><div class="lbl">No Website</div></div>
-    <div class="card"><div class="num">{acct['weak_site_leads']}</div><div class="lbl">Slow / Outdated</div></div>
-    <div class="card"><div class="num">{acct['emails_sent_today']} / {acct['emails_sent_total']}</div><div class="lbl">Emails (Today / Total)</div></div>
-    <div class="card"><div class="num">{acct['replies_total']} ({acct['reply_rate_pct']}%)</div><div class="lbl">Warm Replies</div></div>
+    <div class="card card-warm"><div class="num">{len(client_replies)} ({acct['reply_rate_pct']}%)</div><div class="lbl">🔥 Client Replies (Warm)</div></div>
+    <div class="card"><div class="num">{acct['emails_sent_today']} / {acct['emails_sent_total']}</div><div class="lbl">Emails Sent (Today / Total)</div></div>
+    <div class="card"><div class="num">A${acct['pipeline_value_aud']:,.0f}</div><div class="lbl">Active Pipeline (AUD)</div></div>
+    <div class="card"><div class="num">{acct['total_leads']}</div><div class="lbl">Audited AU Businesses</div></div>
+    <div class="card"><div class="num">{acct['no_website_leads']}</div><div class="lbl">No Website (SMS Ready)</div></div>
     <div class="card"><div class="num">A${acct['total_cost_aud']:.3f}</div><div class="lbl">API &amp; Mail Cost</div></div>
-    <div class="card"><div class="num">A${acct['pipeline_value_aud']:,.0f}</div><div class="lbl">Pipeline Value (AUD)</div></div>
   </div>
-  <h2>Accounting &amp; Action Ledger (Telegram Synced)</h2>
-  <table><thead><tr><th>Date</th><th>Event</th><th>Business</th><th>Recipient</th><th>Transport</th><th>Cost</th><th>Pipeline</th><th>Notes</th></tr></thead><tbody>{ledger_rows}</tbody></table>
-  <h2>Top Qualified AU Targets (&lt;50 Score · Sorted by Lowest Score &amp; Most Reviews)</h2>
+
+  <h2>🔥 Client Replies — Warm Leads Ready To Build Preview ({len(client_replies)})</h2>
+  <table class="warm-box"><thead><tr><th>Received (AU)</th><th>Business</th><th>From Email</th><th>Subject &amp; Client Reply</th><th>Proposal</th></tr></thead><tbody>{reply_rows}</tbody></table>
+
+  <h2>✅ Already Sent Registry — Deduplication Locked ({len(sent_history)})</h2>
+  <table><thead><tr><th>Sent (AU)</th><th>Business</th><th>Recipient Email</th><th>Step &amp; Offer</th><th>Subject</th><th>Status</th></tr></thead><tbody>{sent_rows}</tbody></table>
+
+  <h2>🎯 Top Qualified AU Targets (&lt;50 Score · Sorted by Lowest Score &amp; Most Reviews)</h2>
   <table><thead><tr><th>Business</th><th>Location</th><th>Audit &amp; Reviews</th><th>Offer</th><th>Email</th><th>Status</th></tr></thead><tbody>{lead_rows}</tbody></table>
+
+  <h2>📱 No-Website High-Impact AU Businesses (Phone / SMS / WhatsApp)</h2>
+  <table><thead><tr><th>Business</th><th>Google Rating</th><th>Phone</th><th>Offer</th><th>Ready SMS / WhatsApp Pitch</th></tr></thead><tbody>{no_site_rows}</tbody></table>
+
+  <h2>📒 Accounting &amp; Action Ledger (Telegram Synced)</h2>
+  <table><thead><tr><th>Date</th><th>Event</th><th>Business</th><th>Recipient</th><th>Transport</th><th>Cost</th><th>Pipeline</th><th>Notes</th></tr></thead><tbody>{ledger_rows}</tbody></table>
 </body>
 </html>"""
     )

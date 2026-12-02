@@ -157,6 +157,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Deploy Digital World AU Server to Akash Console API")
     parser.add_argument("--image", default=DEFAULT_IMAGE, help="Container image URI")
     parser.add_argument("--deposit", type=float, default=5.0, help="Initial USD deposit for deployment")
+    parser.add_argument("--update-dseq", default="", help="Update existing Akash deployment in-place (keeps /data & URL)")
     parser.add_argument("--sync-only-url", default="", help="Skip Akash create and sync local DB to existing URL")
     args = parser.parse_args()
 
@@ -172,10 +173,40 @@ def main() -> None:
 
     env_vars = {k: (os.environ.get(k) or "").strip() for k in ENV_KEYS_FOR_AKASH}
     env_vars["DIGITALWORLD_DB_PATH"] = "/data/digitalworld.db"
+    env_vars["DEPLOY_REV"] = str(int(time.time()))
     sdl = build_akash_sdl(args.image, env_vars)
     headers = {"x-api-key": akash_key, "Content-Type": "application/json"}
 
     with httpx.Client(timeout=30.0) as client:
+        if args.update_dseq:
+            dseq = str(args.update_dseq).strip()
+            print(f"1) Updating existing Akash deployment dseq={dseq} in-place (preserving /data)...", flush=True)
+            u_resp = client.put(
+                f"{AKASH_API_BASE}/deployments/{dseq}",
+                headers=headers,
+                json={"data": {"sdl": sdl}},
+            )
+            if u_resp.status_code >= 400:
+                print(f"UPDATE_ERROR ({u_resp.status_code}): {u_resp.text}", flush=True)
+                sys.exit(1)
+            print("   Update submitted! Waiting for container restart & /health...", flush=True)
+            time.sleep(15)
+            d_resp = client.get(f"{AKASH_API_BASE}/deployments/{dseq}", headers=headers)
+            live_uri = _extract_uri(d_resp.json()) if d_resp.status_code == 200 else ""
+            base_url = f"http://{live_uri}" if live_uri and not live_uri.startswith("http") else live_uri
+            for attempt in range(24):
+                try:
+                    h_resp = client.get(f"{base_url}/health", timeout=8.0)
+                    r_resp = client.get(f"{base_url}/api/replies", timeout=8.0)
+                    if h_resp.status_code == 200 and r_resp.status_code == 200:
+                        print(f"   LIVE UPDATE VERIFIED: health={h_resp.text}", flush=True)
+                        print(f"   REPLIES ENDPOINT OK: {r_resp.text}", flush=True)
+                        return
+                except Exception:
+                    pass
+                time.sleep(5)
+            print(f"WARN: Container restarting at {base_url}; check /dashboard shortly.", flush=True)
+            return
         print(f"1) Creating Akash deployment for {args.image}...", flush=True)
         create_payload = {"data": {"sdl": sdl, "deposit": args.deposit}}
         c_resp = client.post(f"{AKASH_API_BASE}/deployments", headers=headers, json=create_payload)
