@@ -257,6 +257,13 @@ async def test_telegram(x_admin_key: str = Header(default="")) -> dict[str, Any]
         raise HTTPException(status_code=403, detail="Invalid admin key")
     init_db()
     with get_conn() as conn:
+        # Auto-scrub any historical non-client system notifications (e.g. GitHub Actions emails)
+        conn.execute(
+            "DELETE FROM accounting_ledger WHERE event_type = 'reply_received' AND LOWER(recipient_email) LIKE '%@github.com'"
+        )
+        conn.execute(
+            "DELETE FROM au_replies WHERE LOWER(sender_email) LIKE '%@github.com'"
+        )
         acct = get_accounting_summary(conn)
     ok = await send_telegram_alert(
         f"DIGITAL WORLD AU TELEMETRY PING:\n"
@@ -402,6 +409,13 @@ def dashboard_html() -> HTMLResponse:
     init_db()
     max_score = int(os.environ.get("MAX_AUDIT_SCORE") or "50")
     with get_conn() as conn:
+        # Auto-scrub any historical non-client system notifications (e.g. GitHub Actions emails)
+        conn.execute(
+            "DELETE FROM accounting_ledger WHERE event_type = 'reply_received' AND LOWER(recipient_email) LIKE '%@github.com'"
+        )
+        conn.execute(
+            "DELETE FROM au_replies WHERE LOWER(sender_email) LIKE '%@github.com'"
+        )
         acct = get_accounting_summary(conn)
         client_replies = conn.execute(
             """

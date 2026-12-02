@@ -393,16 +393,45 @@ async def check_inbox_replies_and_forward(db_path: str | None = None, limit: int
         "proton.me", "protonmail.com", "aol.com", "me.com",
     }
 
+    IGNORED_SYSTEM_SENDERS = (
+        "mailer-daemon@",
+        "postmaster@",
+        "noreply@",
+        "no-reply@",
+        "notifications@",
+        "notification@",
+        "automated@",
+        "alerts@",
+        "billing@",
+        "security@",
+        "donotreply@",
+        "do-not-reply@",
+    )
+    IGNORED_SYSTEM_DOMAINS = (
+        "github.com",
+        "google.com",
+        "accounts.google.com",
+        "cloudflare.com",
+        "vercel.com",
+        "netlify.com",
+        "akash.network",
+        "stripe.com",
+        "paypal.com",
+        "egov.bg",
+    )
+
     forwarded = 0
     for m in messages:
         sender = m["from_email"]
         uid = m["msg_uid"]
         if not sender or not uid or sender == normalize_email(user):
             continue
-        if any(b in sender for b in ("mailer-daemon@", "postmaster@", "noreply@", "no-reply@")):
+        sender_domain = sender.split("@", 1)[1] if "@" in sender else ""
+        if any(sender.startswith(b) or b in sender for b in IGNORED_SYSTEM_SENDERS):
+            continue
+        if sender_domain in IGNORED_SYSTEM_DOMAINS or any(sender_domain.endswith("." + d) for d in IGNORED_SYSTEM_DOMAINS):
             continue
 
-        sender_domain = sender.split("@", 1)[1] if "@" in sender else ""
         lead_row = None
         already_logged = False
         with get_conn(db_path) as conn:
@@ -423,20 +452,19 @@ async def check_inbox_replies_and_forward(db_path: str | None = None, limit: int
                     (f"%@{sender_domain}",),
                 ).fetchone()
 
-            combined_low = (m["subject"] + " " + m["preview"]).lower()
-            is_dw_subj = any(
-                k in combined_low
+            subj_low = (m["subject"] or "").lower()
+            is_real_reply_subj = subj_low.startswith(("re:", "fw:", "fwd:")) and any(
+                k in (subj_low + " " + (m["preview"] or "").lower())
                 for k in (
-                    "digitalworldau",
                     "quick question about",
                     "'s website",
-                    "website audit",
                     "website preview",
                     "$0 upfront",
                     "zero upfront risk",
+                    "digital world au",
                 )
             )
-            if not lead_row and not is_dw_subj:
+            if not lead_row and not is_real_reply_subj:
                 continue
 
             dup = conn.execute(
