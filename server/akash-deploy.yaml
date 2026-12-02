@@ -1,0 +1,52 @@
+---
+version: "2.0"
+services:
+  digitalworldau-growth-engine:
+    image: ghcr.io/papica777-eng/digitalworldau-growth-server:latest
+    expose:
+      - port: 8000
+        as: 80
+        to:
+          - global: true
+    env:
+      - DIGITALWORLD_DB_PATH=/data/digitalworld.db
+      - PUBLIC_BASE_URL=https://digitalworldau.com
+      - ALLOWED_ORIGINS=https://digitalworldau.com,https://www.digitalworldau.com
+      - MAX_DAILY_B2B_EMAILS=25
+      - MAX_AUDIT_SCORE=50
+      - MAX_DAILY_PLACES_CALLS=20
+      - AU_AUTOPILOT_ENABLED=true
+      - OUTREACH_DRY_RUN=false
+      - OUTREACH_FROM_EMAIL=Digital World AU <hello@digitalworldau.com>
+      - SENDER_PHYSICAL_ADDRESS=Digital World AU, Melbourne VIC 3000, Australia
+    params:
+      storage:
+        data:
+          mount: /data
+          readOnly: false
+profiles:
+  compute:
+    digitalworldau-growth-engine:
+      resources:
+        cpu:
+          units: 1.0
+        memory:
+          size: 1Gi
+        storage:
+          - size: 512Mi
+          - name: data
+            size: 5Gi
+            attributes:
+              persistent: true
+              class: beta3
+  placement:
+    dcloud:
+      pricing:
+        digitalworldau-growth-engine:
+          denom: uact
+          amount: 10000
+deployment:
+  digitalworldau-growth-engine:
+    dcloud:
+      profile: digitalworldau-growth-engine
+      count: 1
