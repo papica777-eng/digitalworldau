@@ -14,7 +14,16 @@ import httpx
 from db import get_conn, load_env_file
 
 AKASH_API_BASE = "https://console-api.akash.network/v1"
-DEFAULT_IMAGE = "ghcr.io/papica777-eng/digitalworldau-growth-server:latest"
+DEFAULT_IMAGE = "python:3.12-slim"
+BOOTSTRAP_CMD = (
+    "set -e; mkdir -p /app /data; "
+    "python -c \"import urllib.request, tarfile, io; "
+    "b=urllib.request.urlopen('https://github.com/papica777-eng/digitalworldau/archive/refs/heads/main.tar.gz').read(); "
+    "tarfile.open(fileobj=io.BytesIO(b), mode='r:gz').extractall('/app')\"; "
+    "cd /app/digitalworldau-main/server; "
+    "pip install --no-cache-dir -r requirements.txt; "
+    "exec uvicorn app:app --host 0.0.0.0 --port 8000"
+)
 ENV_KEYS_FOR_AKASH = [
     "DIGITALWORLD_DB_PATH",
     "PUBLIC_BASE_URL",
@@ -49,15 +58,25 @@ def _yaml_escape(val: str) -> str:
 
 
 def build_akash_sdl(image: str, env_vars: dict[str, str]) -> str:
-    """Build Akash v2.0 SDL with persistent /data storage and runtime env secrets."""
+    """Build Akash v2.0 SDL with persistent /data storage, runtime env secrets, and GitHub tarball bootstrap."""
     env_lines = "\n".join(
         f"      - {_yaml_escape(f'{k}={v}')}" for k, v in env_vars.items() if v != "" or k == "GOOGLE_PLACES_API_KEY"
     )
+    cmd_block = ""
+    if image.startswith("python:"):
+        cmd_block = (
+            "    command:\n"
+            '      - "/bin/sh"\n'
+            '      - "-c"\n'
+            "    args:\n"
+            f"      - {_yaml_escape(BOOTSTRAP_CMD)}\n"
+        )
     return (
         'version: "2.0"\n'
         "services:\n"
         "  digitalworldau-growth-engine:\n"
         f"    image: {image}\n"
+        f"{cmd_block}"
         "    expose:\n"
         "      - port: 8000\n"
         "        as: 80\n"
