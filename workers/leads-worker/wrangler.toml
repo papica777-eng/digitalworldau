@@ -16,3 +16,7 @@ id = "576ba218faa24fbfbfb65b8bec82a036"
 [[send_email]]
 name = "INQUIRY_MAILER"
 destination_address = "papica777@gmail.com"
+
+[[send_email]]
+name = "INQUIRY_MAILER_CPT"
+destination_address = "sotirkichukov@cptmma.com"

@@ -5,6 +5,9 @@ export interface Env {
   INQUIRY_MAILER: {
     send(message: EmailMessage): Promise<void>;
   };
+  INQUIRY_MAILER_CPT?: {
+    send(message: EmailMessage): Promise<void>;
+  };
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   RESEND_API_KEY?: string;
@@ -12,6 +15,7 @@ export interface Env {
 
 const FROM_EMAIL = 'hello@digitalworldau.com';
 const TO_EMAIL = 'papica777@gmail.com';
+const TO_EMAIL_CPT = 'sotirkichukov@cptmma.com';
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_SCAN_HTML_BYTES = 400_000;
 
@@ -363,6 +367,7 @@ async function handleLiveScan(request: Request): Promise<Response> {
 
 function buildMimeMessage(params: {
   refCode: string;
+  toEmail: string;
   name: string;
   email: string;
   subject: string;
@@ -376,7 +381,7 @@ function buildMimeMessage(params: {
 
   const baseHeaders = [
     `From: Digital World AU <${FROM_EMAIL}>`,
-    `To: ${TO_EMAIL}`,
+    `To: ${params.toEmail}`,
     `Reply-To: "${safeName}" <${safeEmail}>`,
     `Subject: ${safeSubject}`,
     `Date: ${new Date().toUTCString()}`,
@@ -644,23 +649,47 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
     .filter((line) => line !== '')
     .join('\n');
 
-  let delivered = false;
-  let emailError = '';
-  try {
-    const rawMime = buildMimeMessage({
-      refCode,
-      name,
-      email,
-      subject: `[${refCode}] New Lead: ${name} — ${record.scopes}`,
-      bodyText,
-      attachment,
-    });
-    const msg = new EmailMessage(FROM_EMAIL, TO_EMAIL, rawMime);
-    await env.INQUIRY_MAILER.send(msg);
-    delivered = true;
-  } catch (err) {
-    emailError = err instanceof Error ? err.message : 'send_email error';
+  const recipients: Array<{
+    address: string;
+    mailer: { send(message: EmailMessage): Promise<void> } | undefined;
+  }> = [
+    { address: TO_EMAIL, mailer: env.INQUIRY_MAILER },
+    { address: TO_EMAIL_CPT, mailer: env.INQUIRY_MAILER_CPT },
+  ];
+
+  const subject = `[${refCode}] New Lead: ${name} — ${record.scopes}`;
+  const sendResults = await Promise.allSettled(
+    recipients
+      .filter((r): r is { address: string; mailer: { send(message: EmailMessage): Promise<void> } } =>
+        Boolean(r.mailer)
+      )
+      .map(async (r) => {
+        const rawMime = buildMimeMessage({
+          refCode,
+          toEmail: r.address,
+          name,
+          email,
+          subject,
+          bodyText,
+          attachment,
+        });
+        const msg = new EmailMessage(FROM_EMAIL, r.address, rawMime);
+        await r.mailer.send(msg);
+        return r.address;
+      })
+  );
+
+  const deliveredTo: string[] = [];
+  const emailErrors: string[] = [];
+  for (const result of sendResults) {
+    if (result.status === 'fulfilled') {
+      deliveredTo.push(result.value);
+    } else {
+      emailErrors.push(result.reason instanceof Error ? result.reason.message : 'send_email error');
+    }
   }
+  const delivered = deliveredTo.length > 0;
+  const emailError = emailErrors.join('; ');
 
   let autoReplied = false;
   if (env.RESEND_API_KEY) {
@@ -709,6 +738,7 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
     refCode,
     stored,
     delivered,
+    deliveredTo,
     autoReplied,
     emailError: emailError || undefined,
   });
