@@ -115,6 +115,29 @@
         { label: 'Global Load', value: '< 0.8s' },
       ],
     },
+    {
+      id: 'cevapi',
+      domain: 'cevapi.digitalworldau.com',
+      tag: 'Live Melbourne Brand & Retail Hub',
+      badge: 'LIVE SITE TOUR • 04',
+      client: 'The Ćevapi Project · ORIGIGI (cevapi.digitalworldau.com)',
+      liveUrl: 'https://cevapi.digitalworldau.com',
+      videoMp4: '/videos/tour-cevapi.mp4',
+      videoWebm: '/videos/tour-cevapi.webm',
+      poster: '/media/showcase/site-cevapi.webp',
+      headline: '1970s–80s Balkan street nostalgia, falling 3D ORIGIGI Tetra Pak & Rust/Wasm wholesale hub for Queen Victoria Market',
+      quote:
+        'Built around deep burgundy & marigold plastic shine, a custom one-word thecevapiproject SVG wordmark, continuous 3D falling ORIGIGI Tetra Pak pyramids, and a Rust/WebAssembly AUD pantry & wholesale ordering engine.',
+      author: 'Goran Kapetanovic',
+      role: 'Founder — The Ćevapi Project · Queen Victoria Market, Melbourne',
+      avatar: '',
+      monogram: 'TC',
+      stats: [
+        { label: 'Google Rating', value: '4.7 ★ (454)' },
+        { label: 'Architecture', value: '3D + Wasm' },
+        { label: 'Location', value: 'QVM MEL' },
+      ],
+    },
   ];
 
   let lightboxTemplate = $state<TemplateBlueprint | null>(null);

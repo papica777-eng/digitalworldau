@@ -311,6 +311,22 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     liveDomain: 'aeterna.website',
     isConcept: false,
   },
+  {
+    id: 'cevapi-project',
+    title: 'The Ćevapi Project · ORIGIGI — Queen Victoria Market',
+    category: 'Online Store',
+    industry: 'E-Commerce',
+    metric: '4.7 ★ (454) • 3D + Rust/Wasm Hub',
+    region: 'Melbourne, Australia',
+    image: '/media/showcase/site-cevapi.webp',
+    video: '/videos/tour-cevapi.mp4',
+    stack: ['Astro 5 + Svelte 5', 'Three.js 3D Stage', 'Rust / WebAssembly'],
+    summary:
+      'Editorial nostalgia & retail/wholesale hub for Goran Kapetanovic at Queen Victoria Market, featuring custom SVG branding, continuous falling 3D ORIGIGI Tetra Pak pyramids, and atomic AUD checkout math.',
+    liveUrl: 'https://cevapi.digitalworldau.com',
+    liveDomain: 'cevapi.digitalworldau.com',
+    isConcept: false,
+  },
 ];
 
 export const CASE_STUDIES = [
@@ -394,6 +410,26 @@ export const CASE_STUDIES = [
       { label: 'Global Load', value: '< 0.8s' },
     ],
   },
+  {
+    tag: 'Live Melbourne Brand & Retail Hub',
+    client: 'The Ćevapi Project · ORIGIGI (cevapi.digitalworldau.com)',
+    liveUrl: 'https://cevapi.digitalworldau.com',
+    liveDomain: 'cevapi.digitalworldau.com',
+    video: '/videos/tour-cevapi.mp4',
+    poster: '/media/showcase/site-cevapi.webp',
+    headline: 'Vintage 1970s–80s Balkan street nostalgia, falling 3D ORIGIGI Tetra Pak & Rust/Wasm wholesale hub for Queen Victoria Market',
+    quote:
+      'Engineered around bold burgundy & marigold plastic shine, custom vector SVG wordmarks, continuous 3D falling ORIGIGI Tetra Pak cartons, and a silent Rust/WebAssembly AUD pantry & wholesale ordering engine.',
+    author: 'Goran Kapetanovic',
+    role: 'Founder — The Ćevapi Project · Queen Victoria Market, Melbourne',
+    avatar: '',
+    monogram: 'TC',
+    stats: [
+      { label: 'Google Rating', value: '4.7 ★ (454)' },
+      { label: 'Architecture', value: '3D + Wasm' },
+      { label: 'Location', value: 'QVM MEL' },
+    ],
+  },
 ];
 
 export interface GlobalRegion {
@@ -418,7 +454,7 @@ export const GLOBAL_REGIONS: GlobalRegion[] = [
     regionGroup: 'Asia-Pacific',
     lat: -33.8688,
     lng: 151.2093,
-    projectLabel: 'ANCHIALO AU & CPT MMA Melbourne',
+    projectLabel: 'ANCHIALO AU, CPT MMA & The Ćevapi Project Melbourne',
     projectDomain: 'anchialo.com',
     projectUrl: 'https://anchialo.com',
   },
