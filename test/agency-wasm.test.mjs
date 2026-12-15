@@ -37,3 +37,9 @@ test('compute_inquiry_ref returns deterministic non-zero hash', () => {
   assert.equal(r1, r2);
   assert.notEqual(r1, 0);
 });
+
+test('three_year_savings_aud_cents computes atomic 36-month AUD savings', () => {
+  const saved = wasm.three_year_savings_aud_cents(800_000n, 2_500, 35_000n, 19_900n);
+  assert.equal(saved, 7_743_600n);
+  assert.equal(wasm.three_year_savings_aud_cents(0n, 2_500, 10_000n, 20_000n), 0n);
+});

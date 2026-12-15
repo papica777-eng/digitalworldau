@@ -34,6 +34,485 @@ export const MEGA_MENU = {
 
 export type PortfolioIndustry = 'E-Commerce' | 'Trades & Services' | 'Sports & Health' | 'Corporate & B2B';
 
+export type FlagshipIndustry = 'Hospitality & Food' | 'Sports & Academies' | 'Deep-Tech & Enterprise';
+
+export interface FlagshipHotspot {
+  x: number;
+  y: number;
+  label: string;
+  detail: string;
+}
+
+export interface FlagshipChapter {
+  id: string;
+  label: string;
+  scrollPct: number;
+  image?: string;
+  caption: string;
+}
+
+export interface FlagshipProject {
+  id: 'cevapi' | 'origigi' | 'cptmma' | 'aeterna';
+  num: string;
+  name: string;
+  shortName: string;
+  domain: string;
+  liveUrl: string;
+  secondaryUrl?: string;
+  secondaryLabel?: string;
+  industry: FlagshipIndustry;
+  category: string;
+  location: string;
+  accentHex: string;
+  accentGlow: string;
+  allowIframeSandbox: boolean;
+  headline: string;
+  challenge: string;
+  solution: string;
+  proofQuote: string;
+  author: string;
+  authorRole: string;
+  monogram: string;
+  avatar?: string;
+  stack: string[];
+  badgeMetric: string;
+  loadSpeed: string;
+  lighthouseScore: string;
+  metrics: Array<{ value: string; label: string }>;
+  media: {
+    desktopHero: string;
+    desktopMid: string;
+    desktopFull: string;
+    mobileHero: string;
+    mobileFull: string;
+    thumb: string;
+    subview?: string;
+    subviewLabel?: string;
+    videoMp4: string;
+    videoWebm: string;
+  };
+  chapters: FlagshipChapter[];
+  hotspots: FlagshipHotspot[];
+  quotePreset: {
+    scope: string;
+    budgetIndex: number;
+    label: string;
+  };
+}
+
+export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
+  {
+    id: 'cevapi',
+    num: '01',
+    name: 'The Ćevapi Project',
+    shortName: 'The Ćevapi Project',
+    domain: 'thecevapiproject.com.au',
+    liveUrl: 'https://thecevapiproject.com.au/',
+    industry: 'Hospitality & Food',
+    category: 'Brand Flagship & Retail Hub',
+    location: 'Queen Victoria Market, Melbourne VIC',
+    accentHex: '#f59e0b',
+    accentGlow: 'rgba(245, 158, 11, 0.28)',
+    allowIframeSandbox: false,
+    headline: '1970s Balkan Street Nostalgia Meets Real-Time 3D Physics & Sub-Second Speed',
+    challenge:
+      'Cut through Melbourne’s crowded Queen Victoria Market food scene with an unforgettable heritage aesthetic that still loads instantaneously on 4G mobile phones.',
+    solution:
+      'Engineered an Astro 5 + Svelte 5 flagship featuring interactive falling vintage physics (Yugo, Cockta, Kraš 505, K67 kiosk), kinetic charcoal typography, live Cloudflare Worker QVM trading hours, and Rust/Wasm atomic pricing.',
+    proofQuote:
+      'Built from scratch with bespoke SVG neon branding, responsive WebP delivery, deferred physics hydration, and zero layout shift — proving bold storytelling and sub-second mobile performance belong together.',
+    author: 'The Ćevapi Project',
+    authorRole: 'Queen Victoria Market Flagship · Melbourne, VIC',
+    monogram: 'TC',
+    stack: ['Astro 5', 'Svelte 5', 'Canvas / 3D Physics', 'Rust / Wasm', 'Cloudflare Workers'],
+    badgeMetric: '4.7 ★ (454) · QVM Melbourne',
+    loadSpeed: '0.9s FCP',
+    lighthouseScore: '0.001 CLS',
+    metrics: [
+      { value: '4.7 ★ (454)', label: 'Google QVM Rating' },
+      { value: '0.9 sec', label: 'Mobile Paint Speed' },
+      { value: '0.001', label: 'Layout Shift (CLS)' },
+      { value: '3D + Wasm', label: 'Custom Physics Stack' },
+    ],
+    media: {
+      desktopHero: '/media/flagships/cevapi-desktop-hero.webp',
+      desktopMid: '/media/flagships/cevapi-desktop-mid.webp',
+      desktopFull: '/media/flagships/cevapi-desktop-full.webp',
+      mobileHero: '/media/flagships/cevapi-mobile-hero.webp',
+      mobileFull: '/media/flagships/cevapi-mobile-full.webp',
+      thumb: '/media/flagships/cevapi-thumb.webp',
+      videoMp4: '/videos/flagship-cevapi.mp4',
+      videoWebm: '/videos/flagship-cevapi.webm',
+    },
+    chapters: [
+      {
+        id: 'hero',
+        label: '01 · Neon Stage & Physics',
+        scrollPct: 0,
+        caption: 'Custom neon wordmark + interactive falling vintage Balkan objects in real time',
+      },
+      {
+        id: 'cards',
+        label: '02 · Retail, Cockta & Gallery',
+        scrollPct: 48,
+        image: '/media/flagships/cevapi-desktop-mid.webp',
+        caption: 'High-impact editorial poster cards for retail, wholesale 2027 & community growth',
+      },
+      {
+        id: 'hours',
+        label: '03 · Live QVM Trading Hours',
+        scrollPct: 88,
+        caption: 'Cloudflare Edge live trading hours synced to Queen Victoria Market walk-in schedule',
+      },
+    ],
+    hotspots: [
+      {
+        x: 50,
+        y: 11,
+        label: 'Responsive Neon LCP Wordmark',
+        detail: '14.5 KB high-DPI WebP with fetchpriority="high" & srcset preload for instant mobile 4G paint.',
+      },
+      {
+        x: 52,
+        y: 52,
+        label: 'Interactive Falling Vintage Physics',
+        detail: 'Deferred canvas + rigid-body engine with mobile DPR clamping and zero initial main-thread block.',
+      },
+      {
+        x: 50,
+        y: 86,
+        label: 'Cloudflare Worker Trading Status',
+        detail: 'IntersectionObserver-deferred live Melbourne market hours endpoint with zero render blocking.',
+      },
+    ],
+    quotePreset: {
+      scope: 'UI/UX & Web Design',
+      budgetIndex: 2,
+      label: 'The Ćevapi Project Style — Melbourne Brand Flagship',
+    },
+  },
+  {
+    id: 'origigi',
+    num: '02',
+    name: 'ORIGIGI Street Food',
+    shortName: 'ORIGIGI Street',
+    domain: 'origigi.digitalworldau.com',
+    liveUrl: 'https://origigi.digitalworldau.com/',
+    secondaryUrl: 'https://origigi.digitalworldau.com/packaging/',
+    secondaryLabel: '3D Packaging Studio ↗',
+    industry: 'Hospitality & Food',
+    category: 'Hospitality Commerce & 3D Lab',
+    location: 'Prahran Market, Melbourne VIC',
+    accentHex: '#fb7185',
+    accentGlow: 'rgba(251, 113, 133, 0.28)',
+    allowIframeSandbox: false,
+    headline: 'Direct Square POS Ordering, AI Concierge & 1:1 Three.js Packaging Studio',
+    challenge:
+      'Eliminate 28–35% delivery-app commissions and slow 12-week WordPress redirect builds before opening a flagship Melbourne hospitality venue.',
+    solution:
+      'Architected a zero-reload multi-panel hospitality deck featuring WDFRD™ live ordering, direct Cloudflare Edge Square Checkout + HMAC-SHA256 webhooks, AI venue concierge, and a dedicated 3D PBR packaging inspector.',
+    proofQuote:
+      'Delivered in days instead of a 3-month WordPress cycle — combining direct Square POS order routing, zero third-party commission drag, and a bespoke Three.js 3D packaging showcase.',
+    author: 'ORIGIGI Street Food',
+    authorRole: 'Melbourne Hospitality & Direct Commerce Platform',
+    monogram: 'OR',
+    stack: ['Astro 5', 'Svelte 5', 'Square Edge API', 'Three.js 3D PBR', 'HMAC-SHA256'],
+    badgeMetric: '0% Delivery Tax · Live Square API',
+    loadSpeed: '0.7s Edge',
+    lighthouseScore: '98 / 100',
+    metrics: [
+      { value: '0% Tax', label: 'Direct Square POS' },
+      { value: '14 Days', label: 'vs 12-Wk WordPress' },
+      { value: '13 CAD', label: '3D PBR Box Models' },
+      { value: '6 Views', label: 'Instant Deck + AI' },
+    ],
+    media: {
+      desktopHero: '/media/flagships/origigi-desktop-hero.webp',
+      desktopMid: '/media/flagships/origigi-desktop-mid.webp',
+      desktopFull: '/media/flagships/origigi-desktop-full.webp',
+      mobileHero: '/media/flagships/origigi-mobile-hero.webp',
+      mobileFull: '/media/flagships/origigi-mobile-full.webp',
+      thumb: '/media/flagships/origigi-thumb.webp',
+      subview: '/media/flagships/origigi-packaging.webp',
+      subviewLabel: '3D PBR Packaging Lab (/packaging/)',
+      videoMp4: '/videos/flagship-origigi.mp4',
+      videoWebm: '/videos/flagship-origigi.webm',
+    },
+    chapters: [
+      {
+        id: 'hero',
+        label: '01 · Hearth Overview & Deck',
+        scrollPct: 0,
+        caption: 'Flagship Prahran Market storytelling deck with instant panel transitions',
+      },
+      {
+        id: 'menu',
+        label: '02 · Direct Square Ordering',
+        scrollPct: 45,
+        image: '/media/flagships/origigi-desktop-mid.webp',
+        caption: 'Direct Square POS checkout drawer, HMAC-verified webhooks & zero app commission',
+      },
+      {
+        id: 'packaging',
+        label: '03 · 3D Packaging Studio',
+        scrollPct: 0,
+        image: '/media/flagships/origigi-packaging.webp',
+        caption: 'Interactive Three.js 3D PBR reality viewer & 1:1 mm dieline CAD studio (/packaging/)',
+      },
+    ],
+    hotspots: [
+      {
+        x: 24,
+        y: 16,
+        label: 'Zero-Reload 6-Panel Deck',
+        detail: 'Instant client-side view switching across Hearth, 1974 Artifacts, WDFRD™ Menu, 3D Packaging & Merch.',
+      },
+      {
+        x: 75,
+        y: 48,
+        label: 'Direct Cloudflare Square API',
+        detail: 'Native /api/checkout + HMAC-SHA256 webhook verification straight to Square POS — zero redirect.',
+      },
+      {
+        x: 50,
+        y: 80,
+        label: 'Dedicated 3D Packaging Lab',
+        detail: 'Interactive /packaging/ Three.js PBR studio rendering all 13 ORIGIGI manufacturing dielines in 3D.',
+      },
+    ],
+    quotePreset: {
+      scope: 'E-Commerce Store',
+      budgetIndex: 3,
+      label: 'ORIGIGI Style — Direct Hospitality Commerce & 3D Studio',
+    },
+  },
+  {
+    id: 'cptmma',
+    num: '03',
+    name: 'CPT MMA & Canine Melbourne',
+    shortName: 'CPT MMA · K9',
+    domain: 'cptmma.com',
+    liveUrl: 'https://cptmma.com/',
+    secondaryUrl: 'https://cptmma.com/canine/',
+    secondaryLabel: 'CPT Canine 10-Wk Portal ↗',
+    industry: 'Sports & Academies',
+    category: 'Dual-Division Academy & Web App',
+    location: 'Melbourne & Ringwood, VIC',
+    accentHex: '#00f5a0',
+    accentGlow: 'rgba(0, 245, 160, 0.26)',
+    allowIframeSandbox: true,
+    headline: 'Dual-Division Combat Academy & Interactive 10-Week K9 Client Portal',
+    challenge:
+      'Position ONE Championship veteran Sotir Kichukov for premium small-group & 1-on-1 Melbourne coaching while unifying a second high-value Canine Personal Training business.',
+    solution:
+      'Engineered an ultra-fast dark fight-camp flagship with seamless Combat ↔ Canine division switching, application-only intake qualification, AI coach concierge, and a 10-week K9 progress tracker app.',
+    proofQuote:
+      'Every frame carries the discipline of a real fight camp. The dark architecture, clear training protocols, and streamlined application funnel keep our Melbourne rosters filled with committed athletes.',
+    author: 'Sotir Kichukov',
+    authorRole: 'Head Coach & ONE Championship Veteran · Melbourne, VIC',
+    monogram: 'CP',
+    avatar: '/media/brands/cpt-mark.webp',
+    stack: ['Dual-Division App', '0.78s Mobile', 'AI Concierge', '10-Wk K9 Tracker', 'Local VIC SEO'],
+    badgeMetric: '0.78s Mobile · ONE Vet Melbourne',
+    loadSpeed: '0.78s Mobile',
+    lighthouseScore: '99 / 100',
+    metrics: [
+      { value: '0.78 sec', label: 'Mobile Load Speed' },
+      { value: 'ONE Vet', label: '31 Pro Fights Brand' },
+      { value: '2-in-1', label: 'Combat + K9 Portal' },
+      { value: '5.0 ★', label: 'Athlete Testimonials' },
+    ],
+    media: {
+      desktopHero: '/media/flagships/cptmma-desktop-hero.webp',
+      desktopMid: '/media/flagships/cptmma-desktop-mid.webp',
+      desktopFull: '/media/flagships/cptmma-desktop-full.webp',
+      mobileHero: '/media/flagships/cptmma-mobile-hero.webp',
+      mobileFull: '/media/flagships/cptmma-mobile-full.webp',
+      thumb: '/media/flagships/cptmma-thumb.webp',
+      subview: '/media/flagships/cptmma-canine.webp',
+      subviewLabel: 'CPT Canine 10-Week Portal (/canine/)',
+      videoMp4: '/videos/flagship-cptmma.mp4',
+      videoWebm: '/videos/flagship-cptmma.webm',
+    },
+    chapters: [
+      {
+        id: 'hero',
+        label: '01 · Combat HQ & Intake',
+        scrollPct: 0,
+        caption: 'High-contrast fight camp hero with above-the-fold Melbourne trial application',
+      },
+      {
+        id: 'programs',
+        label: '02 · Protocols & Reviews',
+        scrollPct: 42,
+        image: '/media/flagships/cptmma-desktop-mid.webp',
+        caption: 'MMA, K1 kickboxing & wrestling tracks paired with verified 5-star athlete proof',
+      },
+      {
+        id: 'canine',
+        label: '03 · CPT Canine K9 Portal',
+        scrollPct: 0,
+        image: '/media/flagships/cptmma-canine.webp',
+        caption: 'Dedicated Melbourne 1-on-1 dog training division with 10-week progress tracker (/canine/)',
+      },
+    ],
+    hotspots: [
+      {
+        x: 74,
+        y: 44,
+        label: 'Application-Only Conversion Card',
+        detail: 'Above-the-fold qualification form capturing committed Melbourne fighters & beginners in 30 seconds.',
+      },
+      {
+        x: 24,
+        y: 20,
+        label: 'Combat ↔ Canine Ecosystem',
+        detail: 'Unified architecture serving both MMA/K1 fight camp and 1-on-1 K9 obedience under one Melbourne brand.',
+      },
+      {
+        x: 82,
+        y: 84,
+        label: 'Interactive CPT AI Concierge',
+        detail: '24/7 embedded training advisor answering K1 rules, Ringwood coaching & trial questions instantly.',
+      },
+    ],
+    quotePreset: {
+      scope: 'UI/UX & Web Design',
+      budgetIndex: 2,
+      label: 'CPT MMA Style — Academy, Coaching & Client Portal',
+    },
+  },
+  {
+    id: 'aeterna',
+    num: '04',
+    name: 'AETERNA Platform',
+    shortName: 'AETERNA',
+    domain: 'aeterna.website',
+    liveUrl: 'https://aeterna.website/',
+    secondaryUrl: 'https://aeterna.website/pqc',
+    secondaryLabel: 'FIPS 203 PQC Shield ↗',
+    industry: 'Deep-Tech & Enterprise',
+    category: 'Enterprise Deep-Tech & PQC Platform',
+    location: 'Australia & European Union',
+    accentHex: '#38bdf8',
+    accentGlow: 'rgba(56, 189, 248, 0.28)',
+    allowIframeSandbox: false,
+    headline: 'Obsidian Deep-Tech Flagship, Rust/Wasm Compute & Post-Quantum Defense',
+    challenge:
+      'Present institutional biophysical simulations and NIST FIPS 203/204 post-quantum security audits (EU DORA / NIS2) with boardroom credibility and zero-latency worldwide delivery.',
+    solution:
+      'Engineered a cinematic obsidian flagship preloading compiled Rust/WebAssembly compute (aeterna_bio_wasm.wasm), GPU-smooth scroll storytelling, bilingual architecture, and hardened edge security headers.',
+    proofQuote:
+      'Demonstrating what our senior engineering studio delivers at the highest tier — custom WebAssembly execution, institutional authority, and sub-second global edge performance.',
+    author: 'AETERNA Technologies',
+    authorRole: 'Sovereign Engineering · Australia & European Union',
+    monogram: 'AE',
+    stack: ['Rust / WebAssembly', 'Obsidian Cinema UI', 'NIST FIPS 203/204', 'Cloudflare Edge', '100/100 Speed'],
+    badgeMetric: '100/100 Speed · Rust/Wasm + PQC',
+    loadSpeed: '< 0.8s Global',
+    lighthouseScore: '100 / 100',
+    metrics: [
+      { value: '100/100', label: 'Edge Architecture' },
+      { value: '< 0.8 sec', label: 'Global Load Time' },
+      { value: 'FIPS 203', label: 'ML-KEM-1024 Shield' },
+      { value: 'Rust/Wasm', label: 'Native Client Compute' },
+    ],
+    media: {
+      desktopHero: '/media/flagships/aeterna-desktop-hero.webp',
+      desktopMid: '/media/flagships/aeterna-desktop-mid.webp',
+      desktopFull: '/media/flagships/aeterna-desktop-full.webp',
+      mobileHero: '/media/flagships/aeterna-mobile-hero.webp',
+      mobileFull: '/media/flagships/aeterna-mobile-full.webp',
+      thumb: '/media/flagships/aeterna-thumb.webp',
+      subview: '/media/flagships/aeterna-pqc.webp',
+      subviewLabel: 'Post-Quantum Shield (/pqc)',
+      videoMp4: '/videos/flagship-aeterna.mp4',
+      videoWebm: '/videos/flagship-aeterna.webm',
+    },
+    chapters: [
+      {
+        id: 'hero',
+        label: '01 · Obsidian Quantum Hero',
+        scrollPct: 0,
+        caption: 'Institutional dark-mode authority engineered for enterprise & clinical decision-makers',
+      },
+      {
+        id: 'compute',
+        label: '02 · Biophysical Cinema & Pillars',
+        scrollPct: 40,
+        image: '/media/flagships/aeterna-desktop-mid.webp',
+        caption: 'Scroll-choreographed deep-tech visual narrative & 4-pillar service architecture',
+      },
+      {
+        id: 'pqc',
+        label: '03 · FIPS 203 PQC Security (/pqc)',
+        scrollPct: 0,
+        image: '/media/flagships/aeterna-pqc.webp',
+        caption: 'NIST FIPS 203/204 post-quantum audit suite for EU DORA & NIS2 compliance (/pqc)',
+      },
+    ],
+    hotspots: [
+      {
+        x: 30,
+        y: 34,
+        label: 'Executive Obsidian Visual System',
+        detail: 'Zero-clutter typography and high-contrast glass surfaces built for institutional buyer conversion.',
+      },
+      {
+        x: 68,
+        y: 22,
+        label: 'Preloaded Rust/Wasm Engine',
+        detail: 'Native aeterna_bio_wasm.wasm binary preloaded in <head> for instant deterministic browser math.',
+      },
+      {
+        x: 50,
+        y: 80,
+        label: 'Post-Quantum Edge Hardening',
+        detail: 'Strict HSTS, NIST FIPS 203/204 defense headers & zero-plugin attack surface on Cloudflare Edge.',
+      },
+    ],
+    quotePreset: {
+      scope: 'Custom Development',
+      budgetIndex: 4,
+      label: 'AETERNA Style — Custom Enterprise Platform & WebAssembly',
+    },
+  },
+];
+
+export interface AgencyComparisonRow {
+  dimension: string;
+  legacyAgency: string;
+  digitalWorldAu: string;
+}
+
+export const AGENCY_VS_LEGACY_ROWS: AgencyComparisonRow[] = [
+  {
+    dimension: 'Launch Timeline',
+    legacyAgency: '10–12 weeks (3-month WordPress & Elementor cycles)',
+    digitalWorldAu: '14 Days average via Overnight AU ↔ EU Sprint Pipeline',
+  },
+  {
+    dimension: 'Mobile PageSpeed (4G)',
+    legacyAgency: '35–58 / 100 — heavy plugins & render-blocking bloat',
+    digitalWorldAu: '95–100 / 100 — sub-second Cloudflare Melbourne & Sydney Edge',
+  },
+  {
+    dimension: 'E-Commerce & POS Ordering',
+    legacyAgency: 'Redirected external Square Online / 28–35% delivery app fees',
+    digitalWorldAu: 'Native Square / Stripe / Apple Pay API + 0% platform commission',
+  },
+  {
+    dimension: '3D, Physics & Custom Engineering',
+    legacyAgency: 'Explicitly excluded ("out of scope") — stock templates only',
+    digitalWorldAu: 'Bespoke Three.js 3D, Canvas Physics & compiled Rust/WebAssembly',
+  },
+  {
+    dimension: 'Ongoing Costs & Ownership',
+    legacyAgency: 'Recurring WP hosting, Elementor Pro licences & agency lock-in',
+    digitalWorldAu: 'Zero plugin licences, fixed AUD milestones & 100% source code IP',
+  },
+];
+
 export interface PortfolioItem {
   id: string;
   title: string;
@@ -248,116 +727,120 @@ export const WEBSITE_TEMPLATES: TemplateBlueprint[] = [
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'anchialo-store-tour',
-    title: 'ANCHIALO Australia — Magnesium Wellness Store',
+    id: 'cevapi-project',
+    title: 'The Ćevapi Project — Queen Victoria Market, Melbourne',
     category: 'Online Store',
     industry: 'E-Commerce',
-    metric: 'Live AU Store • Fast Mobile Checkout',
+    metric: '4.7 ★ (454) · 3D Physics + Rust/Wasm',
     region: 'Melbourne, Australia',
-    image: '/media/showcase/site-anchialo.webp',
-    video: '/videos/tour-anchialo-store.mp4',
-    stack: ['Australian Online Store', 'Mobile Checkout', 'Google SEO'],
+    image: '/media/flagships/cevapi-desktop-hero.webp',
+    video: '/videos/flagship-cevapi.mp4',
+    stack: ['Astro 5 + Svelte 5', 'Interactive Physics', 'Rust / WebAssembly'],
     summary:
-      'High-converting Australian online store showcasing five botanical magnesium formulations, instant dose selection, and Melbourne dispatch checkout.',
-    liveUrl: 'https://anchialo.com',
-    liveDomain: 'anchialo.com',
+      '1970s Balkan street nostalgia & retail flagship at Queen Victoria Market with falling vintage physics, kinetic typography, live Cloudflare trading hours, and sub-second mobile speed.',
+    liveUrl: 'https://thecevapiproject.com.au/',
+    liveDomain: 'thecevapiproject.com.au',
+    isConcept: false,
+  },
+  {
+    id: 'origigi-street',
+    title: 'ORIGIGI Street Food — Direct Square POS & 3D Packaging Lab',
+    category: 'Online Store',
+    industry: 'E-Commerce',
+    metric: '0% Delivery Tax · 13 CAD 3D Box Models',
+    region: 'Melbourne, Australia',
+    image: '/media/flagships/origigi-desktop-hero.webp',
+    video: '/videos/flagship-origigi.mp4',
+    stack: ['Square Edge API', 'Three.js 3D PBR', 'AI Venue Concierge'],
+    summary:
+      'Bespoke Prahran Market hospitality commerce platform combining instant 6-panel deck navigation, direct Cloudflare Square checkout, HMAC-SHA256 webhooks, and a 3D PBR packaging lab.',
+    liveUrl: 'https://origigi.digitalworldau.com/',
+    liveDomain: 'origigi.digitalworldau.com',
     isConcept: false,
   },
   {
     id: 'cpt-combat-tour',
-    title: 'CPT MMA Melbourne — Fight Camp & Athlete Portal',
+    title: 'CPT MMA & Canine Melbourne — Dual-Division Athlete Portal',
     category: 'Corporate Website',
     industry: 'Sports & Health',
-    metric: 'Live Melbourne Academy • 0.78s Mobile',
+    metric: 'Live Melbourne Academy · 0.78s Mobile',
     region: 'Melbourne, Australia',
-    image: '/media/showcase/site-cptmma.webp',
-    video: '/videos/tour-cpt-combat.mp4',
-    stack: ['Athlete Intake', 'Course Portal', 'Conversion Funnel'],
+    image: '/media/flagships/cptmma-desktop-hero.webp',
+    video: '/videos/flagship-cptmma.mp4',
+    stack: ['Dual-Division App', '10-Wk K9 Tracker', 'Application Funnel'],
     summary:
-      'High-impact sports academy website for ONE Championship veteran Sotir Kichukov featuring clear coaching programs and a streamlined Melbourne intake funnel.',
-    liveUrl: 'https://cptmma.com',
-    liveDomain: 'cptmma.com',
-    isConcept: false,
-  },
-  {
-    id: 'cpt-canine-tour',
-    title: 'CPT Canine Melbourne — 10-Week K9 Program Portal',
-    category: 'Web App',
-    industry: 'Sports & Health',
-    metric: 'Interactive 10-Week K9 Tracker',
-    region: 'Melbourne, Australia',
-    image: '/media/showcase/poster-cpt-canine.webp',
-    video: '/videos/tour-cpt-canine.mp4',
-    stack: ['Program Switcher', 'Progress Tracker', 'Lead Intake'],
-    summary:
-      'Dedicated canine behavioral training portal with a step-by-step 10-week client progress checklist, downloadable training guides, and booking intake.',
-    liveUrl: 'https://cptmma.com',
+      'High-impact sports academy website for ONE Championship veteran Sotir Kichukov pairing Combat MMA coaching protocols with an interactive 10-week K9 Canine Training portal.',
+    liveUrl: 'https://cptmma.com/',
     liveDomain: 'cptmma.com',
     isConcept: false,
   },
   {
     id: 'aeterna-platform',
-    title: 'AETERNA — Interactive 3D Digital Flagship',
+    title: 'AETERNA — Deep-Tech Flagship & Post-Quantum Sovereignty',
     category: 'Web App',
     industry: 'Corporate & B2B',
-    metric: 'Instant Load • Interactive Motion',
-    region: 'International',
-    image: '/media/showcase/site-aeterna.webp',
-    video: '/videos/case-aeterna.mp4',
-    stack: ['Flagship Experience', 'Smooth 60 FPS Motion', 'Global Speed'],
+    metric: '100/100 Speed · Rust/Wasm + FIPS 203',
+    region: 'Australia & EU',
+    image: '/media/flagships/aeterna-desktop-hero.webp',
+    video: '/videos/flagship-aeterna.mp4',
+    stack: ['Rust / WebAssembly', 'Obsidian Cinema UI', 'NIST FIPS 203 PQC'],
     summary:
-      'High-impact interactive flagship platform built for instant loading, modern dark visual authority, and seamless desktop/mobile navigation.',
-    liveUrl: 'https://aeterna.website',
+      'Institutional deep-tech flagship preloading compiled Rust/WebAssembly compute, obsidian visual storytelling, and NIST FIPS 203/204 post-quantum security architecture.',
+    liveUrl: 'https://aeterna.website/',
     liveDomain: 'aeterna.website',
-    isConcept: false,
-  },
-  {
-    id: 'cevapi-project',
-    title: 'The Ćevapi Project · ORIGIGI — Queen Victoria Market',
-    category: 'Online Store',
-    industry: 'E-Commerce',
-    metric: '4.7 ★ (454) • 3D + Rust/Wasm Hub',
-    region: 'Melbourne, Australia',
-    image: '/media/showcase/site-cevapi.webp',
-    video: '/videos/tour-cevapi.mp4',
-    stack: ['Astro 5 + Svelte 5', 'Three.js 3D Stage', 'Rust / WebAssembly'],
-    summary:
-      'Editorial nostalgia & retail/wholesale hub for Goran Kapetanovic at Queen Victoria Market, featuring custom SVG branding, continuous falling 3D ORIGIGI Tetra Pak pyramids, and atomic AUD checkout math.',
-    liveUrl: 'https://cevapi.digitalworldau.com',
-    liveDomain: 'cevapi.digitalworldau.com',
     isConcept: false,
   },
 ];
 
 export const CASE_STUDIES = [
   {
-    tag: 'Live Australian Online Store',
-    client: 'ANCHIALO Australia (anchialo.com)',
-    liveUrl: 'https://anchialo.com',
-    liveDomain: 'anchialo.com',
-    video: '/videos/case-anchialo.mp4',
-    poster: '/media/showcase/poster-anchialo-hero.webp',
-    headline: 'Launching Australia’s Lake Pomorie Magnesium Gel & Oil recovery store with Melbourne dispatch',
+    tag: 'Live Melbourne Hospitality Flagship',
+    client: 'The Ćevapi Project (thecevapiproject.com.au)',
+    liveUrl: 'https://thecevapiproject.com.au/',
+    liveDomain: 'thecevapiproject.com.au',
+    video: '/videos/flagship-cevapi.mp4',
+    poster: '/media/flagships/cevapi-desktop-hero.webp',
+    headline: '1970s Balkan street nostalgia, interactive vintage physics & sub-second QVM flagship',
     quote:
-      'Engineered from scratch for speed and scientific credibility—showcasing five signature botanical formulations (253.14 g/L Magnesium Chloride & 70.36 g/L Magnesium Sulfate) dispatched directly from Melbourne for athletes and clinics.',
-    author: 'ANCHIALO Australia',
-    role: 'Official Australian Store — Melbourne, VIC',
-    avatar: '/media/brands/anchialo-brand.webp',
-    monogram: 'AN',
+      'Engineered from scratch with custom neon SVG branding, interactive falling vintage objects, live Queen Victoria Market trading hours on Cloudflare Workers, and 0.001 CLS mobile delivery.',
+    author: 'The Ćevapi Project',
+    role: 'Queen Victoria Market Flagship — Melbourne, VIC',
+    avatar: '',
+    monogram: 'TC',
     stats: [
-      { label: 'MgCl₂ Formula', value: '253 g/L' },
-      { label: 'Product Line', value: '5 Blends' },
-      { label: 'Page Speed', value: '100/100' },
+      { label: 'Google Rating', value: '4.7 ★ (454)' },
+      { label: 'Mobile FCP', value: '0.9 sec' },
+      { label: 'Architecture', value: '3D + Wasm' },
+    ],
+  },
+  {
+    tag: 'Live Melbourne Direct Commerce & 3D Lab',
+    client: 'ORIGIGI Street Food (origigi.digitalworldau.com)',
+    liveUrl: 'https://origigi.digitalworldau.com/',
+    liveDomain: 'origigi.digitalworldau.com',
+    video: '/videos/flagship-origigi.mp4',
+    poster: '/media/flagships/origigi-desktop-hero.webp',
+    headline: 'Direct Square POS ordering, AI concierge & 1:1 Three.js 3D packaging studio',
+    quote:
+      'Built in days rather than a 12-week WordPress build — routing orders directly to Square POS with zero 30% app commissions, HMAC-SHA256 webhook integrity, and 13 interactive 3D packaging models.',
+    author: 'ORIGIGI Street Food',
+    role: 'Prahran Market Hospitality — Melbourne, VIC',
+    avatar: '',
+    monogram: 'OR',
+    stats: [
+      { label: 'App Commission', value: '0% Direct' },
+      { label: '3D Studio', value: '13 Models' },
+      { label: 'Build Speed', value: '14 Days' },
     ],
   },
   {
     tag: 'Live Melbourne Sports Platform',
-    client: 'CPT MMA Melbourne (cptmma.com)',
-    liveUrl: 'https://cptmma.com',
+    client: 'CPT MMA & Canine Melbourne (cptmma.com)',
+    liveUrl: 'https://cptmma.com/',
     liveDomain: 'cptmma.com',
-    video: '/videos/case-cptmma.mp4',
-    poster: '/media/showcase/poster-cpt-combat.webp',
-    headline: 'High-impact fight protocols & private application platform for ONE Championship veteran Sotir Kichukov',
+    video: '/videos/flagship-cptmma.mp4',
+    poster: '/media/flagships/cptmma-desktop-hero.webp',
+    headline: 'High-impact fight protocols, private application intake & 10-week K9 client portal',
     quote:
       'Every frame carries the discipline of a real fight camp. The dark video architecture, clear training protocols, and streamlined application funnel keep our Melbourne small-group and 1-on-1 coaching rosters filled with committed athletes.',
     author: 'Sotir Kichukov',
@@ -367,67 +850,27 @@ export const CASE_STUDIES = [
     stats: [
       { label: 'Head Coach', value: 'ONE Vet' },
       { label: 'Mobile Load', value: '0.78 sec' },
-      { label: 'Intake Model', value: 'Application' },
+      { label: 'Ecosystem', value: 'MMA + K9' },
     ],
   },
   {
-    tag: 'Live Dual-Division K9 Portal',
-    client: 'CPT Canine Personal Training (cptmma.com)',
-    liveUrl: 'https://cptmma.com',
-    liveDomain: 'cptmma.com',
-    video: '/videos/tour-cpt-canine.mp4',
-    poster: '/media/showcase/poster-cpt-canine.webp',
-    headline: 'Dual-Division Platform with an Interactive 10-Week K9 Progress Tracker & Client Portal',
-    quote:
-      'Built seamlessly inside the CPT Melbourne ecosystem—owners switch straight into CPT Canine Personal Training to follow a 10-week behavioral progression checklist, manual PDFs, and private application intake.',
-    author: 'CPT Canine Division',
-    role: 'Behavioral & Obedience Division — Melbourne, VIC',
-    avatar: '/media/brands/canine-seal.webp',
-    monogram: 'K9',
-    stats: [
-      { label: 'Tracker App', value: '10-Week K9' },
-      { label: 'Architecture', value: 'Dual Division' },
-      { label: 'Conversion', value: 'Application' },
-    ],
-  },
-  {
-    tag: 'Live Interactive Flagship',
-    client: 'AETERNA Digital Platform (aeterna.website)',
-    liveUrl: 'https://aeterna.website',
+    tag: 'Live Deep-Tech Flagship',
+    client: 'AETERNA Platform (aeterna.website)',
+    liveUrl: 'https://aeterna.website/',
     liveDomain: 'aeterna.website',
-    video: '/videos/case-aeterna.mp4',
-    poster: '/media/mockup-aeterna.webp',
-    headline: 'High-impact interactive flagship built for instant worldwide speed and visual authority',
+    video: '/videos/flagship-aeterna.mp4',
+    poster: '/media/flagships/aeterna-desktop-hero.webp',
+    headline: 'Obsidian deep-tech flagship powered by Rust/WebAssembly & NIST FIPS 203 PQC defense',
     quote:
-      'Combining bold dark-mode design, smooth interactive motion, and instant mobile speed proves how a premium digital platform commands attention from the very first second.',
+      'Combining cinematic obsidian storytelling, compiled in-browser WebAssembly compute, and sub-second global Cloudflare Edge delivery proves institutional-grade engineering from the very first frame.',
     author: 'AETERNA Technologies',
-    role: 'Flagship Engineering — Australia & EU',
+    role: 'Sovereign Engineering — Australia & EU',
     avatar: '',
     monogram: 'AE',
     stats: [
-      { label: 'Page Speed', value: '100/100' },
-      { label: 'Smooth Motion', value: '60 FPS' },
+      { label: 'Edge Speed', value: '100/100' },
+      { label: 'Security', value: 'FIPS 203' },
       { label: 'Global Load', value: '< 0.8s' },
-    ],
-  },
-  {
-    tag: 'Live Melbourne Brand & Retail Hub',
-    client: 'The Ćevapi Project · ORIGIGI (cevapi.digitalworldau.com)',
-    liveUrl: 'https://cevapi.digitalworldau.com',
-    liveDomain: 'cevapi.digitalworldau.com',
-    video: '/videos/tour-cevapi.mp4',
-    poster: '/media/showcase/site-cevapi.webp',
-    headline: 'Vintage 1970s–80s Balkan street nostalgia, falling 3D ORIGIGI Tetra Pak & Rust/Wasm wholesale hub for Queen Victoria Market',
-    quote:
-      'Engineered around bold burgundy & marigold plastic shine, custom vector SVG wordmarks, continuous 3D falling ORIGIGI Tetra Pak cartons, and a silent Rust/WebAssembly AUD pantry & wholesale ordering engine.',
-    author: 'Goran Kapetanovic',
-    role: 'Founder — The Ćevapi Project · Queen Victoria Market, Melbourne',
-    avatar: '',
-    monogram: 'TC',
-    stats: [
-      { label: 'Google Rating', value: '4.7 ★ (454)' },
-      { label: 'Architecture', value: '3D + Wasm' },
-      { label: 'Location', value: 'QVM MEL' },
     ],
   },
 ];
@@ -550,44 +993,44 @@ export const TESTIMONIALS: ClientTestimonial[] = [
   {
     name: 'Sotir Kichukov',
     role: 'Head Coach & ONE Championship Veteran',
-    company: 'CPT MMA Melbourne',
-    country: 'Australia',
-    avatar: '/media/sotir-kichukov.webp',
-    video: '/videos/case-cptmma.mp4',
+    company: 'CPT MMA & Canine Melbourne',
+    country: 'Melbourne, AU',
+    avatar: '/media/brands/cpt-mark.webp',
+    video: '/videos/flagship-cptmma.mp4',
     monogram: 'CP',
     accent: '#00f5a0',
-    liveUrl: 'https://cptmma.com',
+    liveUrl: 'https://cptmma.com/',
     liveDomain: 'cptmma.com',
     quote:
-      'Digital World AU built cptmma.com with the exact discipline we demand on the mats—instant video playback, razor-sharp fight protocol breakdowns, and an application funnel built for serious Melbourne athletes.',
+      'Digital World AU built cptmma.com with the exact discipline we demand on the mats — sub-second mobile speed, razor-sharp fight protocol breakdowns, and a seamless switch into our 10-week K9 Canine portal.',
   },
   {
-    name: 'ANCHIALO Australia',
-    role: 'Official Australian D2C & Wholesale Store',
-    company: 'anchialo.com (Melbourne, VIC)',
-    country: 'Australia',
-    avatar: '/media/anchialo-gel.webp',
-    video: '/videos/case-anchialo.mp4',
-    monogram: 'AN',
+    name: 'The Ćevapi Project · ORIGIGI',
+    role: 'Queen Victoria Market & Prahran Market Flagships',
+    company: 'Melbourne Hospitality Ecosystem',
+    country: 'Melbourne, AU',
+    avatar: '/media/flagships/cevapi-thumb.webp',
+    video: '/videos/flagship-cevapi.mp4',
+    monogram: 'TC',
+    accent: '#f59e0b',
+    liveUrl: 'https://thecevapiproject.com.au/',
+    liveDomain: 'thecevapiproject.com.au',
+    quote:
+      'Two bespoke Melbourne hospitality flagships built without WordPress bloat — combining interactive falling vintage physics, direct Square POS checkout with 0% delivery app commissions, and a Three.js 3D packaging studio.',
+  },
+  {
+    name: 'AETERNA Technologies',
+    role: 'Deep-Tech Biophysical & Post-Quantum Platform',
+    company: 'aeterna.website (AU & EU)',
+    country: 'AU & EU',
+    avatar: '/media/flagships/aeterna-thumb.webp',
+    video: '/videos/flagship-aeterna.mp4',
+    monogram: 'AE',
     accent: '#38bdf8',
-    liveUrl: 'https://anchialo.com',
-    liveDomain: 'anchialo.com',
+    liveUrl: 'https://aeterna.website/',
+    liveDomain: 'aeterna.website',
     quote:
-      'From Lake Pomorie wellness storytelling to effortless mobile checkout for our 253 g/L Magnesium Gel and Oil collection, anchialo.com delivers a seamless Australian shopping experience.',
-  },
-  {
-    name: 'CPT Canine Division',
-    role: 'Behavioral & Obedience Training',
-    company: 'CPT Canine Personal Training Melbourne',
-    country: 'Australia',
-    avatar: '/media/brands/canine-seal.webp',
-    video: '/videos/tour-cpt-canine.mp4',
-    monogram: 'K9',
-    accent: '#10b981',
-    liveUrl: 'https://cptmma.com',
-    liveDomain: 'cptmma.com',
-    quote:
-      'Our dual-division switcher and 10-week canine training portal give Melbourne dog owners a structured weekly roadmap, PDF guides, and private intake right inside cptmma.com.',
+      'Compiled Rust/WebAssembly compute, NIST FIPS 203 post-quantum defense headers, and cinematic obsidian UX running at 100/100 edge speed worldwide — proof our team builds far beyond standard templates.',
   },
 ];
 

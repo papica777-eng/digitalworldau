@@ -17,6 +17,12 @@ export interface AgencyWasmExports {
     byteSize: number
   ): number;
   compute_inquiry_ref(nameLen: number, emailHash: number, budgetTier: number, salt: number): number;
+  three_year_savings_aud_cents(
+    monthlyOnlineOrdersCents: bigint,
+    legacyCommissionBps: number,
+    legacyMonthlyRetainerCents: bigint,
+    sovereignMonthlyCareCents: bigint
+  ): bigint;
 }
 
 let wasmPromise: Promise<AgencyWasmExports | null> | null = null;
@@ -68,6 +74,30 @@ export async function projectMonthlyRoiCents(
     return Number(wasm.roi_projection_cents(monthlyVisitors, convBps, BigInt(aovCents)));
   }
   return Math.floor((monthlyVisitors * convBps * aovCents + 5000) / 10000);
+}
+
+export async function projectThreeYearSavingsAudCents(
+  monthlyOnlineOrdersCents: number,
+  legacyCommissionBps: number,
+  legacyMonthlyRetainerCents: number,
+  sovereignMonthlyCareCents: number
+): Promise<number> {
+  const wasm = await getAgencyWasm();
+  if (wasm?.three_year_savings_aud_cents) {
+    return Number(
+      wasm.three_year_savings_aud_cents(
+        BigInt(Math.max(0, Math.round(monthlyOnlineOrdersCents))),
+        Math.max(0, Math.min(10000, Math.round(legacyCommissionBps))),
+        BigInt(Math.max(0, Math.round(legacyMonthlyRetainerCents))),
+        BigInt(Math.max(0, Math.round(sovereignMonthlyCareCents)))
+      )
+    );
+  }
+  const monthlyCommission = Math.floor(
+    (monthlyOnlineOrdersCents * Math.min(10000, Math.max(0, legacyCommissionBps)) + 5000) / 10000
+  );
+  const delta = Math.max(0, monthlyCommission + legacyMonthlyRetainerCents - sovereignMonthlyCareCents);
+  return delta * 36;
 }
 
 export type UploadKind = 'invalid' | 'pdf' | 'png' | 'jpg' | 'doc';

@@ -266,11 +266,37 @@
       setTimeout(() => auditEmailInputEl?.focus(), 320);
     };
 
+    const onFlagshipSelect = (ev: Event) => {
+      const detail = (ev as CustomEvent<{
+        name?: string;
+        domain?: string;
+        scope?: string;
+        budgetIndex?: number;
+        label?: string;
+      }>).detail;
+      if (!detail?.name) return;
+      formMode = 'quote';
+      if (typeof detail.budgetIndex === 'number' && detail.budgetIndex >= 0 && detail.budgetIndex < BUDGET_TIERS.length) {
+        budgetIndex = detail.budgetIndex;
+      }
+      if (detail.scope && !selectedScopes.includes(detail.scope)) {
+        selectedScopes = [detail.scope, ...selectedScopes];
+      }
+      const refLine = `Flagship reference: ${detail.label || detail.name} (${detail.domain || ''})`;
+      if (!message.includes(detail.name)) {
+        message = message.trim() ? `${refLine}\n${message}` : `${refLine}\n`;
+      }
+      submittedRef = '';
+      formError = '';
+    };
+
     window.addEventListener('dw:select-template', onTemplateSelect);
+    window.addEventListener('dw:select-flagship', onFlagshipSelect);
     window.addEventListener('dw:preset-audit-url', onPresetAuditUrl);
     document.addEventListener('click', onDocumentClick);
     return () => {
       window.removeEventListener('dw:select-template', onTemplateSelect);
+      window.removeEventListener('dw:select-flagship', onFlagshipSelect);
       window.removeEventListener('dw:preset-audit-url', onPresetAuditUrl);
       document.removeEventListener('click', onDocumentClick);
     };

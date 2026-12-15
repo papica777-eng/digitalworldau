@@ -157,6 +157,33 @@ pub extern "C" fn compute_inquiry_ref(
     h
 }
 
+/// Computes deterministic 36-month AUD cents saved vs a legacy agency/WordPress
+/// stack + third-party commission drag (integer-atomic, zero floating-point drift).
+/// - `monthly_online_orders_cents`: monthly digital order volume in AUD cents
+/// - `legacy_commission_bps`: third-party platform fee in bps (e.g. 2800 = 28.00%)
+/// - `legacy_monthly_retainer_cents`: legacy WP hosting + plugins + retainer per month in AUD cents
+/// - `sovereign_monthly_care_cents`: optional managed care per month in AUD cents
+#[unsafe(no_mangle)]
+pub extern "C" fn three_year_savings_aud_cents(
+    monthly_online_orders_cents: u64,
+    legacy_commission_bps: u32,
+    legacy_monthly_retainer_cents: u64,
+    sovereign_monthly_care_cents: u64,
+) -> u64 {
+    let clamped_bps = if legacy_commission_bps > 10_000 {
+        10_000
+    } else {
+        legacy_commission_bps
+    } as u64;
+    let monthly_commission_leak = monthly_online_orders_cents
+        .saturating_mul(clamped_bps)
+        .saturating_add(5_000)
+        / 10_000;
+    let legacy_monthly_total = monthly_commission_leak.saturating_add(legacy_monthly_retainer_cents);
+    let monthly_delta = legacy_monthly_total.saturating_sub(sovereign_monthly_care_cents);
+    monthly_delta.saturating_mul(36)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -173,6 +200,14 @@ mod tests {
         assert_eq!(convert_eur_cents_to_aud_cents(200_000, 16_500), 330_000);
         // 50,000 visitors * 3.00% (300 bps) = 1,500 orders * $120.00 (12_000 cents) = 18_000_000 cents ($180,000)
         assert_eq!(roi_projection_cents(50_000, 300, 12_000), 18_000_000);
+    }
+
+    #[test]
+    fn test_three_year_savings_aud_cents() {
+        // A$8,000/mo orders * 25% commission (A$2,000) + A$350 WP upkeep - A$199 care = A$2,151/mo * 36 = A$77,436
+        let saved = three_year_savings_aud_cents(800_000, 2_500, 35_000, 19_900);
+        assert_eq!(saved, 7_743_600);
+        assert_eq!(three_year_savings_aud_cents(0, 2_500, 10_000, 20_000), 0);
     }
 
     #[test]

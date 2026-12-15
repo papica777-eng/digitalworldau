@@ -2,7 +2,7 @@
 import '../styles/main.scss';
 import CookieBanner from '../components/CookieBanner.svelte';
 import FluidBackground from '../components/FluidBackground.svelte';
-import { FAQ_ITEMS, SERVICES_BENTO } from '../data/agencyData';
+import { FAQ_ITEMS, FLAGSHIP_PROJECTS, SERVICES_BENTO } from '../data/agencyData';
 
 interface Props {
   title?: string;
@@ -130,9 +130,10 @@ const graph: Record<string, unknown>[] = [
     sameAs: [
       'https://www.facebook.com/1477620792106621',
       'https://github.com/papica777-eng/digitalworldau',
-      'https://anchialo.com',
-      'https://cptmma.com',
-      'https://aeterna.website',
+      'https://thecevapiproject.com.au/',
+      'https://origigi.digitalworldau.com/',
+      'https://cptmma.com/',
+      'https://aeterna.website/',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -165,6 +166,22 @@ const graph: Record<string, unknown>[] = [
 ];
 
 if (pageType === 'home') {
+  graph.push({
+    '@type': 'ItemList',
+    name: 'Digital World AU Live Flagship Portfolio',
+    itemListElement: FLAGSHIP_PROJECTS.map((proj, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: proj.name,
+        url: proj.liveUrl,
+        description: proj.headline,
+        creator: { '@id': 'https://digitalworldau.com/#organization' },
+        keywords: proj.stack.join(', '),
+      },
+    })),
+  });
   graph.push({
     '@type': 'FAQPage',
     mainEntity: FAQ_ITEMS.map((item) => ({
@@ -207,6 +224,9 @@ const structuredData = {
     />
     <link rel="preload" href="/fonts/font-36.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/font-15.woff2" as="font" type="font/woff2" crossorigin />
+    {pageType === 'home' && (
+      <link rel="preload" href="/media/flagships/cevapi-desktop-hero.webp" as="image" type="image/webp" fetchpriority="high" />
+    )}
     <meta name="theme-color" content="#000000" />
     <meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
     <meta property="og:site_name" content="Digital World AU" />

@@ -10,6 +10,7 @@
 
 .section {
   padding-block: $section-pad-y;
+  scroll-margin-top: 96px;
   position: relative;
 
   &:not(#top)::before {

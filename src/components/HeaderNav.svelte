@@ -97,7 +97,7 @@
           {/if}
         </div>
 
-        <a href="/#projects" class="nav-link">Projects</a>
+        <a href="/#projects" class="nav-link">Portfolio</a>
         <a href="/#pricing" class="nav-link">Pricing</a>
         <a href="/free-website-audit/" class="nav-link">Free Audit</a>
         <a href="/#blog" class="nav-link">Blog</a>
@@ -149,7 +149,7 @@
             <a href="/website-speed-optimisation-australia/" onclick={closeAll}>A$750 Speed Sprint</a>
           </div>
         </div>
-        <a href="/#projects" class="mobile-link" onclick={closeAll}>Projects</a>
+        <a href="/#projects" class="mobile-link" onclick={closeAll}>Live Portfolio</a>
         <a href="/#pricing" class="mobile-link" onclick={closeAll}>AUD Pricing</a>
         <a href="/#about" class="mobile-link" onclick={closeAll}>About &amp; FAQ</a>
         <a href="/#blog" class="mobile-link" onclick={closeAll}>Blog</a>
