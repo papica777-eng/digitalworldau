@@ -115,6 +115,16 @@
           onclick={() => inspectInShowroom(activeProject.id)}
           aria-label={`Inspect ${activeProject.name} interactive case study`}
         >
+          <img
+            src={activeProject.media.desktopHero}
+            alt=""
+            aria-hidden="true"
+            class="viewport-poster-underlay"
+            width="1280"
+            height="800"
+            loading="eager"
+            decoding="async"
+          />
           {#key activeProject.id}
             <video
               bind:this={videoEl}
@@ -150,7 +160,7 @@
       </div>
     </div>
 
-    <!-- Overlapping Titanium iPhone 16 Pro Frame (Live Real Mobile Scroll!) -->
+    <!-- Overlapping Titanium iPhone 16 Pro Frame (Zero-Blank Crossfade + Exact-Bounds Scroll) -->
     <button
       type="button"
       class="iphone-shell"
@@ -159,17 +169,16 @@
     >
       <div class="iphone-island" aria-hidden="true"></div>
       <div class="iphone-screen">
-        {#key activeProject.id}
+        {#each FLAGSHIP_PROJECTS as proj, idx (proj.id)}
           <img
-            src={activeProject.media.mobileFull}
-            alt={`${activeProject.name} live responsive mobile view`}
+            src={proj.media.mobileFull}
+            alt={`${proj.name} live responsive mobile view`}
             class="iphone-glide-img"
-            width="540"
-            height="1400"
+            class:is-active={activeIdx === idx}
             loading="eager"
             decoding="async"
           />
-        {/key}
+        {/each}
         <div class="iphone-tag">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>Mobile {activeProject.lighthouseScore}</span>
@@ -207,13 +216,13 @@
 
   @keyframes mobileSmoothGlide {
     0%, 10% {
-      transform: translate3d(0, 0, 0);
+      object-position: 50% 0%;
     }
-    55%, 65% {
-      transform: translate3d(0, calc(-100% + 260px), 0);
+    52%, 62% {
+      object-position: 50% 100%;
     }
     100% {
-      transform: translate3d(0, 0, 0);
+      object-position: 50% 0%;
     }
   }
 
@@ -372,7 +381,20 @@
     }
   }
 
+  .viewport-poster-underlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    z-index: 0;
+  }
+
   .viewport-video {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -383,12 +405,14 @@
   .viewport-glass-sheen {
     position: absolute;
     inset: 0;
+    z-index: 2;
     background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%);
     pointer-events: none;
   }
 
   .viewport-hud {
     position: absolute;
+    z-index: 3;
     left: 0.7rem;
     right: clamp(7.4rem, 26%, 11rem);
     bottom: 0.7rem;
@@ -506,14 +530,25 @@
   }
 
   .iphone-glide-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
     display: block;
-    will-change: transform;
-    animation: mobileSmoothGlide 14s ease-in-out infinite;
+    opacity: 0;
+    transition: opacity 420ms ease;
+    pointer-events: none;
+
+    &.is-active {
+      opacity: 1;
+      z-index: 1;
+      animation: mobileSmoothGlide 16s ease-in-out infinite;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      animation: none;
+      animation: none !important;
     }
   }
 

@@ -100,7 +100,7 @@
         <a href="/#projects" class="nav-link">Portfolio</a>
         <a href="/#pricing" class="nav-link">Pricing</a>
         <a href="/free-website-audit/" class="nav-link">Free Audit</a>
-        <a href="/#blog" class="nav-link">Blog</a>
+        <a href="/blog/" class="nav-link">Blog</a>
         <a href="/#contact" class="nav-link">Contact</a>
       </nav>
 
@@ -152,7 +152,7 @@
         <a href="/#projects" class="mobile-link" onclick={closeAll}>Live Portfolio</a>
         <a href="/#pricing" class="mobile-link" onclick={closeAll}>AUD Pricing</a>
         <a href="/#about" class="mobile-link" onclick={closeAll}>About &amp; FAQ</a>
-        <a href="/#blog" class="mobile-link" onclick={closeAll}>Blog</a>
+        <a href="/blog/" class="mobile-link" onclick={closeAll}>Blog</a>
         <a href="/#contact" class="mobile-link" onclick={closeAll}>Contact</a>
         <a href="/#contact" data-preset-quote class="cobalt-quote-cta mobile-cta" onclick={closeAll}>
           <span>Get a Quote</span>

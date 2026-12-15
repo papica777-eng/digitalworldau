@@ -483,33 +483,32 @@ async function main() {
       await sleep(700);
       await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-desktop-theater.png'));
 
-      // Click ORIGIGI command card & switch to Split Sync + X-Ray to test interactive UI!
+      // Click ORIGIGI command card to verify exact height balance (zero left void!)
       await cdp.evalJs(`(() => {
         const cards = Array.from(document.querySelectorAll('.command-card'));
         cards[1]?.click();
-        const btns = Array.from(document.querySelectorAll('.tool-btn'));
-        btns.find((b) => /Split Sync/i.test(b.textContent || ''))?.click();
-        btns.find((b) => /X-Ray/i.test(b.textContent || ''))?.click();
+        document.querySelector('.studio-theater')?.scrollIntoView({ behavior: 'instant', block: 'center' });
       })()`);
       await sleep(900);
-      await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-desktop-origigi-xray.png'));
+      await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-desktop-origigi-balanced.png'));
 
-      // Scroll to Bento Grid
-      await cdp.evalJs(`document.querySelector('.flagship-bento-grid')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
-      await sleep(700);
-      await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-desktop-bento.png'));
+      // Click AETERNA + Split Sync to verify iPhone dense scroll (zero blank screen!)
+      await cdp.evalJs(`(() => {
+        const cards = Array.from(document.querySelectorAll('.command-card'));
+        cards[3]?.click();
+        const btns = Array.from(document.querySelectorAll('.tool-btn'));
+        btns.find((b) => /Split Sync/i.test(b.textContent || ''))?.click();
+      })()`);
+      await sleep(900);
+      await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-desktop-aeterna-split.png'));
 
-      // Scroll to AU Advantage comparison matrix
-      await cdp.evalJs(`document.querySelector('.au-advantage-frame')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
-      await sleep(700);
-      await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-desktop-compare.png'));
+      // Measure total page height
+      const pageHeight = await cdp.evalJs(`document.documentElement.scrollHeight`);
+      console.log(`TOTAL_PAGE_HEIGHT_DESKTOP=${pageHeight}px`);
 
       // Mobile QA
       await openPage(cdp, QA_URL, 390, 844, true, 3000);
       await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-mobile-hero.png'));
-      await cdp.evalJs(`document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })`);
-      await sleep(700);
-      await saveShot(cdp, path.join(QA_OUT_DIR, 'qa-mobile-theater.png'));
       console.log('QA_VISUAL_COMPLETE');
       return;
     }
