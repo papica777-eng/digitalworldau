@@ -438,6 +438,172 @@ async function captureStandardSite(cdp, cfg) {
   }
 }
 
+async function captureAeterna(cdp) {
+  console.log('\n=== Capturing AETERNA LIVE SCENES (https://aeterna.website/) ===');
+
+  // --- DESKTOP (1440x900) ---
+  await openPage(cdp, 'https://aeterna.website/', 1440, 900, false, 5200);
+  // Wait specifically for HeroWebGLStage (28,000 moving silk mesh particles) to be ready
+  const deskHeroReady = await cdp
+    .evalJs(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let i = 0; i < 16; i++) {
+        if (document.querySelector('.hero-webgl-stage.is-ready')) return true;
+        await sleep(300);
+      }
+      return false;
+    })()`)
+    .catch(() => false);
+  console.log(`  [aeterna-desktop] heroWebGLReady=${deskHeroReady}`);
+
+  // 1. Capture live real-time hero frames (moving silk ribbon mesh!) + hero PNG
+  const heroPng = path.join(OUT_DIR, 'aeterna-desktop-hero.png');
+  await saveShot(cdp, heroPng);
+  pngToWebp(heroPng, path.join(OUT_DIR, 'aeterna-desktop-hero.webp'), 1440, 86);
+  pngToWebp(heroPng, path.join(OUT_DIR, 'aeterna-thumb.webp'), 720, 84);
+
+  // 2. Capture Organoid (Service 01)
+  await cdp.evalJs(`document.getElementById('service-01-oncology')?.scrollIntoView({ behavior: 'instant' })`);
+  await sleep(1600);
+  const organoidPng = path.join(OUT_DIR, 'aeterna-desktop-organoid.png');
+  await saveShot(cdp, organoidPng);
+
+  // 3. Scroll INTO Oncology Apoptosis 0h->168h so GpuDirector renders the living organism!
+  await cdp.evalJs(`(() => {
+    const el = document.getElementById('oncology-scroll-sim');
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top + 650);
+    }
+  })()`);
+  await sleep(2600);
+  const cellPng = path.join(OUT_DIR, 'aeterna-desktop-cell.png');
+  await saveShot(cdp, cellPng);
+  pngToWebp(cellPng, path.join(OUT_DIR, 'aeterna-desktop-mid.webp'), 1280, 84);
+
+  // 4. Scroll directly onto .bio-stage-card so AeternaBioEngine loads Rust/Wasm + 3D Cryo-Glass + Ribbon + Ball-and-Stick!
+  await cdp.evalJs(`document.querySelector('#molecular-studio .bio-stage-card')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
+  await sleep(4600);
+  // Click Dock Therapeutic Ligand so Ball-and-Stick MRTX1133 sits inside Switch-II with Cyan H-Bonds & BOUND HUD
+  const dockVerify = await cdp
+    .evalJs(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const dockBtn = document.querySelector('#molecular-studio .bio-dock-btn');
+      const hudBefore = document.querySelector('#molecular-studio .bio-hud-tr')?.textContent?.replace(/\\s+/g, ' ').trim() || '';
+      dockBtn?.click();
+      await sleep(1400);
+      const hudDocked = document.querySelector('#molecular-studio .bio-hud-tr')?.textContent?.replace(/\\s+/g, ' ').trim() || '';
+      const footerTitle = document.querySelector('#molecular-studio .bio-hud-bl strong')?.textContent?.trim() || '';
+      return { hudBefore, hudDocked, footerTitle };
+    })()`)
+    .catch(() => null);
+  console.log('  [aeterna-bio-verify]', JSON.stringify(dockVerify));
+
+  const molPng = path.join(OUT_DIR, 'aeterna-desktop-genome.png');
+  await saveShot(cdp, molPng);
+  pngToWebp(molPng, path.join(OUT_DIR, 'aeterna-genome.webp'), 1280, 86);
+
+  // Also capture QA proof of Ribbon Only + Entropy / B-Factor + Slider live HUD math
+  fs.mkdirSync(QA_OUT_DIR, { recursive: true });
+  fs.copyFileSync(molPng, path.join(QA_OUT_DIR, 'aeterna-cryoglass-bound.png'));
+  const lensVerify = await cdp
+    .evalJs(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const btns = Array.from(document.querySelectorAll('#molecular-studio .bio-lens-btn'));
+      btns.find((b) => /Entropy/i.test(b.textContent || ''))?.click();
+      btns.find((b) => /Ribbon Only/i.test(b.textContent || ''))?.click();
+      await sleep(900);
+      const hudRibbonEntropy = document.querySelector('#molecular-studio .bio-hud-tr')?.textContent?.replace(/\\s+/g, ' ').trim() || '';
+      return { hudRibbonEntropy };
+    })()`)
+    .catch(() => null);
+  console.log('  [aeterna-lens-verify]', JSON.stringify(lensVerify));
+  await saveShot(cdp, path.join(QA_OUT_DIR, 'aeterna-ribbon-entropy.png'));
+
+  // Verify live Thermal Bath slider coupling -> ||T_Theta|| & Stability Index
+  const sliderVerify = await cdp
+    .evalJs(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const sliders = Array.from(document.querySelectorAll('#molecular-studio input[type="range"]'));
+      const tempSlider = sliders[0];
+      const before = document.querySelector('#molecular-studio .bio-hud-tr')?.textContent?.replace(/\\s+/g, ' ').trim() || '';
+      if (tempSlider) {
+        tempSlider.value = '348';
+        tempSlider.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      await sleep(300);
+      const after = document.querySelector('#molecular-studio .bio-hud-tr')?.textContent?.replace(/\\s+/g, ' ').trim() || '';
+      return { before, after };
+    })()`)
+    .catch(() => null);
+  console.log('  [aeterna-slider-verify]', JSON.stringify(sliderVerify));
+
+  // 5. PQC Shield subview
+  await openPage(cdp, 'https://aeterna.website/pqc', 1440, 900, false, 4000);
+  const pqcPng = path.join(OUT_DIR, 'aeterna-pqc.png');
+  await saveShot(cdp, pqcPng);
+  pngToWebp(pqcPng, path.join(OUT_DIR, 'aeterna-pqc.webp'), 1280, 84);
+
+  // Stitch Desktop Full: Moving Mesh DNA Hero + Living Cell Organism + 3D Genome Studio + PQC Shield
+  const fullPng = path.join(OUT_DIR, 'aeterna-desktop-full.png');
+  vstackPngs([heroPng, cellPng, molPng, pqcPng], fullPng);
+  pngToWebp(fullPng, path.join(OUT_DIR, 'aeterna-desktop-full.webp'), 1280, 82);
+  buildScrollTourVideo(fullPng, 'flagship-aeterna');
+
+  // --- MOBILE (390x844 @ 2x Retina) — CAPTURE EVERY LIVE SECTION IN VIEWPORT ---
+  await openPage(cdp, 'https://aeterna.website/', 390, 844, true, 5200);
+  const mobHeroReady = await cdp
+    .evalJs(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let i = 0; i < 16; i++) {
+        if (document.querySelector('.hero-webgl-stage.is-ready')) return true;
+        await sleep(300);
+      }
+      return false;
+    })()`)
+    .catch(() => false);
+  console.log(`  [aeterna-mobile] heroWebGLReady=${mobHeroReady}`);
+
+  const mHeroPng = path.join(OUT_DIR, 'aeterna-mobile-hero.png');
+  await saveShot(cdp, mHeroPng);
+  pngToWebp(mHeroPng, path.join(OUT_DIR, 'aeterna-mobile-hero.webp'), 540, 85);
+
+  await cdp.evalJs(`document.getElementById('service-01-oncology')?.scrollIntoView({ behavior: 'instant' })`);
+  await sleep(1800);
+  const mOrgPng = path.join(OUT_DIR, 'aeterna-mobile-organoid.png');
+  await saveShot(cdp, mOrgPng);
+
+  await cdp.evalJs(`(() => {
+    const el = document.getElementById('oncology-scroll-sim');
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top + 550);
+    }
+  })()`);
+  await sleep(2800);
+  const mCellPng = path.join(OUT_DIR, 'aeterna-mobile-cell.png');
+  await saveShot(cdp, mCellPng);
+
+  await cdp.evalJs(`document.querySelector('#molecular-studio .bio-stage-card')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
+  await sleep(4600);
+  await cdp.evalJs(`document.querySelector('#molecular-studio .bio-dock-btn')?.click()`).catch(() => {});
+  await sleep(1400);
+  const mMolPng = path.join(OUT_DIR, 'aeterna-mobile-genome.png');
+  await saveShot(cdp, mMolPng);
+  fs.copyFileSync(mHeroPng, path.join(QA_OUT_DIR, 'aeterna-mobile-hero.png'));
+  fs.copyFileSync(mCellPng, path.join(QA_OUT_DIR, 'aeterna-mobile-cell.png'));
+  fs.copyFileSync(mMolPng, path.join(QA_OUT_DIR, 'aeterna-mobile-genome.png'));
+
+  // Stitch Mobile Full: Hero + Organoid + Living Cell Apoptosis + 3D Genome Studio
+  const mFullPng = path.join(OUT_DIR, 'aeterna-mobile-full.png');
+  vstackPngs([mHeroPng, mOrgPng, mCellPng, mMolPng], mFullPng);
+  pngToWebp(mFullPng, path.join(OUT_DIR, 'aeterna-mobile-full.webp'), 540, 82);
+
+  for (const f of [heroPng, organoidPng, cellPng, molPng, pqcPng, fullPng, mHeroPng, mOrgPng, mCellPng, mMolPng, mFullPng]) {
+    if (fs.existsSync(f)) fs.unlinkSync(f);
+  }
+}
+
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.mkdirSync(VIDEOS_DIR, { recursive: true });
@@ -531,15 +697,7 @@ async function main() {
       });
     }
     if (!ONLY_IDS || ONLY_IDS.has('aeterna')) {
-      await captureStandardSite(cdp, {
-        id: 'aeterna',
-        url: 'https://aeterna.website/',
-        waitMs: 4200,
-        maxDesktopHeight: 4600,
-        midRatio: 0.36,
-        subviewUrl: 'https://aeterna.website/pqc',
-        subviewName: 'aeterna-pqc',
-      });
+      await captureAeterna(cdp);
     }
 
     console.log('\nDONE: Flagship portfolio media refreshed!');
