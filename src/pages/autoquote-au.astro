@@ -1,0 +1,1487 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import HeaderNav from '../components/HeaderNav.svelte';
+import AutoQuoteRoiCalculator from '../components/AutoQuoteRoiCalculator.svelte';
+import QuoteForm from '../components/QuoteForm.svelte';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const BENCHMARK_STATS = [
+  {
+    value: '91.7%',
+    label: 'Blind Crash Recall',
+    sub: '247 unseen collision & control photos (zero zone hint)',
+  },
+  {
+    value: '0.0%',
+    label: 'Glare False Positives',
+    sub: 'Reflections, wet clearcoat & background cars isolated out',
+  },
+  {
+    value: '7,358+',
+    label: 'Australian Crash Parts',
+    sub: '163 AU makes · 2,047 models · 100% same-make purity',
+  },
+  {
+    value: '< 2 min',
+    label: 'Photo to A4 Tax Quote',
+    sub: 'GST 10%, 42 AU labour times, Xero CSV & Merkle proof',
+  },
+];
+
+const BUYER_TRACKS = [
+  {
+    kicker: '01 · Independent Motor Assessors',
+    title: 'Audit Supplier & Repairer PDFs in One Click',
+    summary:
+      'Drop in any Capricorn or Pentana DMS repair quote PDF. AutoQuote AU parses every line item, cross-checks parts against live Australian OEM & eBay AU market pricing, flags inflated rates, and runs deterministic IAG/NRMA (65% threshold), Suncorp & Allianz write-off checks.',
+    bullets: [
+      '1-Click PDF Quote Auditor with instant AUD savings summary',
+      'Insurer write-off & total-loss threshold engine (IAG, Suncorp, Allianz)',
+      'Tamper-evident FNV-1a / Merkle proof embedded on every A4 report',
+    ],
+    tierTag: 'Recommended: PRO — A$449 / 30 days',
+  },
+  {
+    kicker: '02 · Smash Repairers & Panel Beaters',
+    title: 'Turn Yard Photos Into Ready-to-Send AUD Estimates',
+    summary:
+      'Stop spending 40 minutes chasing part numbers and re-typing spreadsheets after hours. Upload a collision photo to isolate the primary vehicle, auto-map damaged panels, pull same-make AU parts + 42 standard labour times, and export a white-label ATO Tax Invoice or Xero CSV.',
+    bullets: [
+      'Runs on Web + native Windows Desktop app right in your workshop',
+      'Rego / VIN lookup + 163 AU makes & 2,047 models pre-indexed locally',
+      'White-label A4 Estimate, ATO Tax Invoice & Xero Australia CSV export',
+    ],
+    tierTag: 'Recommended: STARTER — A$299 / 30 days',
+  },
+  {
+    kicker: '03 · Not-at-Fault & Fleet Claims Teams',
+    title: 'Standardise Assessing Across Up to 5 Workstations',
+    summary:
+      'Equip your entire assessing or accident-management desk with a single verified quoting workflow, custom dealer CSV / REST pricebook connectors, and court-ready evidence packs that hold up under insurer review.',
+    bullets: [
+      'Up to 1,000 part lookups/week across 5 bound Windows/Web seats',
+      'Unlimited custom B2B supplier REST API & dealer CSV pricebooks',
+      'Priority Melbourne onboarding & direct engineering support',
+    ],
+    tierTag: 'Recommended: TEAM — A$799 / 30 days',
+  },
+];
+
+const PLANS = [
+  {
+    tier: 'TRIAL',
+    name: '2-Hour Preview Trial',
+    price: 'A$0',
+    cadence: '2 active hours from first login',
+    badge: 'No Card Required',
+    highlight: false,
+    ctaLabel: 'Start 2-Hour Trial →',
+    ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD',
+    features: [
+      'Timer starts ONLY when you first sign in (zero wasted time)',
+      '25 part lookups (max 12 results/query) + full Rego/VIN builder',
+      '1 free taste of PDF Quote Auditor & Insurer Write-Off Engine',
+      '1 free taste of Bulk eBay AU Audit & ATO Tax Invoice / Xero CSV',
+      '42 Australian panel & paint labour times built in',
+    ],
+  },
+  {
+    tier: 'STARTER',
+    name: 'Solo Assessor (Starter)',
+    price: 'A$299',
+    cadence: 'per 30 days · Ex-lock-in',
+    badge: 'Workshops',
+    highlight: false,
+    ctaLabel: 'Activate Starter →',
+    ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=STARTER',
+    features: [
+      '150 part lookups per week (rolling 7 days · 1 bound PC)',
+      'Full 163 AU makes · 2,047 models · 7,358+ crash parts',
+      'Live eBay Australia API + Market Benchmarks + 42 AU Labour Times',
+      'Unlimited White-Label A4 Estimate, ATO Tax Invoice & Xero CSV',
+      'Dealer CSV / JSON Pricebook Importer + 1 free PDF Auditor taste',
+    ],
+  },
+  {
+    tier: 'PRO',
+    name: 'High-Volume Assessor (Pro)',
+    price: 'A$449',
+    cadence: 'per 30 days · Most Popular',
+    badge: 'Best ROI for Assessors',
+    highlight: true,
+    ctaLabel: 'Activate Pro →',
+    ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=PRO',
+    features: [
+      '400 part lookups per week (rolling 7 days · 2 bound PCs)',
+      'UNLIMITED 1-Click PDF Quote Auditor (flags overquotes + AUD savings)',
+      'UNLIMITED Insurer Write-Off Engine (IAG/NRMA, Suncorp, Allianz)',
+      'UNLIMITED 1-Click Bulk eBay AU Parts Audit & Xero Australia CSV',
+      'Custom B2B Supplier REST API & Dealer CSV Pricebook Connectors',
+    ],
+  },
+  {
+    tier: 'TEAM',
+    name: 'Workshop & Assessing Team',
+    price: 'A$799',
+    cadence: 'per 30 days · Multi-Seat',
+    badge: 'Multi-Desk & Fleets',
+    highlight: false,
+    ctaLabel: 'Activate Team →',
+    ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=TEAM',
+    features: [
+      '1,000 part lookups per week (rolling 7 days · up to 5 bound PCs)',
+      'UNLIMITED PDF Quote Auditor, Insurer Rules & Bulk eBay AU Audit',
+      'UNLIMITED White-Label ATO Tax Invoices & Xero Australia CSV',
+      'UNLIMITED Custom B2B Supplier REST API & Dealer CSV Slots',
+      'Priority Melbourne Desk Support & Team Onboarding',
+    ],
+  },
+];
+
+const COMPARISON_ROWS = [
+  {
+    capability: 'Photo-to-Panel Triage',
+    legacy: 'Manual panel entry from phone photos; easy to miss hidden ADAS/jig items',
+    autoquote: '3-Stage AI Vision isolates primary vehicle, erases glare & yard cars, maps 21 AU panels',
+  },
+  {
+    capability: 'Supplier PDF Auditing',
+    legacy: 'Line-by-line manual checking in spreadsheets (30–60 mins per quote)',
+    autoquote: '1-Click Capricorn / Pentana PDF parser flags parts overquotes & exact AUD savings',
+  },
+  {
+    capability: 'Australian Parts Database',
+    legacy: 'Scattered phone calls to wreckers, dealers & manual eBay tabs',
+    autoquote: '7,358+ pre-indexed AU parts (163 makes · 2,047 models) + Live eBay AU API',
+  },
+  {
+    capability: 'Insurer Write-Off Rules',
+    legacy: 'Manual mental checks; risk of inconsistent insurer submissions',
+    autoquote: 'Deterministic rules for IAG/NRMA (65% threshold), Suncorp & Allianz built in',
+  },
+  {
+    capability: 'Accounting & Evidence',
+    legacy: 'Re-keying into Xero; plain PDFs without integrity verification',
+    autoquote: '1-Click ATO Tax Invoice, Xero Australia CSV & Merkle-hashed A4 Proof Pack',
+  },
+  {
+    capability: 'Lock-In & Pricing',
+    legacy: '12–24 month enterprise contracts, opaque setup fees & per-quote charges',
+    autoquote: 'Transparent 30-day AUD plans from A$299 + free 2-Hour Trial (no card)',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'How does the free 2-Hour Preview Trial work?',
+    a: 'You receive a signed trial access link immediately—no credit card required. Your 2-hour countdown stays paused in "Waiting 1st Login" state until the exact second you sign in, so you can test AutoQuote AU with a real crash photo or PDF quote whenever you are at your desk.',
+  },
+  {
+    q: 'Does AutoQuote AU run on Windows workshop PCs as well as in the browser?',
+    a: 'Yes. AutoQuote AU is available both as a hosted web cockpit at autoquote.digitalworldau.com and as a standalone Windows Desktop installer with local ONNX neural vision—engineered for fast, reliable quoting on workshop computers.',
+  },
+  {
+    q: 'What stops the AI from hallucinating damage on glossy paint reflections or background cars?',
+    a: 'Every photo passes through a 3-stage pipeline: first, primary vehicle segmentation removes parked yard cars, sheds, and backgrounds (0.0% background leakage in blind testing). Second, specular-free optical filtering suppresses sky glare and wet clearcoat reflections (0.0% confirmed glare false positives). Third, a 3-Zone Confidence Triage separates Clean (<22%), Manual Review (22–40%), and Confirmed (>40%) findings so estimators always stay in full control.',
+  },
+  {
+    q: 'Can I audit third-party repairer or dealer PDF quotes for overcharging?',
+    a: 'Yes. Upload a Capricorn, Pentana DMS, or standard Australian repair estimate PDF into the Quote Auditor. It extracts parts, MPNs, and labour lines, benchmarks them against our Australian OEM/aftermarket catalog and live eBay AU pricing, and highlights exact AUD savings opportunities.',
+  },
+  {
+    q: 'Is AutoQuote AU compliant with Australian GST, ATO Tax Invoices, and Xero?',
+    a: 'Yes. All calculations run in exact integer-cent AUD arithmetic with automatic 10% GST calculation, A$110/hr default (editable) Australian labour rates, white-label A4 ATO Tax Invoice printouts, and 1-click Xero Australia CSV export.',
+  },
+  {
+    q: 'How does the 25% Recurring Australian Reseller / Partner Program work?',
+    a: 'If you already work with smash repair workshops, panel beaters, paint/parts suppliers, or motor assessors in Melbourne, Sydney, Brisbane, Perth, or Adelaide, we set you up with your own Partner Code (e.g. /?ref=YOURCODE). You can generate 1-click WhatsApp 2-Hour Trial links for workshops and earn 25% recurring AUD commission on every Stripe checkout linked to your code.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'SoftwareApplication',
+    name: 'AutoQuote AU',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, Windows',
+    url: 'https://autoquote.digitalworldau.com/',
+    description:
+      'Australian collision damage AI vision, PDF quote auditor, and OEM smash-repair estimating platform engineered by Digital World AU. Features 7,358+ pre-indexed Australian crash parts across 163 makes, IAG/NRMA/Suncorp/Allianz write-off rules, ATO Tax Invoices, and Xero CSV export.',
+    publisher: { '@id': 'https://digitalworldau.com/#organization' },
+    areaServed: { '@type': 'Country', name: 'Australia' },
+    offers: [
+      {
+        '@type': 'Offer',
+        name: '2-Hour Preview Trial',
+        price: '0',
+        priceCurrency: 'AUD',
+        availability: 'https://schema.org/InStock',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Solo Assessor (Starter)',
+        price: '299',
+        priceCurrency: 'AUD',
+        availability: 'https://schema.org/InStock',
+      },
+      {
+        '@type': 'Offer',
+        name: 'High-Volume Assessor (Pro)',
+        price: '449',
+        priceCurrency: 'AUD',
+        availability: 'https://schema.org/InStock',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Workshop & Assessing Team',
+        price: '799',
+        priceCurrency: 'AUD',
+        availability: 'https://schema.org/InStock',
+      },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="AutoQuote AU — AI Smash Repair Quoting & Motor Assessor Software Australia | Digital World AU"
+  description="Turn collision photos into ATO-compliant Australian smash repair quotes in under 2 minutes. 7,358+ AU parts across 163 makes, 1-click PDF Quote Auditor, IAG/Suncorp/Allianz rules & Xero CSV. Start a free 2-hour trial."
+  canonical="https://digitalworldau.com/autoquote-au/"
+  ogImage="/media/flagships/autoquote-desktop-hero.webp"
+  pageType="landing"
+  extraSchema={schema}
+>
+  <AnnouncementBar />
+  <HeaderNav client:load />
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="section aq-hero" aria-labelledby="aq-hero-title">
+      <div class="aq-hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="aq-hero-grid">
+          <div class="aq-hero-copy">
+            <div class="aq-pill">
+              <span class="aq-pill__dot" aria-hidden="true"></span>
+              <span>Flagship Australian Automotive SaaS • Web + Windows Desktop</span>
+            </div>
+
+            <h1 id="aq-hero-title" class="aq-title">
+              AI Collision Quoting &amp; PDF Quote Auditing Built for Australian Smash Repairers.
+            </h1>
+
+            <p class="aq-lead">
+              Upload a yard photo or drop in a Capricorn/Pentana supplier PDF. <strong>AutoQuote AU</strong> isolates the damaged vehicle, maps Australian OEM parts across <strong>163 makes &amp; 7,358+ crash parts</strong>, checks IAG/Suncorp/Allianz write-off rules, and exports an ATO Tax Invoice &amp; Xero CSV in under 2 minutes.
+            </p>
+
+            <div class="aq-cta-row">
+              <a
+                href="https://autoquote.digitalworldau.com/?ref=DIGITALWORLD"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary"
+              >
+                Launch Free 2-Hour Trial →
+              </a>
+              <a
+                href="/downloads/AutoQuote_AU_Client_Sample_Pack.pdf"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-ghost"
+              >
+                Download Real A4 Sample PDF
+              </a>
+            </div>
+
+            <ul class="aq-trust-list" aria-label="Key trial and platform guarantees">
+              <li>Zero credit card for 2-Hour Trial (starts on first login)</li>
+              <li>AUD pricing · 10% GST &amp; Xero Australia CSV ready</li>
+              <li>Melbourne Client Desk: <a href="tel:+61423269586">+61 423 269 586</a></li>
+            </ul>
+          </div>
+
+          <figure class="aq-hero-stage">
+            <div class="aq-stage-bar" aria-hidden="true">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--amber"></span>
+              <span class="dot dot--green"></span>
+              <span class="aq-stage-url">🔒 autoquote.digitalworldau.com — Live AI Vision Cockpit</span>
+            </div>
+            <video
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              width="1440"
+              height="900"
+              poster="/media/flagships/autoquote-desktop-hero.webp"
+              class="aq-demo-video"
+            >
+              <source src="/videos/flagship-autoquote.webm" type="video/webm" />
+              <source src="/videos/flagship-autoquote.mp4" type="video/mp4" />
+            </video>
+            <figcaption class="aq-stage-caption">
+              Real production walkthrough: 3-Zone AI damage isolation, AU OEM parts lookup, and printable A4 Merkle-verified estimate.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- VERIFIED BLIND BENCHMARK STRIP -->
+        <div class="aq-benchmark-grid" aria-label="Verified 247-photo zero-leakage benchmark metrics">
+          {BENCHMARK_STATS.map((stat) => (
+            <article class="aq-stat-card" data-glow-card>
+              <strong>{stat.value}</strong>
+              <h2>{stat.label}</h2>
+              <p>{stat.sub}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 AUSTRALIAN BUYER TRACKS -->
+    <section class="section aq-audience" aria-labelledby="aq-audience-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Built for Every Side of Australian Collision Claims</span>
+          <h2 id="aq-audience-heading" class="section-title">
+            Whether You Write Quotes or Audit Them, AutoQuote AU Pays for Itself in Week One.
+          </h2>
+          <p class="section-lead">
+            Engineered around real Victorian, NSW, and Queensland workshop workflows—not generic overseas templates.
+          </p>
+        </div>
+
+        <div class="aq-tracks-grid">
+          {BUYER_TRACKS.map((track) => (
+            <article class="aq-track-card" data-glow-card>
+              <span class="aq-track-kicker">{track.kicker}</span>
+              <h3>{track.title}</h3>
+              <p class="aq-track-summary">{track.summary}</p>
+              <ul class="aq-track-bullets">
+                {track.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              <div class="aq-track-footer">
+                <span>{track.tierTag}</span>
+                <a href="#pricing-plans">Compare Plans →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL VISUAL PROOF & DOWNLOADABLE CLIENT PACKS -->
+    <section class="section aq-proof" aria-labelledby="aq-proof-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Verified Live Output · Zero Mockups</span>
+          <h2 id="aq-proof-heading" class="section-title">
+            Inspect Real Collision Output &amp; Download Unedited Australian A4 Proof Packs.
+          </h2>
+          <p class="section-lead">
+            Every screenshot and downloadable PDF below was generated directly by AutoQuote AU v5.0 on unseen crash photography—including blind foreground car isolation and strict same-make OEM part matching.
+          </p>
+        </div>
+
+        <div class="aq-proof-grid">
+          <figure class="aq-proof-card" data-glow-card>
+            <div class="aq-proof-img-wrap">
+              <img
+                src="/media/flagships/autoquote-desktop-hero.webp"
+                alt="AutoQuote AU 3-Zone AI Vision Cockpit showing Green Clean, Yellow Review, and Red Confirmed damage confidence triage"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="aq-proof-body">
+              <span class="aq-proof-tag">3-Zone AI Vision Triage</span>
+              <h3>Green Clean · Yellow Review · Red Confirmed</h3>
+              <p>
+                Instead of guessing blindly, AutoQuote separates optical certainty into three transparent zones while erasing parked background cars and paint glare before panel matching.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="aq-proof-card" data-glow-card>
+            <div class="aq-proof-img-wrap">
+              <img
+                src="/media/flagships/autoquote-merkle-preview.webp"
+                alt="Generated A4 Australian collision estimate for a 2020 Ford Ranger totalling A$8,789.68 Inc-GST with FNV-1a Merkle integrity hash"
+                width="1100"
+                height="688"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="aq-proof-body">
+              <span class="aq-proof-tag">Court &amp; Insurer-Ready A4 PDF</span>
+              <h3>2020 Ford Ranger — A$8,789.68 Inc-GST Proof</h3>
+              <p>
+                Blindly isolated the damaged Ford Ranger from a parked background Mini Cooper, matched 5 front OEM panels, calculated 10% GST + labour, and stamped a verifiable Merkle integrity hash.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="aq-downloads-strip" aria-label="Downloadable Australian client proof PDFs">
+          <a
+            href="/downloads/AutoQuote_AU_Client_Sample_Pack.pdf"
+            target="_blank"
+            rel="noopener"
+            class="aq-dl-card"
+          >
+            <div>
+              <span class="aq-dl-kicker">PDF Proof #01 · 436 KB</span>
+              <strong>2020 Ford Ranger Client Sample Pack (A$8,789.68)</strong>
+              <p>Full blind vision breakdown + printable A4 AU estimate &amp; Merkle proof</p>
+            </div>
+            <span class="aq-dl-icon" aria-hidden="true">↓ PDF</span>
+          </a>
+
+          <a
+            href="/downloads/AutoQuote_AU_BMW_3Series_Proof.pdf"
+            target="_blank"
+            rel="noopener"
+            class="aq-dl-card"
+          >
+            <div>
+              <span class="aq-dl-kicker">PDF Proof #02 · 413 KB</span>
+              <strong>BMW 3 Series Prestige Collision Assessment Pack</strong>
+              <p>Prestige European panel mapping, OEM MPN lookup &amp; GST breakdown</p>
+            </div>
+            <span class="aq-dl-icon" aria-hidden="true">↓ PDF</span>
+          </a>
+
+          <a
+            href="/downloads/AutoQuote_AU_Platform_Specifications.pdf"
+            target="_blank"
+            rel="noopener"
+            class="aq-dl-card"
+          >
+            <div>
+              <span class="aq-dl-kicker">Technical Dossier · 78 KB</span>
+              <strong>AutoQuote AU Platform &amp; Fleet Coverage Spec</strong>
+              <p>163 AU makes, 2,047 models, insurer rules &amp; Windows Desktop deployment</p>
+            </div>
+            <span class="aq-dl-icon" aria-hidden="true">↓ PDF</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ROI CALCULATOR -->
+    <AutoQuoteRoiCalculator client:visible />
+
+    <!-- TRANSPARENT AUD PRICING -->
+    <section class="section aq-pricing" id="pricing-plans" aria-labelledby="aq-pricing-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Transparent Australian Licensing (AUD)</span>
+          <h2 id="aq-pricing-heading" class="section-title">
+            Simple 30-Day AUD Plans. Zero Lock-In Contracts.
+          </h2>
+          <p class="section-lead">
+            Start with a zero-risk 2-Hour Preview Trial, then activate instant Stripe AUD licensing whenever you are ready. Every paid licence works on both Web and the standalone Windows Desktop app.
+          </p>
+        </div>
+
+        <div class="aq-plans-grid">
+          {PLANS.map((plan) => (
+            <article class:list={['aq-plan-card', { 'aq-plan-card--featured': plan.highlight }]} data-glow-card>
+              <div class="aq-plan-top">
+                <span class="aq-plan-tier">{plan.tier}</span>
+                <span class="aq-plan-badge">{plan.badge}</span>
+              </div>
+              <h3>{plan.name}</h3>
+              <div class="aq-plan-price">
+                <strong>{plan.price}</strong>
+                <span>{plan.cadence}</span>
+              </div>
+              <ul class="aq-plan-features">
+                {plan.features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+              <a
+                href={plan.ctaHref}
+                target="_blank"
+                rel="noopener"
+                class:list={['btn', plan.highlight ? 'btn-primary' : 'btn-ghost', 'aq-plan-cta']}
+              >
+                {plan.ctaLabel}
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSIVE COMPARISON TABLE (Modern Web Guidance: @container + sticky headers + role=region) -->
+    <section class="section aq-compare" aria-labelledby="aq-compare-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Legacy Estimating vs AutoQuote AU</span>
+          <h2 id="aq-compare-heading" class="section-title">
+            Why Australian Workshops &amp; Assessors Are Replacing Spreadsheets.
+          </h2>
+        </div>
+
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="aq-compare-caption"
+          class="aq-table-wrapper"
+        >
+          <table class="aq-compare-table">
+            <caption id="aq-compare-caption" class="sr-only">
+              Feature comparison between traditional manual collision quoting and AutoQuote AU
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Workflow Stage</th>
+                <th scope="col">Legacy / Manual Spreadsheets</th>
+                <th scope="col">AutoQuote AU (Web + Windows)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON_ROWS.map((row) => (
+                <tr>
+                  <th scope="row">{row.capability}</th>
+                  <td>{row.legacy}</td>
+                  <td class="aq-win-cell">{row.autoquote}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 25% RECURRING AUSTRALIAN RESELLER / PARTNER PROGRAM -->
+    <section class="section aq-partner" id="au-partners" aria-labelledby="aq-partner-heading">
+      <div class="container">
+        <div class="aq-partner-box" data-glow-card>
+          <div class="aq-partner-copy">
+            <span class="eyebrow">Melbourne • Sydney • Brisbane • Perth • Adelaide</span>
+            <h2 id="aq-partner-heading" class="section-title">
+              Earn 25% Recurring AUD Commission as an Authorised AutoQuote AU Partner.
+            </h2>
+            <p class="section-lead">
+              Already connected with Australian smash repairers, paint &amp; parts reps, or independent assessors? Our built-in Partner Portal gives you a tracked referral link (<code>/?ref=YOURCODE</code>), 1-click WhatsApp 2-Hour Trial invites, and real-time Stripe AUD payout visibility.
+            </p>
+            <div class="aq-partner-math">
+              <div class="aq-p-tile">
+                <strong>A$112.25 / mo</strong>
+                <span>Recurring payout per PRO (A$449) client</span>
+              </div>
+              <div class="aq-p-tile">
+                <strong>A$199.75 / mo</strong>
+                <span>Recurring payout per TEAM (A$799) client</span>
+              </div>
+              <div class="aq-p-tile">
+                <strong>20 Clients = A$2.2k–A$4k/mo</strong>
+                <span>Zero coding or server maintenance required</span>
+              </div>
+            </div>
+            <div class="aq-cta-row">
+              <a
+                href="#autoquote-enquiry"
+                class="btn btn-primary"
+              >
+                Apply for AU Reseller Partner Code →
+              </a>
+              <a
+                href="tel:+61423269586"
+                class="btn btn-ghost"
+              >
+                Call Melbourne Partner Desk (+61 423 269 586)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSIBLE FAQ ACCORDION (Modern Web Guidance: native <details>, smooth ::details-content) -->
+    <section class="section aq-faq" aria-labelledby="aq-faq-heading">
+      <div class="container aq-faq-narrow">
+        <span class="eyebrow">AutoQuote AU Questions</span>
+        <h2 id="aq-faq-heading" class="section-title">
+          Straight Answers for Australian Panel Beaters, Assessors &amp; Partners.
+        </h2>
+
+        <div class="aq-accordion">
+          {FAQS.map((item) => (
+            <details class="aq-faq-item">
+              <summary>{item.q}</summary>
+              <div class="aq-faq-answer">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECT MELBOURNE DEMO / PARTNER / CUSTOM INTEGRATIONS FORM -->
+    <div id="autoquote-enquiry">
+      <QuoteForm
+        client:visible
+        defaultScope="Custom Development"
+        defaultMode="call"
+        eyebrow="AutoQuote AU • Melbourne Onboarding & Partner Desk"
+        heading="Book a 15-Min Live Demo, Workshop Rollout, or 25% AU Reseller Code."
+      />
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  @use '../styles/mixins' as *;
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .section-head {
+    max-width: 780px;
+    margin-bottom: 2.25rem;
+  }
+
+  /* HERO */
+  .aq-hero {
+    position: relative;
+    padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+  }
+
+  .aq-hero-glow {
+    position: absolute;
+    top: -160px;
+    right: -120px;
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(1, 106, 212, 0.32) 0%,
+      rgba(0, 245, 160, 0.14) 44%,
+      transparent 72%
+    );
+    filter: blur(56px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .aq-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.25rem);
+    align-items: center;
+
+    @include respond-up(lg) {
+      grid-template-columns: 1.05fr 1fr;
+    }
+  }
+
+  .aq-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: $radius-pill;
+    background: rgba(0, 245, 160, 0.09);
+    border: 1px solid rgba(0, 245, 160, 0.34);
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    color: #d1fae5;
+    margin-bottom: 1.2rem;
+
+    &__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $accent-emerald;
+      box-shadow: 0 0 10px rgba(0, 245, 160, 0.85);
+      flex-shrink: 0;
+    }
+  }
+
+  .aq-title {
+    font-family: $font-display;
+    font-size: clamp(2rem, 4.1vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 0 0 1.15rem;
+  }
+
+  .aq-lead {
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
+    line-height: 1.65;
+    color: $text-secondary;
+    margin: 0 0 1.65rem;
+
+    strong {
+      color: #ffffff;
+    }
+  }
+
+  .aq-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .aq-trust-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.35rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    color: $text-muted;
+
+    li {
+      position: relative;
+      padding-left: 1.25rem;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: $accent-emerald;
+        font-weight: 700;
+      }
+    }
+
+    a {
+      color: $accent-blue-light;
+      font-weight: 600;
+    }
+  }
+
+  .aq-hero-stage {
+    margin: 0;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    background: rgba(10, 14, 24, 0.86);
+    border: 1px solid rgba(132, 181, 230, 0.28);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(1, 106, 212, 0.22);
+  }
+
+  .aq-stage-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.65rem 0.95rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      &--red { background: #fb7185; }
+      &--amber { background: #fbbf24; }
+      &--green { background: #00f5a0; }
+    }
+  }
+
+  .aq-stage-url {
+    margin-left: 0.45rem;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $text-muted;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .aq-demo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: #060912;
+    object-fit: cover;
+  }
+
+  .aq-stage-caption {
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    color: $text-muted;
+    background: rgba(0, 0, 0, 0.45);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* BENCHMARK STRIP */
+  .aq-benchmark-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+
+    @include respond-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .aq-stat-card {
+    padding: 1.35rem 1.4rem;
+    border-radius: $radius-md;
+    background: rgba(14, 18, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    strong {
+      display: block;
+      font-family: $font-display;
+      font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+      color: $accent-emerald;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-family: $font-display;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 0.35rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: $text-muted;
+    }
+  }
+
+  /* AUDIENCE TRACKS */
+  .aq-tracks-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .aq-track-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.65rem;
+    border-radius: $radius-lg;
+    background: rgba(13, 16, 26, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    h3 {
+      font-family: $font-display;
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: #ffffff;
+      margin: 0.45rem 0 0.75rem;
+    }
+  }
+
+  .aq-track-kicker {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $accent-cyan;
+  }
+
+  .aq-track-summary {
+    margin: 0 0 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: $text-secondary;
+  }
+
+  .aq-track-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1;
+
+    li {
+      position: relative;
+      padding-left: 1.2rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.85);
+
+      &::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        color: $accent-emerald;
+      }
+    }
+  }
+
+  .aq-track-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+
+    span {
+      font-family: $font-mono;
+      color: $accent-emerald;
+      font-weight: 600;
+    }
+
+    a {
+      color: $accent-blue-light;
+      font-weight: 700;
+    }
+  }
+
+  /* PROOF GALLERY & DOWNLOADS */
+  .aq-proof-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .aq-proof-card {
+    margin: 0;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    background: rgba(13, 16, 26, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .aq-proof-img-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: #060912;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+    }
+  }
+
+  .aq-proof-body {
+    padding: 1.35rem 1.5rem;
+
+    h3 {
+      font-family: $font-display;
+      font-size: 1.04rem;
+      color: #ffffff;
+      margin: 0.4rem 0 0.55rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: $text-secondary;
+    }
+  }
+
+  .aq-proof-tag {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $accent-cyan;
+  }
+
+  .aq-downloads-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .aq-dl-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: $radius-md;
+    background: rgba(1, 106, 212, 0.12);
+    border: 1px solid rgba(132, 181, 230, 0.28);
+    text-decoration: none;
+    transition: transform $transition-fast, border-color $transition-fast, background $transition-fast;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 245, 160, 0.55);
+      background: rgba(1, 106, 212, 0.2);
+    }
+
+    strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin: 0.25rem 0;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: $text-muted;
+    }
+  }
+
+  .aq-dl-kicker {
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    color: $accent-emerald;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .aq-dl-icon {
+    flex-shrink: 0;
+    padding: 0.45rem 0.75rem;
+    border-radius: $radius-pill;
+    background: rgba(0, 245, 160, 0.14);
+    border: 1px solid rgba(0, 245, 160, 0.4);
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $accent-emerald;
+  }
+
+  /* PRICING */
+  .aq-plans-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+
+    @include respond-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-up(xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .aq-plan-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: $radius-lg;
+    background: rgba(13, 16, 26, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+
+    &--featured {
+      background: linear-gradient(160deg, rgba(1, 106, 212, 0.24), rgba(10, 14, 24, 0.94) 55%);
+      border-color: rgba(56, 189, 248, 0.62);
+      box-shadow: 0 20px 52px rgba(1, 106, 212, 0.24);
+    }
+
+    h3 {
+      font-family: $font-display;
+      font-size: 1.02rem;
+      color: #ffffff;
+      margin: 0.65rem 0 0.8rem;
+    }
+  }
+
+  .aq-plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .aq-plan-tier {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $accent-cyan;
+    letter-spacing: 0.08em;
+  }
+
+  .aq-plan-badge {
+    padding: 0.22rem 0.6rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .aq-plan-price {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    strong {
+      display: block;
+      font-family: $font-display;
+      font-size: 2rem;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+    }
+
+    span {
+      font-size: 0.78rem;
+      color: $text-muted;
+    }
+  }
+
+  .aq-plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+    flex: 1;
+
+    li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: $text-secondary;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: $accent-emerald;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .aq-plan-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* RESPONSIVE COMPARISON TABLE (Container Queries + Sticky Headers) */
+  .aq-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    border-radius: $radius-lg;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(11, 14, 22, 0.82);
+    container-type: inline-size;
+
+    &:focus-visible {
+      outline: 2px solid $accent-cyan;
+      outline-offset: 3px;
+    }
+  }
+
+  .aq-compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    --col-legacy: "Legacy / Manual";
+    --col-autoquote: "AutoQuote AU";
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+
+      th {
+        background: #0d1526;
+        padding: 1rem 1.25rem;
+        font-family: $font-display;
+        font-size: 0.84rem;
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    tbody {
+      th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background: #0c101b;
+        padding: 1rem 1.25rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        min-width: 190px;
+      }
+
+      td {
+        padding: 1rem 1.25rem;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        color: $text-muted;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      td.aq-win-cell {
+        color: #e6fff5;
+        background: rgba(0, 245, 160, 0.045);
+        font-weight: 500;
+      }
+
+      tr:last-child th,
+      tr:last-child td {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  @container (width < 640px) {
+    .aq-compare-table,
+    .aq-compare-table thead,
+    .aq-compare-table tbody,
+    .aq-compare-table tr,
+    .aq-compare-table th,
+    .aq-compare-table td {
+      display: block;
+    }
+
+    .aq-compare-table thead {
+      display: none;
+    }
+
+    .aq-compare-table tbody tr {
+      margin: 0.85rem;
+      border-radius: $radius-md;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .aq-compare-table tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #10192e;
+      min-width: 0;
+      padding: 0.8rem 1rem;
+    }
+
+    .aq-compare-table tbody td {
+      padding: 0.75rem 1rem;
+    }
+
+    .aq-compare-table tbody td:nth-child(2)::before {
+      content: var(--col-legacy) ": ";
+      display: block;
+      font-family: $font-mono;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: $accent-rose;
+      margin-bottom: 0.2rem;
+    }
+
+    .aq-compare-table tbody td:nth-child(3)::before {
+      content: var(--col-autoquote) ": ";
+      display: block;
+      font-family: $font-mono;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: $accent-emerald;
+      margin-bottom: 0.2rem;
+    }
+  }
+
+  /* PARTNER PROGRAM */
+  .aq-partner-box {
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: $radius-xl;
+    background: linear-gradient(145deg, rgba(0, 245, 160, 0.11), rgba(1, 106, 212, 0.18) 48%, rgba(10, 14, 24, 0.92));
+    border: 1px solid rgba(0, 245, 160, 0.34);
+
+    code {
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      color: $accent-emerald;
+      font-family: $font-mono;
+      font-size: 0.88em;
+    }
+  }
+
+  .aq-partner-math {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin: 1.5rem 0 1.75rem;
+
+    @include respond-up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .aq-p-tile {
+    padding: 1rem 1.15rem;
+    border-radius: $radius-md;
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    strong {
+      display: block;
+      font-family: $font-display;
+      font-size: 1.08rem;
+      color: $accent-emerald;
+      margin-bottom: 0.25rem;
+    }
+
+    span {
+      font-size: 0.8rem;
+      color: $text-secondary;
+    }
+  }
+
+  /* FAQ ACCORDION (Modern Web Guidance: native details + ::details-content) */
+  .aq-faq-narrow {
+    max-width: 860px;
+  }
+
+  .aq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .aq-faq-item {
+    border-radius: $radius-md;
+    background: rgba(13, 16, 26, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.15rem 1.3rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #ffffff;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: '▸';
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.25em;
+        height: 1.25em;
+        flex-shrink: 0;
+        color: $accent-cyan;
+        rotate: 0deg;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+    }
+
+    &[open] > summary::before {
+      rotate: 90deg;
+    }
+
+    &::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    &:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: rotate 0.2s ease;
+      }
+
+      &::details-content {
+        transition: block-size 0.28s ease, content-visibility 0.28s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+  }
+
+  .aq-faq-answer {
+    padding: 0 1.3rem 1.2rem 2.75rem;
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: $text-secondary;
+    }
+  }
+</style>

@@ -52,7 +52,7 @@ export interface FlagshipChapter {
 }
 
 export interface FlagshipProject {
-  id: 'cevapi' | 'origigi' | 'cptmma' | 'aeterna';
+  id: 'cevapi' | 'origigi' | 'cptmma' | 'aeterna' | 'autoquote';
   num: string;
   name: string;
   shortName: string;
@@ -475,6 +475,101 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       scope: 'Custom Development',
       budgetIndex: 4,
       label: 'AETERNA Style — Custom Enterprise Platform & WebAssembly',
+    },
+  },
+  {
+    id: 'autoquote',
+    num: '05',
+    name: 'AutoQuote AU',
+    shortName: 'AutoQuote AU',
+    domain: 'autoquote.digitalworldau.com',
+    liveUrl: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD',
+    secondaryUrl: '/autoquote-au/',
+    secondaryLabel: 'Full AU Tour & ROI →',
+    industry: 'Deep-Tech & Enterprise',
+    category: 'AI Collision Vision & AU OEM SaaS',
+    location: 'Melbourne, Sydney & Australia-Wide',
+    accentHex: '#10b981',
+    accentGlow: 'rgba(16, 185, 129, 0.28)',
+    allowIframeSandbox: false,
+    headline: '3-Stage AI Collision Vision, PDF Quote Auditor & 7,358+ Australian Crash Parts',
+    challenge:
+      'Australian smash repairers and independent motor assessors waste 30–60 minutes per quote chasing OEM parts, auditing Capricorn/Pentana PDFs manually, and re-keying GST estimates into Xero.',
+    solution:
+      'Engineered an end-to-end Web + native Windows Desktop quoting workbench powered by 3-stage ONNX vehicle-isolated damage vision (91.7% blind recall, 0.0% glare FP), 163 AU makes / 7,358+ crash parts, IAG/Suncorp/Allianz write-off rules, and Merkle-verified A4 ATO Tax Invoices.',
+    proofQuote:
+      'Flagship vertical SaaS product engineered and operated by Digital World AU — proving our ability to deliver bare-metal AI computer vision, Stripe AUD subscriptions, and native Windows desktop software.',
+    author: 'AutoQuote AU Team',
+    authorRole: 'Australian Automotive SaaS · Digital World AU',
+    monogram: 'AQ',
+    stack: ['ONNX AI Vision', '7,358 AU OEM Parts', 'PDF Quote Auditor', 'Windows + Web', 'Xero & ATO GST'],
+    badgeMetric: '91.7% Recall · 7,358 AU Parts',
+    loadSpeed: '< 2 min Quote',
+    lighthouseScore: '99 / 100',
+    metrics: [
+      { value: '91.7%', label: 'Blind Crash Recall' },
+      { value: '0.0% FP', label: 'Glare False Positives' },
+      { value: '7,358+', label: 'AU Parts · 163 Makes' },
+      { value: '25% AUD', label: 'Reseller Commission' },
+    ],
+    media: {
+      desktopHero: '/media/flagships/autoquote-desktop-hero.webp',
+      desktopMid: '/media/flagships/autoquote-desktop-mid.webp',
+      desktopFull: '/media/flagships/autoquote-desktop-full.webp',
+      mobileHero: '/media/flagships/autoquote-mobile-hero.webp',
+      mobileFull: '/media/flagships/autoquote-mobile-full.webp',
+      thumb: '/media/flagships/autoquote-thumb.webp',
+      subview: '/media/flagships/autoquote-merkle-preview.webp',
+      subviewLabel: 'A4 Merkle Proof (2020 Ford Ranger)',
+      videoMp4: '/videos/flagship-autoquote.mp4',
+      videoWebm: '/videos/flagship-autoquote.webm',
+    },
+    chapters: [
+      {
+        id: 'hero',
+        label: '01 · 3-Zone AI Vision Cockpit',
+        scrollPct: 0,
+        caption: 'Primary car foreground isolation & Green/Yellow/Red confidence triage with zero glare hallucinations',
+      },
+      {
+        id: 'parts',
+        label: '02 · AU OEM Parts & PDF Auditor',
+        scrollPct: 45,
+        image: '/media/flagships/autoquote-desktop-mid.webp',
+        caption: 'Strict same-make Australian OEM catalog (163 makes · 2,047 models) + Live eBay AU & Capricorn/Pentana PDF audit',
+      },
+      {
+        id: 'merkle',
+        label: '03 · A4 Tax Estimate & Merkle Proof',
+        scrollPct: 0,
+        image: '/media/flagships/autoquote-merkle-preview.webp',
+        caption: 'Real 2020 Ford Ranger A$8,789.68 Inc-GST estimate with FNV-1a cryptographic integrity stamp & Xero CSV',
+      },
+    ],
+    hotspots: [
+      {
+        x: 26,
+        y: 24,
+        label: 'Foreground Vehicle Isolation',
+        detail: 'YOLOv8n-seg erases parked yard cars, sheds & reflections before damage detection (0.0% background leakage).',
+      },
+      {
+        x: 72,
+        y: 44,
+        label: '1-Click Capricorn / Pentana Auditor',
+        detail: 'Drops supplier PDFs directly into AU market benchmarks to flag overquotes and instant AUD savings.',
+      },
+      {
+        x: 52,
+        y: 80,
+        label: 'IAG / Suncorp / Allianz Rules + Xero',
+        detail: 'Deterministic 65% write-off checks, 42 AU labour times, ATO Tax Invoices & 1-click Xero Australia CSV.',
+      },
+    ],
+    quotePreset: {
+      scope: 'Custom Development',
+      budgetIndex: 4,
+      label: 'AutoQuote AU — AI SaaS Demo, Workshop Rollout or 25% AU Reseller Code',
     },
   },
 ];
@@ -1101,6 +1196,44 @@ export const FAQ_ITEMS = [
 ];
 
 export const BLOG_POSTS = [
+  {
+    slug: 'ai-smash-repair-quoting-australia',
+    tag: 'Automotive AI · AU',
+    readTime: '6 min read',
+    publishedAt: '2026-12-16',
+    title: 'How Australian Smash Repairers & Assessors Cut Quoting Time by 70% With AI Vision',
+    excerpt:
+      'Replacing manual spreadsheets and slow parts phone-tag with foreground-isolated AI damage vision, 1-click Capricorn/Pentana PDF quote auditing, and ATO/Xero-ready AUD estimates.',
+    image: '/media/blog-autoquote.webp',
+    takeaways: [
+      'Isolate the damaged vehicle from parked yard cars and paint glare before mapping body panels.',
+      'Audit third-party Capricorn & Pentana DMS repair PDFs against live Australian OEM and eBay AU benchmarks.',
+      'Automate IAG/NRMA 65% write-off checks, 42 AU standard labour times, and 10% GST integer-cent totals.',
+      'Eliminate double data entry with 1-click ATO Tax Invoices and Xero Australia CSV exports (see /autoquote-au/).',
+    ],
+    sections: [
+      {
+        heading: '1. The Hidden Cost of Manual Collision Quoting in Australia',
+        body: 'Independent panel beaters and motor assessors across Melbourne, Sydney, and Brisbane routinely spend 30 to 60 minutes per claim cross-checking OEM part numbers, calling suppliers, verifying labour hours, and re-typing figures into accounting software. Multiply that across 25 to 50 jobs per week and workshops lose an entire full-time estimator every single month to repetitive admin.',
+      },
+      {
+        heading: '2. Why Naive AI Photo Apps Fail in Real Australian Yards',
+        body: 'Generic single-model vision tools break down outdoors in harsh Australian sunlight: they flag sky reflections on glossy clearcoat as scratches or mistakenly detect damage on a parked car sitting behind the target vehicle. AutoQuote AU solves this with a 3-stage pipeline that segments the primary car first (0.0% background leakage), strips specular glare (0.0% glare false positives across 20 stress controls), and routes every panel through a transparent Green / Yellow / Red 3-Zone Confidence Triage.',
+      },
+      {
+        heading: '3. 1-Click PDF Quote Auditing for Independent Motor Assessors',
+        body: 'For assessors reviewing external repairer or dealer quotes, speed and defensibility matter most. AutoQuote AU parses Capricorn and Pentana DMS PDF quotes directly, benchmarks every part against 7,358+ pre-indexed Australian crash parts (163 makes, 2,047 models) plus live eBay Australia listings, and highlights inflated lines with exact AUD savings.',
+      },
+      {
+        heading: '4. Deterministic Insurer Write-Off Rules & Merkle Integrity',
+        body: 'Every estimate runs built-in Australian insurer checks—including IAG/NRMA 65% total-loss thresholds, Suncorp, and Allianz compliance rules—while embedding a cryptographic FNV-1a / Merkle proof hash onto the printable A4 report so both insurers and courts can verify that line items have not been altered.',
+      },
+      {
+        heading: '5. Try AutoQuote AU Live on Your Next Vehicle (Zero Card Required)',
+        body: 'Australian workshops, assessors, and fleet desks can explore the interactive AUD ROI calculator, download our unedited 2020 Ford Ranger (A$8,789.68 Inc-GST) and BMW 3 Series proof packs, or start a free 2-Hour Preview Trial whose timer starts only at your first login at digitalworldau.com/autoquote-au/.',
+      },
+    ],
+  },
   {
     slug: 'beauty-salon-website-guide',
     tag: 'Booking & UX',

@@ -35,6 +35,11 @@ Last Updated: 2026-12-16
 - **Domain**: European Deep-Tech Biocompute & Post-Quantum Cybersecurity (EU DORA / NIS2 / NIST FIPS 203 & 204).
 - **Architecture**: Compiled 310 K Rust/WebAssembly 3D Molecular Biophysics viewer (`PDB: 7RPZ`, `1TUP`, `1M2Z`, AlphaFold v6), 8K WebGL2 scenes, and sub-second Cloudflare Edge delivery.
 
+### 2.5 AutoQuote AU (`https://autoquote.digitalworldau.com/` & `https://digitalworldau.com/autoquote-au/`)
+- **Domain**: Australian Smash Repair Quoting, Independent Motor Assessing & PDF Quote Auditing SaaS (Web + standalone Windows Desktop).
+- **Capabilities**: 3-stage foreground-isolated ONNX vision (`91.7%` blind crash recall, `0.0%` glare false positives, `0.0%` background leakage), `7,358+` pre-indexed AU crash parts across `163` makes & `2,047` models, Live eBay Australia API, 1-click Capricorn/Pentana DMS PDF Quote Auditor, deterministic IAG/NRMA (65% write-off), Suncorp & Allianz rules, ATO Tax Invoices, Xero Australia CSV, and Merkle-hashed A4 proof packs (`2020 Ford Ranger` & `BMW 3 Series` downloadable proofs).
+- **AUD Pricing & Partner Program**: Free 2-Hour Preview Trial (starts on first login, no card), `STARTER A$299/30d`, `PRO A$449/30d`, `TEAM A$799/30d`, plus an Authorised Australian Reseller Partner Program paying 25% recurring AUD commission via tracked `/?ref=CODE` links.
+
 ---
 
 ## 3. Services & Fixed AUD Packages

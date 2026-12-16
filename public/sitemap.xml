@@ -32,6 +32,24 @@
       <image:loc>https://digitalworldau.com/media/flagships/aeterna-desktop-hero.webp</image:loc>
       <image:title>AETERNA Platform — Deep-Tech Rust WebAssembly &amp; PQC Security</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://digitalworldau.com/media/flagships/autoquote-desktop-hero.webp</image:loc>
+      <image:title>AutoQuote AU — AI Smash Repair Quoting &amp; Motor Assessor Software Australia</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://digitalworldau.com/autoquote-au/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+    <image:image>
+      <image:loc>https://digitalworldau.com/media/flagships/autoquote-desktop-hero.webp</image:loc>
+      <image:title>AutoQuote AU — 3-Zone AI Collision Vision Cockpit</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://digitalworldau.com/media/flagships/autoquote-merkle-preview.webp</image:loc>
+      <image:title>AutoQuote AU — 2020 Ford Ranger A4 Merkle-Verified Collision Estimate</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://digitalworldau.com/hospitality-web-design-melbourne/</loc>
@@ -83,6 +101,12 @@
     <loc>https://digitalworldau.com/blog/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://digitalworldau.com/blog/ai-smash-repair-quoting-australia/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>

@@ -84,6 +84,10 @@
                   <strong>A$750 Speed Sprint</strong>
                   <span>48–72h Core Web Vitals &amp; CRO upgrade</span>
                 </a>
+                <a href="/autoquote-au/" class="mega-item" onclick={closeAll}>
+                  <strong>AutoQuote AU (SaaS)</strong>
+                  <span>AI smash-repair quoting &amp; PDF auditor</span>
+                </a>
               </div>
               <div class="mega-promo">
                 <img src="/media/hero-sculpture.webp" alt="" loading="lazy" />
@@ -98,6 +102,7 @@
         </div>
 
         <a href="/#projects" class="nav-link">Portfolio</a>
+        <a href="/autoquote-au/" class="nav-link">AutoQuote AU</a>
         <a href="/#pricing" class="nav-link">Pricing</a>
         <a href="/free-website-audit/" class="nav-link">Free Audit</a>
         <a href="/blog/" class="nav-link">Blog</a>
@@ -143,6 +148,7 @@
           <span class="mobile-label">Popular Australian Hubs</span>
           <div class="mobile-chips">
             <a href="/free-website-audit/" onclick={closeAll}>Free 48h Audit</a>
+            <a href="/autoquote-au/" onclick={closeAll}>AutoQuote AU</a>
             <a href="/web-design-melbourne/" onclick={closeAll}>Melbourne</a>
             <a href="/web-design-sydney/" onclick={closeAll}>Sydney</a>
             <a href="/ecommerce-australia/" onclick={closeAll}>E-Commerce AU</a>

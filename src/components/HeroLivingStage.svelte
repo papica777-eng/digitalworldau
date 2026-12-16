@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { FLAGSHIP_PROJECTS, type FlagshipProject } from '../data/agencyData';
+  import { onMount } from "svelte";
+  import { FLAGSHIP_PROJECTS, type FlagshipProject } from "../data/agencyData";
 
   let activeIdx = $state(0);
   let paused = $state(false);
@@ -15,17 +15,19 @@
     activeIdx = idx;
   }
 
-  function inspectInShowroom(projectId: FlagshipProject['id']) {
-    if (typeof window === 'undefined') return;
-    window.dispatchEvent(new CustomEvent('dw:focus-flagship', { detail: { id: projectId } }));
-    const el = document.getElementById('projects');
+  function inspectInShowroom(projectId: FlagshipProject["id"]) {
+    if (typeof window === "undefined") return;
+    window.dispatchEvent(
+      new CustomEvent("dw:focus-flagship", { detail: { id: projectId } }),
+    );
+    const el = document.getElementById("projects");
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
   function handlePointerMove(e: PointerEvent) {
-    if (!isDesktopMotion || e.pointerType !== 'mouse') return;
+    if (!isDesktopMotion || e.pointerType !== "mouse") return;
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -40,7 +42,9 @@
   }
 
   onMount(() => {
-    const mq = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+    const mq = window.matchMedia(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+    );
     isDesktopMotion = mq.matches;
 
     const timer = setInterval(() => {
@@ -95,7 +99,15 @@
             class="chrome-url"
             title={`Open live production site ${activeProject.domain}`}
           >
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              aria-hidden="true"
+            >
               <rect x="4" y="11" width="16" height="10" rx="2" />
               <path d="M8 11V7a4 4 0 0 1 8 0v4" />
             </svg>
@@ -147,7 +159,9 @@
 
           <div class="viewport-hud">
             <div class="viewport-hud__meta">
-              <span class="hud-kicker">{activeProject.num} · {activeProject.location}</span>
+              <span class="hud-kicker">
+                {activeProject.num} · {activeProject.location}
+              </span>
               <strong>{activeProject.name}</strong>
             </div>
             <span class="hud-inspect-pill">Interactive View ↓</span>
@@ -189,7 +203,11 @@
   </div>
 
   <!-- 4 Flagship Instant Switcher Dock -->
-  <div class="flagship-dock" role="tablist" aria-label="Switch live flagship website preview">
+  <div
+    class="flagship-dock"
+    role="tablist"
+    aria-label="Switch live flagship website preview"
+  >
     {#each FLAGSHIP_PROJECTS as proj, idx (proj.id)}
       <button
         type="button"
@@ -211,14 +229,16 @@
 </div>
 
 <style lang="scss">
-  @use '../styles/tokens' as *;
-  @use '../styles/mixins' as *;
+  @use "../styles/tokens" as *;
+  @use "../styles/mixins" as *;
 
   @keyframes mobileSmoothGlide {
-    0%, 10% {
+    0%,
+    10% {
       object-position: 50% 0%;
     }
-    52%, 62% {
+    52%,
+    62% {
       object-position: 50% 100%;
     }
     100% {
@@ -298,9 +318,15 @@
       border-radius: 50%;
     }
 
-    .dot-r { background: #ff5f56; }
-    .dot-y { background: #ffbd2e; }
-    .dot-g { background: #27c93f; }
+    .dot-r {
+      background: #ff5f56;
+    }
+    .dot-y {
+      background: #ffbd2e;
+    }
+    .dot-g {
+      background: #27c93f;
+    }
   }
 
   .chrome-url {
@@ -317,7 +343,10 @@
     font-weight: 600;
     color: #e2e8f0;
     max-width: 240px;
-    transition: border-color $transition-fast, color $transition-fast, background $transition-fast;
+    transition:
+      border-color $transition-fast,
+      color $transition-fast,
+      background $transition-fast;
 
     svg {
       color: $accent-emerald;
@@ -406,7 +435,11 @@
     position: absolute;
     inset: 0;
     z-index: 2;
-    background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%);
+    background: linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 38%
+    );
     pointer-events: none;
   }
 
@@ -426,7 +459,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.6rem;
-    transition: opacity $transition-fast, transform $transition-fast;
+    transition:
+      opacity $transition-fast,
+      transform $transition-fast;
 
     &__meta {
       min-width: 0;
@@ -493,11 +528,16 @@
     border: 2px solid rgba(203, 213, 225, 0.38);
     border-radius: 24px;
     padding: 0.34rem;
-    box-shadow: 0 26px 52px rgba(0, 0, 0, 0.88), 0 0 32px var(--stage-glow);
+    box-shadow:
+      0 26px 52px rgba(0, 0, 0, 0.88),
+      0 0 32px var(--stage-glow);
     display: flex;
     flex-direction: column;
     cursor: pointer;
-    transition: transform $transition-smooth, border-color $transition-fast, box-shadow $transition-smooth;
+    transition:
+      transform $transition-smooth,
+      border-color $transition-fast,
+      box-shadow $transition-smooth;
 
     &:hover {
       transform: translateY(-6px) scale(1.03);
@@ -592,7 +632,7 @@
     gap: 0.5rem;
 
     @include respond-up(sm) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
@@ -619,7 +659,9 @@
     &.active {
       background: rgba(12, 18, 34, 0.92);
       border-color: var(--pill-accent);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px color-mix(in srgb, var(--pill-accent) 28%, transparent);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        0 0 18px color-mix(in srgb, var(--pill-accent) 28%, transparent);
 
       .dock-pill__num {
         background: var(--pill-accent);
