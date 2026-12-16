@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import HeaderNav from '../components/HeaderNav.svelte';
+import AutoQuoteTimeMoments from '../components/AutoQuoteTimeMoments.svelte';
 import AutoQuoteRoiCalculator from '../components/AutoQuoteRoiCalculator.svelte';
 import QuoteForm from '../components/QuoteForm.svelte';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -276,11 +277,11 @@ const schema = [
             </div>
 
             <h1 id="aq-hero-title" class="aq-title">
-              AI Collision Quoting &amp; PDF Quote Auditing Built for Australian Smash Repairers.
+              Stop Quoting at 9 PM. Turn Any Crash Photo or Supplier PDF Into a Xero-Ready AU Quote in 88 Seconds.
             </h1>
 
             <p class="aq-lead">
-              Upload a yard photo or drop in a Capricorn/Pentana supplier PDF. <strong>AutoQuote AU</strong> isolates the damaged vehicle, maps Australian OEM parts across <strong>163 makes &amp; 7,358+ crash parts</strong>, checks IAG/Suncorp/Allianz write-off rules, and exports an ATO Tax Invoice &amp; Xero CSV in under 2 minutes.
+              Built for Australian smash repairers and independent motor assessors tired of calling 5 wreckers, auditing 4-page Capricorn/Pentana PDFs by hand, and re-keying GST totals into Xero. <strong>AutoQuote AU</strong> compresses 90 minutes of quoting admin into 5 effortless clicks across <strong>163 AU makes &amp; 7,358+ crash parts</strong>.
             </p>
 
             <div class="aq-cta-row">
@@ -293,12 +294,18 @@ const schema = [
                 Launch Free 2-Hour Trial →
               </a>
               <a
+                href="#time-saved"
+                class="btn btn-ghost"
+              >
+                See the 5 Time-Saving Moments ↓
+              </a>
+              <a
                 href="/downloads/AutoQuote_AU_Client_Sample_Pack.pdf"
                 target="_blank"
                 rel="noopener"
                 class="btn btn-ghost"
               >
-                Download Real A4 Sample PDF
+                A4 Sample PDF
               </a>
             </div>
 
@@ -347,6 +354,9 @@ const schema = [
         </div>
       </div>
     </section>
+
+    <!-- 5 KEY TIME-SAVING MOMENTS (90 MIN -> 88 SEC INTERACTIVE WALKTHROUGH) -->
+    <AutoQuoteTimeMoments client:visible />
 
     <!-- 3 AUSTRALIAN BUYER TRACKS -->
     <section class="section aq-audience" aria-labelledby="aq-audience-heading">
