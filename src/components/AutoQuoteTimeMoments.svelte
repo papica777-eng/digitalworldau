@@ -21,104 +21,104 @@
     {
       id: 'photo-to-panels',
       stepNum: '01',
-      shortTab: 'Photo → Panels',
-      title: 'Snap 1 Yard Photo. Get the Full Panel & Hidden-Damage List.',
-      dreamLine: 'No more squinting at sun glare or manually ticking 21 body panels after closing time.',
+      shortTab: 'Photo → First Draft',
+      title: 'Snap 1 Yard Photo. Get an 88-Sec First Draft & Hidden-Damage Prompts.',
+      dreamLine: 'No more starting from a blank screen — AI drafts visible panels while your estimator keeps final sign-off.',
       oldMinutes: 12,
       newSeconds: 18,
-      oldPain: '12 min manually reviewing 20 phone photos, typing panels one by one & hoping you didn’t miss an ADAS sensor.',
-      newMagic: '18 sec — AI erases background yard cars & paint glare, locks onto crushed panels, and flags ADAS/jig checks.',
+      oldPain: '12 min sorting 20 phone photos, keying visible panels one by one & risking missed ADAS or sensor checks.',
+      newMagic: '18 sec — AI erases yard clutter & glare, drafts visible panels with 3-zone confidence, and prompts behind-the-bumper strip-down checks.',
       visualKind: 'vision',
-      livePreviewTitle: '2020 Ford Ranger · Blind Yard Isolation (0.0% Glare FP)',
+      livePreviewTitle: '2020 Ford Ranger · First-Draft Triage (Estimator Stays in Control)',
       screenshot: '/media/flagships/autoquote-desktop-hero.webp',
-      screenshotAlt: 'AutoQuote AU 3-Zone AI Vision isolating crushed front guard on a 2020 Ford Ranger',
+      screenshotAlt: 'AutoQuote AU 3-Zone AI Vision drafting visible front-guard damage on a 2020 Ford Ranger with strip-down verification prompts',
       liveRows: [
         { label: 'Background Yard Car & Shed', value: 'Erased (0.0% Leakage)', tone: 'cyan' },
-        { label: '#1 Crushed Front Guard (FR-GUARD)', value: '86% Confirmed · Replace', tone: 'emerald' },
-        { label: 'Auto-Matched Front Cluster', value: '5 Panels + ADAS Check Flagged', tone: 'amber' },
+        { label: '#1 Crushed Front Guard (FR-GUARD)', value: '86% Confirmed · Draft Replace', tone: 'emerald' },
+        { label: 'Behind-the-Bumper Check', value: 'Strip-Down & ADAS Prompt Flagged', tone: 'amber' },
       ],
-      impactQuote: 'Saves 11+ mins on every walk-in quote — before the customer even leaves the driveway.',
+      impactQuote: 'Builds the visible-panel first draft before the customer leaves — while your estimator verifies hidden rail damage.',
     },
     {
       id: 'instant-au-parts',
       stepNum: '02',
-      shortTab: 'Zero Wrecker Calls',
+      shortTab: 'Live AU Parts Feed',
       title: 'Stop Calling 5 Wreckers & Opening 14 eBay Tabs for Every Job.',
-      dreamLine: 'Instant same-make Australian OEM pricing & live eBay AU benchmarks in one screen.',
+      dreamLine: 'Live AU wrecker & eBay AU market pricing, 163-make local catalog, plus dealer & PartsCheck-compatible CSV imports.',
       oldMinutes: 18,
       newSeconds: 24,
-      oldPain: '18 min sitting on hold with dealerships, hunting MPNs across tabs & risking wrong-make part mistakes.',
-      newMagic: '24 sec — Pulls from 7,358+ pre-indexed AU crash parts (163 makes) + live eBay Australia pricing automatically.',
+      oldPain: '18 min sitting on hold with dealerships & wreckers, hunting MPNs across tabs & risking wrong-make mistakes.',
+      newMagic: '24 sec — Pulls live AU wrecker & eBay AU listings, same-make OEM/aftermarket seed parts (163 makes), and custom dealer or PartsCheck-format CSVs.',
       visualKind: 'parts',
-      livePreviewTitle: 'Strict Same-Make AU Catalog + Live eBay AU Benchmark',
+      livePreviewTitle: 'Live AU Wrecker & eBay AU Feed · Dealer / PartsCheck CSV Ready',
       liveRows: [
         { label: 'Ford Ranger FR-GUARD (OEM MPN)', value: 'A$485.00 · Exact Make Match', tone: 'emerald' },
-        { label: 'Ford Ranger FR-BONNET + Grille', value: 'A$1,420.00 · In Stock AU', tone: 'emerald' },
-        { label: 'Live eBay AU Market Delta', value: '12 Verified AU Listings Checked', tone: 'cyan' },
-        { label: '42 Standard AU Labour Times', value: 'Auto-Applied @ A$110/hr', tone: 'amber' },
+        { label: 'Live AU Wrecker & eBay AU Feed', value: '12 Verified AU Listings Checked', tone: 'cyan' },
+        { label: 'Dealer & PartsCheck-Format CSV', value: 'Custom Pricebooks & REST Ready', tone: 'emerald' },
+        { label: 'NTAR / LTAR-Aligned AU Labour', value: '42 Standard Times @ A$110/hr', tone: 'amber' },
       ],
-      impactQuote: 'Cuts parts-sourcing phone tag by up to 80% across Melbourne, Sydney & Brisbane suppliers.',
+      impactQuote: 'Built for independent shops & assessors — cuts parts-sourcing phone tag by up to 80% alongside your existing suppliers.',
     },
     {
       id: 'pdf-overquote-audit',
       stepNum: '03',
       shortTab: '1-Click PDF Audit',
       title: 'Drop a Capricorn or Pentana PDF. Spot Inflated Lines Instantly.',
-      dreamLine: 'What every independent motor assessor has dreamed of: automated line-by-line quote auditing.',
+      dreamLine: 'Built for independent motor assessors & quote auditors: automated line-by-line checks with real AUD recovery.',
       oldMinutes: 35,
       newSeconds: 14,
       oldPain: '35 min printing 4-page supplier PDFs, highlighting lines & manually checking every RRP with a calculator.',
-      newMagic: '14 sec — Drag & drop any Capricorn/Pentana PDF to benchmark every part & highlight exact AUD overquotes.',
+      newMagic: '14 sec — Drag & drop any Capricorn/Pentana PDF to benchmark every part & flag exact AUD overquotes for your assessor sign-off.',
       visualKind: 'pdf',
       livePreviewTitle: 'PDF Quote Auditor · Capricorn / Pentana DMS Parser',
       liveRows: [
         { label: 'Parsed Quote Lines', value: '19 Parts + 7 Labour Ops (1.4s)', tone: 'cyan' },
         { label: 'Flagged Overquote: LH Headlamp', value: '+A$340 above AU market median', tone: 'rose' },
         { label: 'Flagged Duplicate R&R Labour', value: '+2.4 hrs (A$264.00) overlapping', tone: 'rose' },
-        { label: 'Verified Recoverable Savings', value: 'A$604.00 Saved on 1 Claim', tone: 'emerald' },
+        { label: 'Verified Recoverable Savings', value: 'A$604.00 Found on 1 Claim', tone: 'emerald' },
       ],
-      impactQuote: 'Catching just ONE inflated claim pays for your entire PRO subscription for the month.',
+      impactQuote: 'Catching just ONE inflated claim pays for your entire PRO assessor subscription for the month.',
     },
     {
       id: 'insurer-writeoff-guard',
       stepNum: '04',
-      shortTab: 'Insurer Guard',
-      title: 'Pass IAG/NRMA, Suncorp & Allianz Rules on the First Submission.',
-      dreamLine: 'Zero bounced quotes, zero 5-day insurer ping-pong waiting for re-approval.',
+      shortTab: 'Insurer Pre-Audit',
+      title: 'Pre-Audit 65% Write-Offs & NTAR/LTAR Drafts Before Strip-Down.',
+      dreamLine: 'Avoid wasting workshop hours stripping down a car the insurer will total anyway — works alongside iBodyshop, IAG ORM, EstImage & AudaNet.',
       oldMinutes: 10,
       newSeconds: 12,
-      oldPain: '10+ min double-checking write-off thresholds manually — then losing days when an insurer kicks it back.',
-      newMagic: '12 sec — Deterministic AU insurer rules check 65% IAG/NRMA write-off, Suncorp & Allianz compliance live.',
+      oldPain: '10+ min checking write-off ratios by hand — or stripping a vehicle before discovering it clears the 65% total-loss threshold.',
+      newMagic: '12 sec — Pre-audits IAG/NRMA 65% write-off, Suncorp & Allianz thresholds and prepares NTAR/LTAR-aligned drafts for your portal submission.',
       visualKind: 'insurer',
-      livePreviewTitle: 'Deterministic Australian Insurer Compliance Engine',
+      livePreviewTitle: 'Write-Off Pre-Audit · Companion to iBodyshop / ORM / EstImage',
       liveRows: [
-        { label: 'IAG / NRMA 65% Total-Loss Rule', value: '31.4% of PAV · Repair Approved', tone: 'emerald' },
-        { label: 'Suncorp / Allianz Blend & R&R', value: 'Adjacent Panel Blend Verified', tone: 'emerald' },
-        { label: 'Integer-Cent 10% GST Audit', value: 'Ex A$7,990.62 + GST A$799.06', tone: 'cyan' },
-        { label: 'Submission Risk Status', value: 'Zero Missing Mandatory Items', tone: 'emerald' },
+        { label: 'IAG / NRMA 65% Total-Loss Check', value: '31.4% of PAV · Repairable Draft', tone: 'emerald' },
+        { label: 'Suncorp / Allianz Pre-Audit', value: 'Adjacent Blend Rules Checked', tone: 'emerald' },
+        { label: 'BMS & Portal Compatibility', value: 'Alongside iBodyshop / ORM / AudaNet', tone: 'cyan' },
+        { label: 'Integer-Cent 10% GST Check', value: 'Ex A$7,990.62 + GST A$799.06', tone: 'emerald' },
       ],
-      impactQuote: 'Faster insurer green-lights mean cars hit the spray booth days sooner — improving cashflow.',
+      impactQuote: 'Flags borderline economic write-offs early — saving bays, strip-down hours, and back-and-forth rework.',
     },
     {
       id: 'one-click-xero-merkle',
       stepNum: '05',
       shortTab: 'A4 PDF + Xero',
-      title: '1-Click Court-Ready A4 Tax Invoice & Xero Australia CSV.',
-      dreamLine: 'Never re-type an approved quote into Xero at 8 PM ever again.',
+      title: '1-Click A4 Tax Invoice, Audit Stamp & Xero AU CSV.',
+      dreamLine: 'Clean white-label paperwork for private & fleet jobs — zero late-night spreadsheet re-typing.',
       oldMinutes: 15,
       newSeconds: 20,
-      oldPain: '15 min re-typing line items into Xero, fixing GST rounding errors & exporting plain unverified PDFs.',
-      newMagic: '20 sec — Prints white-label A4 ATO Tax Invoice with Merkle integrity stamp + ready-to-import Xero CSV.',
+      oldPain: '15 min re-typing approved lines into Xero, fixing GST rounding & emailing plain PDFs with no tamper protection.',
+      newMagic: '20 sec — Prints white-label A4 ATO Tax Invoice with a Tamper-Proof Audit Stamp + 1-click Xero Australia Sales Invoice CSV.',
       visualKind: 'xero',
-      livePreviewTitle: 'A4 Merkle Proof Pack + 1-Click Xero Australia CSV',
+      livePreviewTitle: 'A4 Tamper-Proof Audit Stamp + 1-Click Xero AU Invoice CSV',
       screenshot: '/media/flagships/autoquote-merkle-preview.webp',
-      screenshotAlt: 'A4 Australian collision estimate with Merkle integrity hash for 2020 Ford Ranger totalling A$8,789.68 Inc-GST',
+      screenshotAlt: 'A4 Australian collision estimate with Tamper-Proof Audit Stamp for 2020 Ford Ranger totalling A$8,789.68 Inc-GST',
       liveRows: [
         { label: 'Grand Total (Exact AUD Cents)', value: 'A$8,789.68 Inc-GST', tone: 'emerald' },
-        { label: 'Tamper-Evident Merkle Stamp', value: 'FNV-1a Proof Embedded on A4', tone: 'cyan' },
-        { label: 'Accounting Export', value: 'Xero AU CSV Ready (0 Re-Keying)', tone: 'emerald' },
+        { label: 'Tamper-Proof Audit Stamp', value: 'Verified A4 Proof Attached', tone: 'cyan' },
+        { label: 'Xero Australia Export', value: '1-Click Invoice CSV · REST Ready', tone: 'emerald' },
       ],
-      impactQuote: 'Finish every quote while the car is still warm — and actually go home on time.',
+      impactQuote: 'Ready-to-send paperwork for private clients, fleets & insurers — finish your day on time.',
     },
   ];
 
@@ -163,12 +163,12 @@
   <div class="container">
     <div class="moments-head">
       <div class="moments-head__copy">
-        <span class="eyebrow">The 5 Moments Workshops &amp; Assessors Dreamed Of</span>
+        <span class="eyebrow">88-Second First Draft &amp; Pre-Audit · Estimator Stays in Control</span>
         <h2 id="aq-moments-heading" class="section-title">
-          90 Minutes of After-Hours Quoting Admin. Compressed Into 88 Seconds.
+          90 Minutes of Quoting Grunt Work → 88-Second First Draft &amp; Pre-Audit.
         </h2>
         <p class="section-lead">
-          Click any step below to see the exact moments where AutoQuote AU eliminates phone tag, manual PDF checking, and late-night Xero data entry.
+          AI clears the repetitive 80% — panel drafting, wrecker price checks, Capricorn/Pentana PDF audits, and 65% write-off checks — while your estimator keeps final sign-off alongside iBodyshop, IAG ORM, EstImage &amp; AudaNet.
         </p>
       </div>
 
@@ -253,8 +253,8 @@
 
             <div class="vs-box vs-box--new">
               <div class="vs-box__head">
-                <span class="vs-tag vs-tag--new">Now · 1-Click AutoQuote AU</span>
-                <strong>{activeMoment.newSeconds} sec done</strong>
+                <span class="vs-tag vs-tag--new">Now · AutoQuote AU Draft</span>
+                <strong>{activeMoment.newSeconds} sec draft</strong>
               </div>
               <p>{activeMoment.newMagic}</p>
             </div>

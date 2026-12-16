@@ -19,50 +19,50 @@ const BENCHMARK_STATS = [
     sub: 'Reflections, wet clearcoat & background cars isolated out',
   },
   {
-    value: '7,358+',
-    label: 'Australian Crash Parts',
-    sub: '163 AU makes · 2,047 models · 100% same-make purity',
+    value: '163 AU Makes',
+    label: 'Live AU Wrecker, eBay AU & OEM Feed',
+    sub: '2,047 AU models · instant local crash-parts seed + custom Dealer / PartsCheck CSV & REST pricebooks',
   },
   {
-    value: '< 2 min',
-    label: 'Photo to A4 Tax Quote',
-    sub: 'GST 10%, 42 AU labour times, Xero CSV & Merkle proof',
+    value: '88-Sec Draft',
+    label: 'First Draft & Pre-Audit',
+    sub: 'Estimator stays in control · 10% GST, Xero AU CSV & Tamper-Proof Audit Stamp',
   },
 ];
 
 const BUYER_TRACKS = [
   {
-    kicker: '01 · Independent Motor Assessors',
-    title: 'Audit Supplier & Repairer PDFs in One Click',
+    kicker: '01 · Independent Motor Assessors & Quote Auditors',
+    title: 'Audit Capricorn & Pentana PDFs in One Click',
     summary:
-      'Drop in any Capricorn or Pentana DMS repair quote PDF. AutoQuote AU parses every line item, cross-checks parts against live Australian OEM & eBay AU market pricing, flags inflated rates, and runs deterministic IAG/NRMA (65% threshold), Suncorp & Allianz write-off checks.',
+      'Fastest Day-1 ROI: drop in any Capricorn or Pentana DMS repair quote PDF. AutoQuote AU parses every line item, benchmarks parts against live AU wrecker & eBay AU market pricing, flags inflated rates (e.g. A$604+ on a single claim), and runs IAG/NRMA (65% threshold), Suncorp & Allianz write-off pre-audits.',
     bullets: [
       '1-Click PDF Quote Auditor with instant AUD savings summary',
-      'Insurer write-off & total-loss threshold engine (IAG, Suncorp, Allianz)',
-      'Tamper-evident FNV-1a / Merkle proof embedded on every A4 report',
+      'Insurer write-off & total-loss pre-audit (IAG/NRMA, Suncorp, Allianz)',
+      'Tamper-Proof Audit Stamp embedded on every A4 assessor report',
     ],
     tierTag: 'Recommended: PRO — A$449 / 30 days',
   },
   {
-    kicker: '02 · Smash Repairers & Panel Beaters',
-    title: 'Turn Yard Photos Into Ready-to-Send AUD Estimates',
+    kicker: '02 · Independent Panel Shops (Private, Cash & Fleet Work)',
+    title: 'Turn Yard Photos Into 88-Sec First Drafts & ATO Invoices',
     summary:
-      'Stop spending 40 minutes chasing part numbers and re-typing spreadsheets after hours. Upload a collision photo to isolate the primary vehicle, auto-map damaged panels, pull same-make AU parts + 42 standard labour times, and export a white-label ATO Tax Invoice or Xero CSV.',
+      'Built for private, cash, and fleet jobs with zero insurer portal lock-in. Snap a yard photo to draft visible panels (with behind-the-bumper strip-down prompts), pull live AU wrecker & eBay AU prices + NTAR/LTAR-aligned labour times, and export a white-label ATO Tax Invoice or Xero Australia CSV.',
     bullets: [
       'Runs on Web + native Windows Desktop app right in your workshop',
-      'Rego / VIN lookup + 163 AU makes & 2,047 models pre-indexed locally',
-      'White-label A4 Estimate, ATO Tax Invoice & Xero Australia CSV export',
+      'Rego / VIN lookup + 163 AU makes & live AU wrecker / eBay AU feed',
+      'White-label A4 Estimate, ATO Tax Invoice & 1-click Xero AU CSV',
     ],
     tierTag: 'Recommended: STARTER — A$299 / 30 days',
   },
   {
-    kicker: '03 · Not-at-Fault & Fleet Claims Teams',
-    title: 'Standardise Assessing Across Up to 5 Workstations',
+    kicker: '03 · Insurance-Aligned Workshops & Multi-Seat Teams',
+    title: 'Companion Pre-Audit Desk Alongside iBodyshop, ORM & EstImage',
     summary:
-      'Equip your entire assessing or accident-management desk with a single verified quoting workflow, custom dealer CSV / REST pricebook connectors, and court-ready evidence packs that hold up under insurer review.',
+      'Keep your existing insurer portals. Equip up to 5 workstations with a fast companion pre-audit desk that drafts NTAR/LTAR-aligned labour, flags 65% economic write-offs before strip-down, and connects custom dealer / PartsCheck-compatible CSV & REST pricebooks.',
     bullets: [
-      'Up to 1,000 part lookups/week across 5 bound Windows/Web seats',
-      'Unlimited custom B2B supplier REST API & dealer CSV pricebooks',
+      'Works alongside iBodyshop, IAG ORM, EstImage & AudaNet workflows',
+      '1,000 lookups/week across 5 bound seats + custom CSV & REST connectors',
       'Priority Melbourne onboarding & direct engineering support',
     ],
     tierTag: 'Recommended: TEAM — A$799 / 30 days',
@@ -82,9 +82,9 @@ const PLANS = [
     features: [
       'Timer starts ONLY when you first sign in (zero wasted time)',
       '25 part lookups (max 12 results/query) + full Rego/VIN builder',
-      '1 free taste of PDF Quote Auditor & Insurer Write-Off Engine',
-      '1 free taste of Bulk eBay AU Audit & ATO Tax Invoice / Xero CSV',
-      '42 Australian panel & paint labour times built in',
+      '1 free taste of PDF Quote Auditor & Insurer Write-Off Pre-Audit',
+      '1 free taste of Bulk eBay AU Audit & ATO Tax Invoice / Xero AU CSV',
+      '42 NTAR/LTAR-aligned AU panel & paint labour times built in',
     ],
   },
   {
@@ -92,16 +92,16 @@ const PLANS = [
     name: 'Solo Assessor (Starter)',
     price: 'A$299',
     cadence: 'per 30 days · Ex-lock-in',
-    badge: 'Workshops',
+    badge: 'Private & Fleet Shops',
     highlight: false,
     ctaLabel: 'Activate Starter →',
     ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=STARTER',
     features: [
       '150 part lookups per week (rolling 7 days · 1 bound PC)',
-      'Full 163 AU makes · 2,047 models · 7,358+ crash parts',
-      'Live eBay Australia API + Market Benchmarks + 42 AU Labour Times',
-      'Unlimited White-Label A4 Estimate, ATO Tax Invoice & Xero CSV',
-      'Dealer CSV / JSON Pricebook Importer + 1 free PDF Auditor taste',
+      '163 AU makes · 2,047 models + local AU crash-parts seed',
+      'Live AU Wrecker & eBay AU Feed + 42 NTAR/LTAR-aligned labour times',
+      'Unlimited White-Label A4 Estimate, ATO Tax Invoice & Xero AU CSV',
+      'Dealer / PartsCheck-format CSV Importer + 1 free PDF Auditor taste',
     ],
   },
   {
@@ -116,9 +116,9 @@ const PLANS = [
     features: [
       '400 part lookups per week (rolling 7 days · 2 bound PCs)',
       'UNLIMITED 1-Click PDF Quote Auditor (flags overquotes + AUD savings)',
-      'UNLIMITED Insurer Write-Off Engine (IAG/NRMA, Suncorp, Allianz)',
-      'UNLIMITED 1-Click Bulk eBay AU Parts Audit & Xero Australia CSV',
-      'Custom B2B Supplier REST API & Dealer CSV Pricebook Connectors',
+      'UNLIMITED Insurer Write-Off Pre-Audit (IAG/NRMA, Suncorp, Allianz)',
+      'UNLIMITED Bulk eBay AU Parts Audit & Xero Australia Invoice CSV',
+      'Custom B2B / Dealer / PartsCheck-compatible CSV & REST Connectors',
     ],
   },
   {
@@ -132,9 +132,9 @@ const PLANS = [
     ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=TEAM',
     features: [
       '1,000 part lookups per week (rolling 7 days · up to 5 bound PCs)',
-      'UNLIMITED PDF Quote Auditor, Insurer Rules & Bulk eBay AU Audit',
-      'UNLIMITED White-Label ATO Tax Invoices & Xero Australia CSV',
-      'UNLIMITED Custom B2B Supplier REST API & Dealer CSV Slots',
+      'UNLIMITED PDF Quote Auditor, Write-Off Pre-Audit & Bulk AU Audit',
+      'UNLIMITED White-Label ATO Tax Invoices & Xero Australia Invoice CSV',
+      'UNLIMITED Custom B2B / Dealer / PartsCheck-compatible CSV & REST Slots',
       'Priority Melbourne Desk Support & Team Onboarding',
     ],
   },
@@ -143,8 +143,8 @@ const PLANS = [
 const COMPARISON_ROWS = [
   {
     capability: 'Photo-to-Panel Triage',
-    legacy: 'Manual panel entry from phone photos; easy to miss hidden ADAS/jig items',
-    autoquote: '3-Stage AI Vision isolates primary vehicle, erases glare & yard cars, maps 21 AU panels',
+    legacy: 'Manual panel entry from phone photos; easy to miss ADAS or hidden checks',
+    autoquote: '88-second first draft + behind-the-bumper strip-down prompts (Estimator stays in control)',
   },
   {
     capability: 'Supplier PDF Auditing',
@@ -152,19 +152,24 @@ const COMPARISON_ROWS = [
     autoquote: '1-Click Capricorn / Pentana PDF parser flags parts overquotes & exact AUD savings',
   },
   {
-    capability: 'Australian Parts Database',
+    capability: 'Australian Parts & Wrecker Sourcing',
     legacy: 'Scattered phone calls to wreckers, dealers & manual eBay tabs',
-    autoquote: '7,358+ pre-indexed AU parts (163 makes · 2,047 models) + Live eBay AU API',
+    autoquote: 'Live AU Wrecker & eBay AU feed + 163-make local AU seed + custom Dealer / PartsCheck CSV & REST pricebooks',
   },
   {
-    capability: 'Insurer Write-Off Rules',
-    legacy: 'Manual mental checks; risk of inconsistent insurer submissions',
-    autoquote: 'Deterministic rules for IAG/NRMA (65% threshold), Suncorp & Allianz built in',
+    capability: 'BMS & Insurer Portals (ORM / EstImage)',
+    legacy: 'Forces rip-and-replace or slow manual double-handling across tabs',
+    autoquote: 'Works alongside iBodyshop, IAG ORM, EstImage & AudaNet with NTAR/LTAR-aligned pre-audit drafts',
+  },
+  {
+    capability: 'Insurer Write-Off Pre-Audit',
+    legacy: 'Manual checks; risk of stripping cars that breach the 65% threshold',
+    autoquote: 'Deterministic pre-audit for IAG/NRMA (65% threshold), Suncorp & Allianz before strip-down',
   },
   {
     capability: 'Accounting & Evidence',
-    legacy: 'Re-keying into Xero; plain PDFs without integrity verification',
-    autoquote: '1-Click ATO Tax Invoice, Xero Australia CSV & Merkle-hashed A4 Proof Pack',
+    legacy: 'Re-keying into Xero; plain PDFs without tamper protection',
+    autoquote: '1-Click ATO Tax Invoice, Xero Australia Sales Invoice CSV (Zero Re-Keying) & Tamper-Proof Audit Stamp',
   },
   {
     capability: 'Lock-In & Pricing',
@@ -175,6 +180,10 @@ const COMPARISON_ROWS = [
 
 const FAQS = [
   {
+    q: 'Does AutoQuote AU replace iBodyshop, IAG ORM, EstImage, AudaNet, or PartsCheck?',
+    a: 'No — it is designed to fit around how Australian shops actually work. For Private, Cash, Fleet jobs and Independent Motor Assessors, AutoQuote AU runs end-to-end from photo to ATO Tax Invoice and Xero AU CSV. For insurer-portal jobs, it acts as a fast companion pre-audit desk alongside iBodyshop, IAG ORM, EstImage and AudaNet — producing an 88-second NTAR/LTAR-aligned first draft, catching 65% write-offs before strip-down, auditing Capricorn/Pentana PDFs, and importing Dealer or PartsCheck-compatible CSV & REST pricebooks.',
+  },
+  {
     q: 'How does the free 2-Hour Preview Trial work?',
     a: 'You receive a signed trial access link immediately—no credit card required. Your 2-hour countdown stays paused in "Waiting 1st Login" state until the exact second you sign in, so you can test AutoQuote AU with a real crash photo or PDF quote whenever you are at your desk.',
   },
@@ -183,16 +192,16 @@ const FAQS = [
     a: 'Yes. AutoQuote AU is available both as a hosted web cockpit at autoquote.digitalworldau.com and as a standalone Windows Desktop installer with local ONNX neural vision—engineered for fast, reliable quoting on workshop computers.',
   },
   {
-    q: 'What stops the AI from hallucinating damage on glossy paint reflections or background cars?',
-    a: 'Every photo passes through a 3-stage pipeline: first, primary vehicle segmentation removes parked yard cars, sheds, and backgrounds (0.0% background leakage in blind testing). Second, specular-free optical filtering suppresses sky glare and wet clearcoat reflections (0.0% confirmed glare false positives). Third, a 3-Zone Confidence Triage separates Clean (<22%), Manual Review (22–40%), and Confirmed (>40%) findings so estimators always stay in full control.',
+    q: 'Can AI really see hidden structural damage behind a bumper from one photo?',
+    a: 'No software can X-ray hidden rail damage from an exterior photo — and we never pretend otherwise. AutoQuote AU isolates the primary vehicle (0.0% background leakage in blind testing), strips sky glare and wet clearcoat reflections (0.0% confirmed glare false positives), and separates findings into Green Clean, Yellow Review, and Red Confirmed zones with behind-the-bumper strip-down prompts. It builds your 88-second first draft, and your estimator always retains final sign-off.',
   },
   {
     q: 'Can I audit third-party repairer or dealer PDF quotes for overcharging?',
-    a: 'Yes. Upload a Capricorn, Pentana DMS, or standard Australian repair estimate PDF into the Quote Auditor. It extracts parts, MPNs, and labour lines, benchmarks them against our Australian OEM/aftermarket catalog and live eBay AU pricing, and highlights exact AUD savings opportunities.',
+    a: 'Yes. Upload a Capricorn, Pentana DMS, or standard Australian repair estimate PDF into the Quote Auditor. It extracts parts, MPNs, and labour lines, benchmarks them against our 163-make Australian catalog and live AU wrecker / eBay AU pricing, and highlights exact AUD savings opportunities.',
   },
   {
     q: 'Is AutoQuote AU compliant with Australian GST, ATO Tax Invoices, and Xero?',
-    a: 'Yes. All calculations run in exact integer-cent AUD arithmetic with automatic 10% GST calculation, A$110/hr default (editable) Australian labour rates, white-label A4 ATO Tax Invoice printouts, and 1-click Xero Australia CSV export.',
+    a: 'Yes. All calculations run in exact integer-cent AUD arithmetic with automatic 10% GST calculation, A$110/hr default (editable) NTAR/LTAR-aligned Australian labour rates, white-label A4 ATO Tax Invoice printouts with a Tamper-Proof Audit Stamp, and 1-click Xero Australia Sales Invoice CSV export (with custom REST API connectors available on PRO & TEAM).',
   },
   {
     q: 'How does the 25% Recurring Australian Reseller / Partner Program work?',
@@ -208,7 +217,7 @@ const schema = [
     operatingSystem: 'Web, Windows',
     url: 'https://autoquote.digitalworldau.com/',
     description:
-      'Australian collision damage AI vision, PDF quote auditor, and OEM smash-repair estimating platform engineered by Digital World AU. Features 7,358+ pre-indexed Australian crash parts across 163 makes, IAG/NRMA/Suncorp/Allianz write-off rules, ATO Tax Invoices, and Xero CSV export.',
+      '88-second first-draft collision vision, Capricorn/Pentana PDF quote auditor, and OEM smash-repair pre-audit platform engineered by Digital World AU for Australian independent motor assessors and private/fleet smash repairers. Features live AU wrecker & eBay AU feed across 163 makes, NTAR/LTAR-aligned labour drafts compatible alongside iBodyshop, IAG ORM, EstImage & AudaNet, ATO Tax Invoices, Xero AU CSV, and Tamper-Proof Audit Stamps.',
     publisher: { '@id': 'https://digitalworldau.com/#organization' },
     areaServed: { '@type': 'Country', name: 'Australia' },
     offers: [
@@ -255,7 +264,7 @@ const schema = [
 
 <BaseLayout
   title="AutoQuote AU — AI Smash Repair Quoting & Motor Assessor Software Australia | Digital World AU"
-  description="Turn collision photos into ATO-compliant Australian smash repair quotes in under 2 minutes. 7,358+ AU parts across 163 makes, 1-click PDF Quote Auditor, IAG/Suncorp/Allianz rules & Xero CSV. Start a free 2-hour trial."
+  description="88-second first-draft smash repair quoting & Capricorn/Pentana PDF quote auditor for Australian motor assessors and private/fleet workshops. Works alongside iBodyshop, IAG ORM, EstImage & AudaNet. Live AU wrecker/eBay AU feed, 10% GST, Xero AU CSV & Tamper-Proof Audit Stamp."
   canonical="https://digitalworldau.com/autoquote-au/"
   ogImage="/media/flagships/autoquote-desktop-hero.webp"
   pageType="landing"
@@ -277,11 +286,11 @@ const schema = [
             </div>
 
             <h1 id="aq-hero-title" class="aq-title">
-              Stop Quoting at 9 PM. Turn Any Crash Photo or Supplier PDF Into a Xero-Ready AU Quote in 88 Seconds.
+              Stop Quoting at 9 PM. Get an 88-Second First Draft &amp; Pre-Audit — While Your Estimator Stays in Control.
             </h1>
 
             <p class="aq-lead">
-              Built for Australian smash repairers and independent motor assessors tired of calling 5 wreckers, auditing 4-page Capricorn/Pentana PDFs by hand, and re-keying GST totals into Xero. <strong>AutoQuote AU</strong> compresses 90 minutes of quoting admin into 5 effortless clicks across <strong>163 AU makes &amp; 7,358+ crash parts</strong>.
+              Built for Australian <strong>independent motor assessors</strong> and <strong>private / fleet smash repairers</strong> tired of chasing wreckers, auditing Capricorn/Pentana PDFs by hand, and re-keying GST totals into Xero. <strong>AutoQuote AU</strong> clears the repetitive 80% — generating NTAR/LTAR-aligned drafts that work seamlessly alongside <strong>iBodyshop, IAG ORM, EstImage &amp; AudaNet</strong>.
             </p>
 
             <div class="aq-cta-row">
@@ -311,8 +320,8 @@ const schema = [
 
             <ul class="aq-trust-list" aria-label="Key trial and platform guarantees">
               <li>Zero credit card for 2-Hour Trial (starts on first login)</li>
-              <li>AUD pricing · 10% GST &amp; Xero Australia CSV ready</li>
-              <li>Melbourne Client Desk: <a href="tel:+61423269586">+61 423 269 586</a></li>
+              <li>AUD pricing · 10% GST, Xero AU CSV &amp; Tamper-Proof Audit Stamp</li>
+              <li>Works alongside iBodyshop, IAG ORM, EstImage &amp; AudaNet · <a href="tel:+61423269586">+61 423 269 586</a></li>
             </ul>
           </div>
 
@@ -337,7 +346,7 @@ const schema = [
               <source src="/videos/flagship-autoquote.mp4" type="video/mp4" />
             </video>
             <figcaption class="aq-stage-caption">
-              Real production walkthrough: 3-Zone AI damage isolation, AU OEM parts lookup, and printable A4 Merkle-verified estimate.
+              Real production walkthrough: 3-Zone AI damage isolation, AU OEM parts lookup, and printable Tamper-Proof Audit Stamped A4 estimate.
             </figcaption>
           </figure>
         </div>
@@ -430,7 +439,7 @@ const schema = [
             <div class="aq-proof-img-wrap">
               <img
                 src="/media/flagships/autoquote-merkle-preview.webp"
-                alt="Generated A4 Australian collision estimate for a 2020 Ford Ranger totalling A$8,789.68 Inc-GST with FNV-1a Merkle integrity hash"
+                alt="Generated A4 Australian collision estimate for a 2020 Ford Ranger totalling A$8,789.68 Inc-GST with Tamper-Proof Audit Stamp"
                 width="1100"
                 height="688"
                 loading="lazy"
@@ -441,7 +450,7 @@ const schema = [
               <span class="aq-proof-tag">Court &amp; Insurer-Ready A4 PDF</span>
               <h3>2020 Ford Ranger — A$8,789.68 Inc-GST Proof</h3>
               <p>
-                Blindly isolated the damaged Ford Ranger from a parked background Mini Cooper, matched 5 front OEM panels, calculated 10% GST + labour, and stamped a verifiable Merkle integrity hash.
+                Blindly isolated the damaged Ford Ranger from a parked background Mini Cooper, matched 5 front OEM panels, calculated 10% GST + labour, and stamped a verified Tamper-Proof Audit Stamp.
               </p>
             </figcaption>
           </figure>
@@ -457,7 +466,7 @@ const schema = [
             <div>
               <span class="aq-dl-kicker">PDF Proof #01 · 436 KB</span>
               <strong>2020 Ford Ranger Client Sample Pack (A$8,789.68)</strong>
-              <p>Full blind vision breakdown + printable A4 AU estimate &amp; Merkle proof</p>
+              <p>Full blind vision breakdown + printable A4 AU estimate &amp; Tamper-Proof Audit Stamp</p>
             </div>
             <span class="aq-dl-icon" aria-hidden="true">↓ PDF</span>
           </a>

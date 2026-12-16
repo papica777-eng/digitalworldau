@@ -17,8 +17,8 @@
   const SEGMENTS: SegmentPreset[] = [
     {
       id: 'workshop',
-      label: 'Smash Repair Workshop',
-      shortDesc: 'Panel beaters & estimators cutting quote turnaround from 40+ mins to under 2 mins.',
+      label: 'Private & Fleet Smash Workshop',
+      shortDesc: 'Independent panel shops cutting photo-to-draft turnaround to 88 seconds with ATO/Xero CSV.',
       defaultQuotesPerWeek: 24,
       defaultMinsSaved: 22,
       defaultHourlyRateAud: 110,
@@ -41,8 +41,8 @@
     },
     {
       id: 'fleet',
-      label: 'Not-at-Fault & Fleet Team',
-      shortDesc: 'Multi-seat assessing desk with court-ready Merkle proofs, IAG/Suncorp rules & Xero CSV.',
+      label: 'Insurance-Aligned & Multi-Seat Team',
+      shortDesc: 'Companion pre-audit desk alongside iBodyshop/ORM/EstImage with Tamper-Proof Audit Stamps & Xero CSV.',
       defaultQuotesPerWeek: 75,
       defaultMinsSaved: 25,
       defaultHourlyRateAud: 120,
@@ -107,7 +107,7 @@
       tier: 'STARTER',
       label: 'Solo Assessor (Starter)',
       priceCents: 29_900,
-      weeklyCap: '150 lookups/wk · 1 bound PC · Unlimited Xero CSV',
+      weeklyCap: '150 lookups/wk · 1 bound PC · Unlimited Xero AU CSV',
     };
   });
 
