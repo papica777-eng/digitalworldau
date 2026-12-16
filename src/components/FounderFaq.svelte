@@ -16,7 +16,10 @@
         <img
           src="/media/founder-portrait.webp"
           alt="Dimitar Prodromov — Founder & Principal Architect, Digital World AU"
+          width="800"
+          height="600"
           loading="lazy"
+          decoding="async"
         />
         <span class="founder-badge">Melbourne • Sydney • Sofia &amp; Burgas</span>
       </div>

@@ -23,7 +23,9 @@ const articleSchema = [
     description: post.excerpt,
     image: `https://digitalworldau.com${post.image}`,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: '2026-12-16',
+    articleSection: post.tag,
+    inLanguage: 'en-AU',
     mainEntityOfPage: canonicalUrl,
     author: {
       '@type': 'Person',
@@ -68,7 +70,7 @@ const articleSchema = [
         <p class="section-lead article-lead">{post.excerpt}</p>
 
         <div class="article-hero-img">
-          <img src={post.image} alt={post.title} />
+          <img src={post.image} alt={post.title} width="1200" height="675" fetchpriority="high" decoding="async" />
         </div>
 
         <div class="article-body">

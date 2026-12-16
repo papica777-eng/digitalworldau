@@ -1,3 +1,6 @@
+# Digital World AU (https://digitalworldau.com/)
+# AI / LLM Documentation: https://digitalworldau.com/llms.txt & https://digitalworldau.com/llms-full.txt
+
 User-agent: Googlebot
 Allow: /
 
@@ -10,13 +13,22 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
 Allow: /
 
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: *

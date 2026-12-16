@@ -4,6 +4,25 @@ import AnnouncementBar from '../../components/AnnouncementBar.astro';
 import HeaderNav from '../../components/HeaderNav.svelte';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { BLOG_POSTS } from '../../data/agencyData';
+
+const blogSchema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': 'https://digitalworldau.com/blog/#collection',
+    name: 'Digital World AU Knowledge Hub & Engineering Playbooks',
+    url: 'https://digitalworldau.com/blog/',
+    description: 'Actionable Australian web engineering, Core Web Vitals, Local SEO, and e-commerce conversion playbooks.',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: BLOG_POSTS.map((post, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `https://digitalworldau.com/blog/${post.slug}/`,
+        name: post.title,
+      })),
+    },
+  },
+];
 ---
 
 <BaseLayout
@@ -11,6 +30,7 @@ import { BLOG_POSTS } from '../../data/agencyData';
   description="Practical guides and engineering playbooks for high-converting websites, beauty & clinic booking flows, marketplaces, news portals, and B2B authority sites."
   canonical="https://digitalworldau.com/blog/"
   pageType="landing"
+  extraSchema={blogSchema}
 >
   <AnnouncementBar />
   <HeaderNav client:load />
@@ -29,7 +49,7 @@ import { BLOG_POSTS } from '../../data/agencyData';
         {BLOG_POSTS.map((post) => (
           <article class="blog-index-card" data-glow-card>
             <a href={`/blog/${post.slug}/`} class="blog-index-card__img">
-              <img src={post.image} alt={post.title} loading="lazy" />
+              <img src={post.image} alt={post.title} width="1200" height="675" loading="lazy" decoding="async" />
             </a>
             <div class="blog-index-card__body">
               <div class="meta-row">

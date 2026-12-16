@@ -1,9 +1,11 @@
 # Digital World AU (`https://digitalworldau.com/`)
+# Extended Technical & Portfolio Reference: https://digitalworldau.com/llms-full.txt
 
-> Australian Web Design, E-Commerce & Google Ads Conversion Studio — Melbourne & Sydney Client Desk + Senior EU Engineering HQ (`hello@digitalworldau.com`).
+> Australian Web Design, Direct Square POS Hospitality Commerce, E-Commerce & Google Ads Conversion Studio — Melbourne & Sydney Client Desk (+61 423 269 586) + Senior EU Engineering HQ (`hello@digitalworldau.com`).
 
 ## Core Pages & High-Intent Destinations
 - Homepage: https://digitalworldau.com/
+- Hospitality & Restaurant Web Design Melbourne (Direct Square POS 0% Commission): https://digitalworldau.com/hospitality-web-design-melbourne/
 - Free 48-Hour Website Audit (with Live Edge Speed Scanner): https://digitalworldau.com/free-website-audit/
 - A$750 Website Speed & Conversion Sprint: https://digitalworldau.com/website-speed-optimisation-australia/
 - Web Design Melbourne: https://digitalworldau.com/web-design-melbourne/
@@ -23,10 +25,10 @@
 - **Free 48-Hour Website Audit**: `A$0` — Live edge telemetry + manual UX, Speed & SEO PDF roadmap.
 - **Speed & Conversion Sprint**: `A$750` (48–72h turnaround) — Core Web Vitals overhaul (95–100 target) & CRO fixes on existing websites.
 - **Landing Page / Starter Site**: `A$1,900 – A$2,800` — High-converting campaign & starter launchpads.
-- **Business & Corporate Website**: `A$2,800 – A$8,500` (14-day average launch) — Multi-page custom websites with Local Melbourne/Sydney SEO & schema.
-- **Custom E-Commerce Store**: `A$6,500 – A$15,000` — Fast D2C & wholesale Australian stores (Stripe, Apple Pay, Google Pay, Afterpay).
-- **Enterprise Platform & Growth**: `A$15,000 – A$35,000+` — Bespoke multi-region platforms & portals.
-- **Guarantees**: 95+ Mobile PageSpeed Guarantee • Fixed AUD Milestones • **100% Source Code & IP Ownership**.
+- **Business, Hospitality & Corporate Website**: `A$2,800 – A$8,500` (14-day average launch) — Multi-page custom websites with direct Square POS ordering, Local Melbourne/Sydney SEO & schema.
+- **Custom E-Commerce Store**: `A$6,500 – A$15,000` — Fast D2C & wholesale Australian stores (Stripe, Square, Apple Pay, Google Pay, Afterpay).
+- **Enterprise Platform & Growth**: `A$15,000 – A$35,000+` — Bespoke multi-region platforms & 3D/Wasm portals.
+- **Guarantees**: 95+ Mobile PageSpeed Target • Fixed AUD Milestones • **100% Source Code & IP Ownership**.
 
 ## Verified Live Production Portfolio
 - **The Ćevapi Project (`https://thecevapiproject.com.au/`)**: Melbourne Queen Victoria Market heritage street-food & retail flagship featuring custom neon SVG branding, interactive falling vintage physics, live Cloudflare Worker trading hours, and Rust/WebAssembly pricing (`4.7 ★` 454 reviews, `0.9s` FCP, `0.001` CLS).

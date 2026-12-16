@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import HeaderNav from '../components/HeaderNav.svelte';
+import PricingPackages from '../components/PricingPackages.astro';
+import QuoteForm from '../components/QuoteForm.svelte';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const FAQS = [
+  {
+    q: 'How does direct Square POS online ordering save Melbourne venues 28–35% per order?',
+    a: 'Instead of paying UberEats, DoorDash, or third-party ordering apps 28–35% commission on every pickup or QR table order, we connect your custom Astro website straight into your existing Square for Restaurants POS and kitchen printer (KDS) via Cloudflare Edge API + HMAC-SHA256 webhooks—so you pay 0% marketplace commission and keep 100% of your customer data.',
+  },
+  {
+    q: 'Why build on Astro + Cloudflare Edge instead of a WordPress + Square Online redirect?',
+    a: 'WordPress + Elementor sites commonly take 3.5–5.5 seconds to load on Melbourne 4G/5G phones and bounce diners out to a generic Square Online URL. Our Astro 5 + Svelte 5 hospitality builds load in under 0.9 seconds, keep guests inside your branded venue experience from menu to Apple Pay checkout, and ship in ~14 days instead of 12 weeks.',
+  },
+  {
+    q: 'Do you have live Melbourne hospitality websites we can inspect right now?',
+    a: 'Yes. Inspect The Ćevapi Project (thecevapiproject.com.au — Queen Victoria Market flagship, 4.7★ 454 Google reviews, 0.9s mobile FCP, live Cloudflare Worker trading hours) and ORIGIGI Street Food (origigi.digitalworldau.com — Prahran Market direct Square POS ordering deck, AI venue concierge, and interactive Three.js 3D packaging studio).',
+  },
+  {
+    q: 'Do we own 100% of the source code, domain, customer list, and Local Melbourne SEO?',
+    a: 'Yes—100% source code, Git repository, domain, Square customer directory, and structured Melbourne Local SEO (Google Business Profile alignment, Restaurant/Menu JSON-LD, suburb targeting) belong exclusively to your hospitality group with zero vendor lock-in.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'Service',
+    name: 'Hospitality, Restaurant & Direct Square POS Web Design Melbourne',
+    serviceType: 'Hospitality Web Design & Direct POS Ordering Integration',
+    provider: { '@id': 'https://digitalworldau.com/#organization' },
+    areaServed: [
+      { '@type': 'City', name: 'Melbourne' },
+      { '@type': 'State', name: 'Victoria' },
+      { '@type': 'Country', name: 'Australia' },
+    ],
+    description:
+      'Sub-second Melbourne restaurant, cafe, market stall, and street-food websites with direct Square POS online & QR ordering (0% commission), AI concierge, 3D packaging studios, and Local Melbourne SEO.',
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'AUD',
+      lowPrice: '2750',
+      highPrice: '8500',
+      offerCount: '3',
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Hospitality & Restaurant Web Design Melbourne — Direct Square POS Ordering | Digital World AU"
+  description="Commission-free Square POS online & QR ordering websites for Melbourne restaurants, cafes, and street-food brands. Sub-second mobile speed, AI venue concierge & Local SEO in 14 days."
+  canonical="https://digitalworldau.com/hospitality-web-design-melbourne/"
+  pageType="landing"
+  keywords="restaurant website design Melbourne, hospitality web design Melbourne, Square POS website integration Australia, 0% commission online ordering Melbourne, cafe website Melbourne, Prahran Market QVM hospitality website"
+  extraSchema={schema}
+>
+  <AnnouncementBar />
+  <HeaderNav client:load />
+
+  <main>
+    <section class="section landing-hero">
+      <div class="container">
+        <span class="eyebrow">Melbourne Hospitality • 0% Commission Square POS • 14-Day Launch</span>
+        <h1 class="section-title">Restaurant &amp; Hospitality Websites That Route Straight to Your Kitchen Printer.</h1>
+        <p class="section-lead">
+          Stop surrendering 28–35% of every pickup and QR order to delivery apps—or waiting 12 weeks for a slow WordPress redirect. We engineer sub-second Melbourne hospitality flagships wired straight into <strong>Square POS &amp; KDS</strong>, backed by AI menu concierges and Melbourne Local SEO.
+        </p>
+
+        <div class="landing-actions">
+          <a href="#contact" class="btn btn-primary" data-preset-service="E-Commerce Store" data-preset-budget="2">
+            Scope Your Hospitality Website →
+          </a>
+          <a href="/free-website-audit/" class="btn btn-ghost">Free 48h Speed &amp; SEO Audit</a>
+        </div>
+
+        <div class="proof-strip">
+          <a href="https://thecevapiproject.com.au/" target="_blank" rel="noopener" class="proof-card" data-glow-card>
+            <strong>thecevapiproject.com.au ↗</strong>
+            <span>Queen Victoria Market Flagship · 4.7★ (454) · 0.9s Mobile FCP &amp; Live Hours</span>
+          </a>
+          <a href="https://origigi.digitalworldau.com/" target="_blank" rel="noopener" class="proof-card" data-glow-card>
+            <strong>origigi.digitalworldau.com ↗</strong>
+            <span>Prahran Market Direct Square POS Ordering · 0% Commission · AI Concierge</span>
+          </a>
+          <a href="https://origigi.digitalworldau.com/packaging/" target="_blank" rel="noopener" class="proof-card" data-glow-card>
+            <strong>ORIGIGI 3D Packaging Lab ↗</strong>
+            <span>13 Live Three.js 3D PBR Box &amp; Sleeve CAD Inspection Models</span>
+          </a>
+          <a href="/web-design-melbourne/" class="proof-card" data-glow-card>
+            <strong>Melbourne Studio Desk →</strong>
+            <span>Local Melbourne Support (+61 423 269 586) &amp; Overnight EU Engineering</span>
+          </a>
+        </div>
+
+        <div class="deliverables-grid">
+          <article class="deliv-card" data-glow-card>
+            <h3>01 • Direct Square POS &amp; KDS Routing</h3>
+            <p>Pickup, local delivery, and table QR orders flow straight into your Square POS &amp; kitchen printer with Apple Pay / Google Pay checkout and HMAC-SHA256 webhook verification—0% third-party tax.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>02 • Sub-Second Mobile Menu &amp; AI Concierge</h3>
+            <p>Hungry diners on 4G near QVM, Prahran, Fitzroy, or South Yarra see your visual menu in under 0.9 seconds, with an optional AI venue concierge answering allergen, group booking, and catering questions 24/7.</p>
+          </article>
+          <article class="deliv-card" data-glow-card>
+            <h3>03 • Melbourne Local SEO &amp; Google Maps Sync</h3>
+            <p>Clean Restaurant / FoodEstablishment JSON-LD, live Cloudflare Worker trading hours, zero-404 legacy URL redirects, and suburb-intent pages engineered to capture high-intent Melbourne dining searches.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <PricingPackages />
+
+    <section class="section faq-landing">
+      <div class="container faq-narrow">
+        <span class="eyebrow">Melbourne Hospitality FAQ</span>
+        <h2 class="section-title">Questions Melbourne venue owners &amp; investors ask first</h2>
+        <div class="faq-stack">
+          {FAQS.map((f) => (
+            <details class="faq-box">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="cross-links">
+          <span>Also explore:</span>
+          <a href="/web-design-melbourne/">Web Design Melbourne</a>
+          <a href="/ecommerce-australia/">E-Commerce Australia</a>
+          <a href="/website-speed-optimisation-australia/">A$750 Speed Sprint</a>
+          <a href="/free-website-audit/">Free 48h Website Audit</a>
+        </div>
+      </div>
+    </section>
+
+    <QuoteForm
+      client:visible
+      defaultScope="E-Commerce Store"
+      defaultMode="quote"
+      eyebrow="Melbourne Hospitality Desk"
+      heading="Launch a direct Square POS website for your Melbourne venue."
+    />
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  @use '../styles/mixins' as *;
+
+  .landing-hero {
+    padding-bottom: 2rem;
+
+    .section-title {
+      max-width: 22ch;
+    }
+
+    .section-lead {
+      max-width: 68ch;
+      margin-bottom: 2rem;
+    }
+  }
+
+  .landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .proof-strip {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    margin-bottom: 2.5rem;
+
+    @include respond-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .proof-card {
+    @include interactive-card;
+    border-radius: $radius-md;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    strong {
+      color: $accent-emerald;
+      font-size: 0.96rem;
+    }
+
+    span {
+      font-size: 0.82rem;
+      color: $text-secondary;
+    }
+  }
+
+  .deliverables-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+
+    @include respond-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .deliv-card {
+    @include interactive-card;
+    padding: 1.5rem;
+
+    h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.12rem;
+      color: #ffffff;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: $text-secondary;
+      line-height: 1.6;
+    }
+  }
+
+  .faq-narrow {
+    max-width: 860px;
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-box {
+    @include glass-surface;
+    border-radius: $radius-md;
+    padding: 1.1rem 1.35rem;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: $text-secondary;
+    }
+  }
+
+  .cross-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+    align-items: center;
+    font-size: 0.84rem;
+    color: $text-muted;
+
+    a {
+      color: $accent-blue-light;
+      text-decoration: underline;
+
+      &:hover {
+        color: $accent-emerald;
+      }
+    }
+  }
+</style>

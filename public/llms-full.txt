@@ -1,0 +1,46 @@
+# Digital World AU — Full Engineering, Portfolio & Pricing Knowledge Base (llms-full.txt)
+
+Canonical URL: https://digitalworldau.com/
+Australian Client Desk: Melbourne & Sydney Partner Network (+61 423 269 586 | Call & WhatsApp)
+Senior EU Engineering HQ: 6 Trapezitsa St, 8200 Pomorie & Sofia, Bulgaria, EU (+359 896 849 882)
+Email: hello@digitalworldau.com
+Founder & Lead Architect: Dimitar Prodromov (ORCID: 0009-0004-8070-1348 | GitHub: https://github.com/papica777-eng)
+Last Updated: 2026-12-16
+
+---
+
+## 1. Engineering Advantage vs Traditional WordPress Agencies in Australia
+- **Modern Sovereign Stack**: Astro 5 (zero-JS static SEO shell) + Modular Dart SCSS + Svelte 5 reactive islands + compiled Rust/WebAssembly (`wasm32-unknown-unknown`) + Cloudflare Pages Melbourne & Sydney Edge PoPs.
+- **14-Day Average Launch vs 12-Week WordPress Cycles**: Overnight AU/EU delivery (local Melbourne desk during AEST hours + senior European engineering while Australia sleeps).
+- **Sub-Second Mobile Core Web Vitals**: `< 0.9s` mobile paint speeds, `0.001` CLS, and higher Google Ads Quality Scores that cut wasted Cost-Per-Click across competitive Melbourne & Sydney markets.
+- **100% Ownership**: Zero platform lock-in, zero bloated plugin security risk, 100% Git repository, design system, and domain IP transferred to the client.
+
+---
+
+## 2. Live Verified Production Case Studies
+
+### 2.1 The Ćevapi Project (`https://thecevapiproject.com.au/`)
+- **Location**: Queen Victoria Market, Melbourne VIC (`4.7 ★` across 454 Google reviews).
+- **Architecture**: Astro 5 + Svelte 5 + interactive falling vintage Balkan physics + live Cloudflare Worker QVM trading hours + Rust/Wasm atomic pricing + responsive WebP delivery (`0.9s` mobile FCP, `0.001` CLS).
+
+### 2.2 ORIGIGI Street Food (`https://origigi.digitalworldau.com/` & `/packaging/`)
+- **Location**: Prahran Market, Melbourne VIC.
+- **Architecture**: Zero-reload 6-panel hospitality deck, direct Cloudflare Edge Square POS & KDS checkout (`0%` UberEats/DoorDash commission), HMAC-SHA256 webhook verification, AI venue concierge, and a dedicated Three.js 3D PBR packaging lab for 13 CAD box & sleeve manufacturing models.
+
+### 2.3 CPT MMA & Canine Melbourne (`https://cptmma.com/` & `/canine/`)
+- **Location**: Melbourne VIC (led by ONE Championship veteran Sotir Kichukov).
+- **Architecture**: Dual-division combat academy & 10-week K9 client progress portal with `0.78s` mobile load, application-only intake funnel, and custom AI concierge.
+
+### 2.4 AETERNA Sovereign Platform (`https://aeterna.website/` & `/bio` & `/pqc`)
+- **Domain**: European Deep-Tech Biocompute & Post-Quantum Cybersecurity (EU DORA / NIS2 / NIST FIPS 203 & 204).
+- **Architecture**: Compiled 310 K Rust/WebAssembly 3D Molecular Biophysics viewer (`PDB: 7RPZ`, `1TUP`, `1M2Z`, AlphaFold v6), 8K WebGL2 scenes, and sub-second Cloudflare Edge delivery.
+
+---
+
+## 3. Services & Fixed AUD Packages
+1. **Free 48-Hour Website Audit (`/free-website-audit/`)**: `A$0` — Live edge speed scanner + manual senior UX, Speed & SEO PDF report.
+2. **Speed & Conversion Sprint (`/website-speed-optimisation-australia/`)**: `A$750` (48–72h) — Core Web Vitals overhaul on existing WordPress, Shopify, or custom websites.
+3. **Hospitality & Direct Square POS Websites (`/hospitality-web-design-melbourne/`)**: `A$2,750 – A$8,500` — Commission-free Square POS/KDS ordering, AI concierge, 3D packaging & Melbourne Local SEO.
+4. **Melbourne & Sydney Business Websites (`/web-design-melbourne/`, `/web-design-sydney/`, `/web-design-tradies-melbourne/`)**: `A$1,900 – A$8,500` — Sub-second local lead-generation sites with suburb SEO & GTM Enhanced Conversions.
+5. **Custom Australian E-Commerce (`/ecommerce-australia/`)**: `A$6,500 – A$15,000` — Stripe, Square, Apple Pay, Google Pay & Afterpay AUD storefronts.
+6. **Managed Care & Local Melbourne SEO Retainers**: From `A$250–A$500/mo` — Google Search Console management, suburb SEO growth, Cloudflare edge tuning & priority updates.

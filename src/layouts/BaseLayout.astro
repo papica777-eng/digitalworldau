@@ -9,14 +9,20 @@ interface Props {
   description?: string;
   canonical?: string;
   pageType?: 'home' | 'legal' | 'landing' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  keywords?: string;
   extraSchema?: Record<string, unknown>[];
 }
 
 const {
   title = 'Digital World AU — High-Converting Web Design, E-Commerce & Audits (Melbourne & Sydney)',
-  description = 'Sub-second websites, custom online stores, and free 48-hour speed & SEO audits for Australian businesses. Fixed AUD pricing, overnight AU/EU delivery & 100% IP ownership.',
+  description = 'Sub-second websites, direct Square POS hospitality platforms, custom online stores, and free 48-hour speed & SEO audits for Australian businesses. Fixed AUD pricing, 14-day launch & 100% IP ownership.',
   canonical = 'https://digitalworldau.com/',
   pageType = 'home',
+  ogImage: rawOgImage = '/media/og-card-v3.jpg',
+  ogImageAlt = 'Digital World AU — Melbourne & Sydney Web Engineering, Direct Square POS Hospitality & Sub-Second E-Commerce',
+  keywords = 'web design Melbourne, web design Sydney, Australian e-commerce development, hospitality website design Melbourne, Square POS online ordering Australia, Astro Svelte web agency Australia, website speed optimisation Australia, free website audit Melbourne',
   extraSchema = [],
 } = Astro.props;
 
@@ -25,8 +31,9 @@ const gtmId = (import.meta.env.PUBLIC_GTM_ID || 'GTM-KHPCXK3R').trim();
 const gadsId = (import.meta.env.PUBLIC_GADS_ID || 'AW-18599905732').trim();
 const gadsLeadLabel = (import.meta.env.PUBLIC_GADS_LEAD_LABEL || 'TGW8CObs6sAdEMSTkKVF').trim();
 
-const ogImage = 'https://digitalworldau.com/media/og-card-v2.jpg';
+const ogImage = rawOgImage.startsWith('http') ? rawOgImage : `https://digitalworldau.com${rawOgImage}`;
 
+const cleanPageTitle = title.replace(' | Digital World AU', '').replace(' — Digital World AU', '');
 const breadcrumbItems =
   pageType === 'home'
     ? [
@@ -37,33 +44,82 @@ const breadcrumbItems =
           item: 'https://digitalworldau.com/',
         },
       ]
-    : [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Digital World AU',
-          item: 'https://digitalworldau.com/',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: title.replace(' | Digital World AU', '').replace(' — Digital World AU', ''),
-          item: canonical,
-        },
-      ];
+    : pageType === 'article'
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Digital World AU',
+            item: 'https://digitalworldau.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Knowledge Hub',
+            item: 'https://digitalworldau.com/blog/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: cleanPageTitle,
+            item: canonical,
+          },
+        ]
+      : [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Digital World AU',
+            item: 'https://digitalworldau.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: cleanPageTitle,
+            item: canonical,
+          },
+        ];
 
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'ProfessionalService',
     '@id': 'https://digitalworldau.com/#organization',
     name: 'Digital World AU',
+    alternateName: 'Digital World Australia Web & Conversion Studio',
     url: 'https://digitalworldau.com/',
-    logo: ogImage,
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://digitalworldau.com/media/og-card-v3.jpg',
+      width: 1200,
+      height: 630,
+    },
     image: ogImage,
     description,
     email: 'hello@digitalworldau.com',
     telephone: '+61 423 269 586',
     priceRange: 'A$750 – A$35,000',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: -37.8136,
+      longitude: 144.9631,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '08:00',
+        closes: '20:00',
+      },
+    ],
+    knowsAbout: [
+      'Custom Web Design Melbourne & Sydney',
+      'Direct Square POS Hospitality Ordering (0% Commission)',
+      'Astro 5, Svelte 5 & Rust/WebAssembly Web Engineering',
+      'Core Web Vitals & Google PageSpeed 95-100 Optimisation',
+      'Australian Local SEO & Structured Data Architecture',
+      'Three.js 3D PBR Product & Packaging Showcases',
+      'Stripe, Apple Pay & Afterpay Australian E-Commerce',
+    ],
     founder: {
       '@type': 'Person',
       name: 'Dimitar Prodromov',
@@ -124,6 +180,7 @@ const graph: Record<string, unknown>[] = [
     areaServed: [
       { '@type': 'City', name: 'Melbourne' },
       { '@type': 'City', name: 'Sydney' },
+      { '@type': 'City', name: 'Brisbane' },
       { '@type': 'Country', name: 'Australia' },
       { '@type': 'Place', name: 'Europe' },
     ],
@@ -154,9 +211,26 @@ const graph: Record<string, unknown>[] = [
     url: 'https://digitalworldau.com/',
     name: 'Digital World AU',
     inLanguage: 'en-AU',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-16',
     publisher: {
       '@id': 'https://digitalworldau.com/#organization',
+    },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'en-AU',
+    dateModified: '2026-12-16',
+    isPartOf: { '@id': 'https://digitalworldau.com/#website' },
+    about: { '@id': 'https://digitalworldau.com/#organization' },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: ogImage,
+      width: 1200,
+      height: 630,
     },
   },
   {
@@ -213,9 +287,19 @@ const structuredData = {
     <meta name="google-site-verification" content="bdmpPW3WH7zQk9GxVp6OhjqEzUDOkWGpxyBNtGHSmEs" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Dimitar Prodromov · Digital World AU" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="geo.region" content="AU-VIC" />
+    <meta name="geo.placename" content="Melbourne" />
+    <meta name="geo.position" content="-37.8136;144.9631" />
+    <meta name="ICBM" content="-37.8136, 144.9631" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en-AU" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -235,16 +319,17 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Digital World AU — High-Converting Websites, E-Commerce & Google Ads Agency"
-    />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
