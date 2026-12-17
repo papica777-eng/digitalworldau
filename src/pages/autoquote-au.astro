@@ -1504,3 +1504,24 @@ const schema = [
     }
   }
 </style>
+
+<script is:inline>
+  (() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const rawRef = (params.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (rawRef) {
+        window.localStorage.setItem('dw_aq_ref', rawRef);
+      }
+      const activeRef = rawRef || (window.localStorage.getItem('dw_aq_ref') || '').trim().toUpperCase();
+      if (!activeRef) return;
+      document.querySelectorAll('a[href*="autoquote.digitalworldau.com"]').forEach((el) => {
+        try {
+          const u = new URL(el.getAttribute('href') || '');
+          u.searchParams.set('ref', activeRef);
+          el.setAttribute('href', u.toString());
+        } catch {}
+      });
+    } catch {}
+  })();
+</script>
