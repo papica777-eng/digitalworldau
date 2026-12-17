@@ -32,6 +32,10 @@ const gadsId = (import.meta.env.PUBLIC_GADS_ID || 'AW-18599905732').trim();
 const gadsLeadLabel = (import.meta.env.PUBLIC_GADS_LEAD_LABEL || 'TGW8CObs6sAdEMSTkKVF').trim();
 
 const ogImage = rawOgImage.startsWith('http') ? rawOgImage : `https://digitalworldau.com${rawOgImage}`;
+const isAutoQuotePage = canonical.includes('/autoquote-au') || Astro.url.pathname.startsWith('/autoquote-au');
+const waHref = isAutoQuotePage
+  ? 'https://wa.me/61423269586?text=G%27day%20Melbourne%20Desk%2C%20I%27d%20like%20to%20test%20AutoQuote%20AU%20(Free%202-Hour%20Trial%20%2F%20Capricorn%20PDF%20Audit).'
+  : 'https://wa.me/61423269586?text=Hi%20Digital%20World%20AU%2C%20I%27d%20like%20to%20discuss%20a%20website%20or%20free%2048h%20audit.';
 
 const cleanPageTitle = title.replace(' | Digital World AU', '').replace(' — Digital World AU', '');
 const breadcrumbItems =
@@ -420,7 +424,7 @@ const structuredData = {
     <div class="desktop-connect-dock" aria-label="Direct Melbourne Desk Contact Options">
       <div class="dock-menu" role="region" aria-label="Instant contact actions">
         <a
-          href="https://wa.me/61423269586?text=Hi%20Digital%20World%20AU%2C%20I%27d%20like%20to%20discuss%20a%20website%20or%20free%2048h%20audit."
+          href={waHref}
           target="_blank"
           rel="noopener"
           class="dock-item dock-item--wa"
@@ -428,14 +432,34 @@ const structuredData = {
           <strong>WhatsApp AU Desk ↗</strong>
           <span>Fastest reply (+61 423 269 586)</span>
         </a>
-        <a href="/#contact" data-preset-call class="dock-item">
-          <strong>Book 15-Min Call →</strong>
-          <span>Melbourne / Sydney AEST slots</span>
-        </a>
-        <a href="/#contact" data-preset-audit class="dock-item">
-          <strong>Free 48-Hour Audit →</strong>
-          <span>2 fields • zero obligation</span>
-        </a>
+        {isAutoQuotePage ? (
+          <>
+            <a
+              href="https://autoquote.digitalworldau.com/?ref=DIGITALWORLD"
+              target="_blank"
+              rel="noopener"
+              class="dock-item"
+            >
+              <strong>Start Free 2-Hr Trial →</strong>
+              <span>No card · starts on 1st login</span>
+            </a>
+            <a href="#autoquote-enquiry" class="dock-item">
+              <strong>Book 15-Min Live Demo →</strong>
+              <span>Melbourne AEST/AEDT slots</span>
+            </a>
+          </>
+        ) : (
+          <>
+            <a href="/#contact" data-preset-call class="dock-item">
+              <strong>Book 15-Min Call →</strong>
+              <span>Melbourne / Sydney AEST slots</span>
+            </a>
+            <a href="/#contact" data-preset-audit class="dock-item">
+              <strong>Free 48-Hour Audit →</strong>
+              <span>2 fields • zero obligation</span>
+            </a>
+          </>
+        )}
         <button type="button" class="dock-item dock-item--copy" data-copy-phone="+61 423 269 586">
           <strong>Copy AU Number</strong>
           <span>+61 423 269 586</span>
@@ -446,11 +470,11 @@ const structuredData = {
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
         </svg>
-        <span>AU Desk</span>
+        <span>{isAutoQuotePage ? 'Melbourne Desk' : 'AU Desk'}</span>
       </button>
     </div>
 
-    <!-- Mobile Sticky Dual-Conversion Bar (Call + WhatsApp + Free Audit) -->
+    <!-- Mobile Sticky Dual-Conversion Bar (Call + WhatsApp + Primary Action) -->
     <nav class="mobile-sticky-cta" aria-label="Quick mobile contact actions">
       <a href="tel:+61423269586" class="mcta-btn mcta-btn--call">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
@@ -459,16 +483,27 @@ const structuredData = {
         <span>Call AU</span>
       </a>
       <a
-        href="https://wa.me/61423269586?text=Hi%20Digital%20World%20AU%2C%20I%27d%20like%20a%20quote%20or%20free%2048h%20website%20audit."
+        href={waHref}
         target="_blank"
         rel="noopener"
         class="mcta-btn mcta-btn--wa"
       >
         <span>WhatsApp</span>
       </a>
-      <a href="/#contact" data-preset-audit class="mcta-btn mcta-btn--audit">
-        <span>Free 48h Audit →</span>
-      </a>
+      {isAutoQuotePage ? (
+        <a
+          href="https://autoquote.digitalworldau.com/?ref=DIGITALWORLD"
+          target="_blank"
+          rel="noopener"
+          class="mcta-btn mcta-btn--audit"
+        >
+          <span>Free 2-Hr Trial →</span>
+        </a>
+      ) : (
+        <a href="/#contact" data-preset-audit class="mcta-btn mcta-btn--audit">
+          <span>Free 48h Audit →</span>
+        </a>
+      )}
     </nav>
 
     <style is:global lang="scss">
