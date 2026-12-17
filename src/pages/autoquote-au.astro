@@ -26,7 +26,7 @@ const BENCHMARK_STATS = [
   {
     value: '88-Sec Draft',
     label: 'First Draft & Pre-Audit',
-    sub: 'Estimator stays in control · 10% GST, Xero AU CSV & Tamper-Proof Audit Stamp',
+    sub: 'Estimator stays in control · 10% GST, Xero & MYOB AU CSV, DMS CSV & Tamper-Proof Stamp',
   },
 ];
 
@@ -35,11 +35,11 @@ const BUYER_TRACKS = [
     kicker: '01 · Independent Motor Assessors & Quote Auditors',
     title: 'Audit Capricorn & Pentana PDFs in One Click',
     summary:
-      'Fastest Day-1 ROI: drop in any Capricorn or Pentana DMS repair quote PDF. AutoQuote AU parses every line item, benchmarks parts against live AU wrecker & eBay AU market pricing, flags inflated rates (e.g. A$604+ on a single claim), and runs IAG/NRMA (65% threshold), Suncorp & Allianz write-off pre-audits.',
+      'Fastest Day-1 ROI: drop in any Capricorn or Pentana DMS dealer/repair quote PDF. AutoQuote AU extracts Dealer List RRP vs Capricorn Trade Net margins, flags EX CHINA NO ETA backorder & 45-day credit-hire demurrage traps, benchmarks live AU wrecker & eBay AU market pricing, and runs 6-insurer write-off, Pickles/Manheim salvage & Austroads WOVR pre-audits.',
     bullets: [
-      '1-Click PDF Quote Auditor with instant AUD savings summary',
-      'Insurer write-off & total-loss pre-audit (IAG/NRMA, Suncorp, Allianz)',
-      'Tamper-Proof Audit Stamp embedded on every A4 assessor report',
+      '1-Click Capricorn List-vs-Net margin & Backorder Demurrage PDF Auditor',
+      '6 AU insurer thresholds (IAG/NRMA, Suncorp, Allianz, QBE, RACQ/RAA, Youi) + Salvage & WOVR',
+      'AS 5732:2022 EV high-voltage compliance check & MVIRI Code A4 Audit Stamp',
     ],
     tierTag: 'Recommended: PRO — A$449 / 30 days',
   },
@@ -84,7 +84,7 @@ const PLANS = [
       '25 part lookups (max 12 results/query) + full Rego/VIN builder',
       '1 free taste of PDF Quote Auditor & Insurer Write-Off Pre-Audit',
       '1 free taste of Bulk eBay AU Audit & ATO Tax Invoice / Xero AU CSV',
-      '42 NTAR/LTAR-aligned AU panel & paint labour times built in',
+      '50 NTAR/LTAR & AS 5732:2022 EV AU labour operations built in',
     ],
   },
   {
@@ -99,8 +99,8 @@ const PLANS = [
     features: [
       '150 part lookups per week (rolling 7 days · 1 bound PC)',
       '163 AU makes · 2,047 models + local AU crash-parts seed',
-      'Live AU Wrecker & eBay AU Feed + 42 NTAR/LTAR-aligned labour times',
-      'Unlimited White-Label A4 Estimate, ATO Tax Invoice & Xero AU CSV',
+      'Live AU Wrecker & eBay AU Feed + 50 NTAR/LTAR & AS 5732 EV labour times',
+      'Unlimited White-Label A4 Estimate, ATO Tax Invoice, Xero AU & MYOB AU CSV',
       'Dealer / PartsCheck-format CSV Importer + 1 free PDF Auditor taste',
     ],
   },
@@ -115,9 +115,9 @@ const PLANS = [
     ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=PRO',
     features: [
       '400 part lookups per week (rolling 7 days · 2 bound PCs)',
-      'UNLIMITED 1-Click PDF Quote Auditor (flags overquotes + AUD savings)',
-      'UNLIMITED Insurer Write-Off Pre-Audit (IAG/NRMA, Suncorp, Allianz)',
-      'UNLIMITED Bulk eBay AU Parts Audit & Xero Australia Invoice CSV',
+      'UNLIMITED 1-Click Capricorn List-vs-Net & Backorder Demurrage PDF Auditor',
+      'UNLIMITED 6-Insurer Write-Off, Salvage Break-Even & Austroads WOVR Pre-Audit',
+      'UNLIMITED Bulk eBay AU Audit + Xero AU, MYOB AU & Universal DMS CSV',
       'Custom B2B / Dealer / PartsCheck-compatible CSV & REST Connectors',
     ],
   },
@@ -148,8 +148,8 @@ const COMPARISON_ROWS = [
   },
   {
     capability: 'Supplier PDF Auditing',
-    legacy: 'Line-by-line manual checking in spreadsheets (30–60 mins per quote)',
-    autoquote: '1-Click Capricorn / Pentana PDF parser flags parts overquotes & exact AUD savings',
+    legacy: 'Line-by-line manual checking in spreadsheets; misses NO ETA backorder demurrage traps',
+    autoquote: '1-Click Capricorn / Pentana PDF parser extracts List RRP vs Trade Net margin & flags EX CHINA NO ETA credit-hire risk',
   },
   {
     capability: 'Australian Parts & Wrecker Sourcing',
@@ -162,14 +162,14 @@ const COMPARISON_ROWS = [
     autoquote: 'Works alongside iBodyshop, IAG ORM, EstImage & AudaNet with NTAR/LTAR-aligned pre-audit drafts',
   },
   {
-    capability: 'Insurer Write-Off Pre-Audit',
-    legacy: 'Manual checks; risk of stripping cars that breach the 65% threshold',
-    autoquote: 'Deterministic pre-audit for IAG/NRMA (65% threshold), Suncorp & Allianz before strip-down',
+    capability: 'Insurer Write-Off & EV Safety',
+    legacy: 'Manual checks; risk of stripping 65% economic write-offs or omitting AS 5732 EV safety lines',
+    autoquote: '6 AU insurer profiles + Pickles/Manheim salvage break-even + Austroads WOVR + AS 5732:2022 EV HV safety checks',
   },
   {
-    capability: 'Accounting & Evidence',
-    legacy: 'Re-keying into Xero; plain PDFs without tamper protection',
-    autoquote: '1-Click ATO Tax Invoice, Xero Australia Sales Invoice CSV (Zero Re-Keying) & Tamper-Proof Audit Stamp',
+    capability: 'Accounting & DMS Exports',
+    legacy: 'Re-keying into Xero or MYOB; plain PDFs without MVIRI sign-off or tamper protection',
+    autoquote: '1-Click ATO Tax Invoice, Xero AU CSV, MYOB AU CSV, Universal DMS CSV & MVIRI Code A4 Audit Stamp',
   },
   {
     capability: 'Lock-In & Pricing',
