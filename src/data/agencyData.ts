@@ -106,8 +106,8 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     num: '01',
     name: 'The Ćevapi Project',
     shortName: 'The Ćevapi Project',
-    domain: 'thecevapiproject.com.au',
-    liveUrl: 'https://thecevapiproject.com.au/',
+    domain: 'cevapi.digitalworldau.com',
+    liveUrl: 'https://cevapi.digitalworldau.com/',
     industry: 'Hospitality & Food',
     category: 'Brand Flagship & Retail Hub',
     location: 'Queen Victoria Market, Melbourne VIC',
@@ -833,8 +833,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     stack: ['Astro 5 + Svelte 5', 'Interactive Physics', 'Rust / WebAssembly'],
     summary:
       '1970s Balkan street nostalgia & retail flagship at Queen Victoria Market with falling vintage physics, kinetic typography, live Cloudflare trading hours, and sub-second mobile speed.',
-    liveUrl: 'https://thecevapiproject.com.au/',
-    liveDomain: 'thecevapiproject.com.au',
+    liveUrl: 'https://cevapi.digitalworldau.com/',
+    liveDomain: 'cevapi.digitalworldau.com',
     isConcept: false,
   },
   {
@@ -890,9 +890,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 export const CASE_STUDIES = [
   {
     tag: 'Live Melbourne Hospitality Flagship',
-    client: 'The Ćevapi Project (thecevapiproject.com.au)',
-    liveUrl: 'https://thecevapiproject.com.au/',
-    liveDomain: 'thecevapiproject.com.au',
+    client: 'The Ćevapi Project (cevapi.digitalworldau.com)',
+    liveUrl: 'https://cevapi.digitalworldau.com/',
+    liveDomain: 'cevapi.digitalworldau.com',
     video: '/videos/flagship-cevapi.mp4',
     poster: '/media/flagships/cevapi-desktop-hero.webp',
     headline: '1970s Balkan street nostalgia, interactive vintage physics & sub-second QVM flagship',
@@ -1108,8 +1108,8 @@ export const TESTIMONIALS: ClientTestimonial[] = [
     video: '/videos/flagship-cevapi.mp4',
     monogram: 'TC',
     accent: '#f59e0b',
-    liveUrl: 'https://thecevapiproject.com.au/',
-    liveDomain: 'thecevapiproject.com.au',
+    liveUrl: 'https://cevapi.digitalworldau.com/',
+    liveDomain: 'cevapi.digitalworldau.com',
     quote:
       'Two bespoke Melbourne hospitality flagships built without WordPress bloat — combining interactive falling vintage physics, direct Square POS checkout with 0% delivery app commissions, and a Three.js 3D packaging studio.',
   },
