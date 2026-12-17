@@ -78,7 +78,7 @@ const PLANS = [
     badge: 'No Card Required',
     highlight: false,
     ctaLabel: 'Start 2-Hour Trial →',
-    ctaHref: 'https://autoquote.digitalworldau.com/?mode=trial&ref=DIGITALWORLD',
+    ctaHref: 'https://autoquoteservice.com.au/?mode=trial&ref=DIGITALWORLD',
     features: [
       'Timer starts ONLY when you first sign in (zero wasted time)',
       '25 part lookups (max 12 results/query) + full Rego/VIN builder',
@@ -95,7 +95,7 @@ const PLANS = [
     badge: 'Private & Fleet Shops',
     highlight: false,
     ctaLabel: 'Activate Starter →',
-    ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=STARTER',
+    ctaHref: 'https://autoquoteservice.com.au/?ref=DIGITALWORLD&plan=STARTER',
     features: [
       '150 part lookups per week (rolling 7 days · 1 bound PC)',
       '163 AU makes · 2,047 models + local AU crash-parts seed',
@@ -112,7 +112,7 @@ const PLANS = [
     badge: 'Best ROI for Assessors',
     highlight: true,
     ctaLabel: 'Activate Pro →',
-    ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=PRO',
+    ctaHref: 'https://autoquoteservice.com.au/?ref=DIGITALWORLD&plan=PRO',
     features: [
       '400 part lookups per week (rolling 7 days · 2 bound PCs)',
       'UNLIMITED 1-Click Capricorn List-vs-Net & Backorder Demurrage PDF Auditor',
@@ -129,7 +129,7 @@ const PLANS = [
     badge: 'Multi-Desk & Fleets',
     highlight: false,
     ctaLabel: 'Activate Team →',
-    ctaHref: 'https://autoquote.digitalworldau.com/?ref=DIGITALWORLD&plan=TEAM',
+    ctaHref: 'https://autoquoteservice.com.au/?ref=DIGITALWORLD&plan=TEAM',
     features: [
       '1,000 part lookups per week (rolling 7 days · up to 5 bound PCs)',
       'UNLIMITED PDF Quote Auditor, Write-Off Pre-Audit & Bulk AU Audit',
@@ -189,7 +189,7 @@ const FAQS = [
   },
   {
     q: 'Does AutoQuote AU run on Windows workshop PCs as well as in the browser?',
-    a: 'Yes. AutoQuote AU is available both as a hosted web cockpit at autoquote.digitalworldau.com and as a standalone Windows Desktop installer with local ONNX neural vision—engineered for fast, reliable quoting on workshop computers.',
+    a: 'Yes. AutoQuote AU is available both as a hosted web cockpit at autoquoteservice.com.au and as a standalone Windows Desktop installer with local ONNX neural vision—engineered for fast, reliable quoting on workshop computers.',
   },
   {
     q: 'Can AI really see hidden structural damage behind a bumper from one photo?',
@@ -215,7 +215,7 @@ const schema = [
     name: 'AutoQuote AU',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web, Windows',
-    url: 'https://autoquote.digitalworldau.com/',
+    url: 'https://autoquoteservice.com.au/',
     description:
       '88-second first-draft collision vision, Capricorn/Pentana PDF quote auditor, and OEM smash-repair pre-audit platform engineered by Digital World AU for Australian independent motor assessors and private/fleet smash repairers. Features live AU wrecker & eBay AU feed across 163 makes, NTAR/LTAR-aligned labour drafts compatible alongside iBodyshop, IAG ORM, EstImage & AudaNet, ATO Tax Invoices, Xero AU CSV, and Tamper-Proof Audit Stamps.',
     publisher: { '@id': 'https://digitalworldau.com/#organization' },
@@ -295,7 +295,7 @@ const schema = [
 
             <div class="aq-cta-row">
               <a
-                href="https://autoquote.digitalworldau.com/?mode=trial&ref=DIGITALWORLD"
+                href="https://autoquoteservice.com.au/?mode=trial&ref=DIGITALWORLD"
                 target="_blank"
                 rel="noopener"
                 class="btn btn-primary"
@@ -330,7 +330,7 @@ const schema = [
               <span class="dot dot--red"></span>
               <span class="dot dot--amber"></span>
               <span class="dot dot--green"></span>
-              <span class="aq-stage-url">🔒 autoquote.digitalworldau.com — Live AI Vision Cockpit</span>
+              <span class="aq-stage-url">🔒 autoquoteservice.com.au — Live AI Vision Cockpit</span>
             </div>
             <video
               controls
@@ -1515,7 +1515,7 @@ const schema = [
       }
       const activeRef = rawRef || (window.localStorage.getItem('dw_aq_ref') || '').trim().toUpperCase();
       if (!activeRef) return;
-      document.querySelectorAll('a[href*="autoquote.digitalworldau.com"]').forEach((el) => {
+      document.querySelectorAll('a[href*="autoquoteservice.com.au"]').forEach((el) => {
         try {
           const u = new URL(el.getAttribute('href') || '');
           u.searchParams.set('ref', activeRef);
